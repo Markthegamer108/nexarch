@@ -41,7 +41,7 @@ for f in data/acquired/fishtest/*.bin data/acquired/lc0/*.bin data/acquired/game
 done
 
 # Deduplicate
-FILES=($(printf '%s\n' "${FILES[@]}" | sort -u))
+mapfile -t FILES < <(printf '%s\n' "${FILES[@]}" | sed '/^$/d' | sort -u)
 
 echo "Training files (${#FILES[@]}):"
 for f in "${FILES[@]}"; do

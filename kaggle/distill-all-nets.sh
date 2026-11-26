@@ -25,7 +25,7 @@ mkdir -p kaggle-out
 say "=== DISTILLING ALL ACQUIRED NETS INTO TRAINING DATA ==="
 
 # Find all acquired nets
-NETS=($(find "$NETS_DIR" -name "*.nnue" -type f | sort))
+mapfile -t NETS < <(find "$NETS_DIR" -name "*.nnue" -type f | sort)
 say "Found ${#NETS[@]} nets to distill"
 
 if [ ${#NETS[@]} -eq 0 ]; then

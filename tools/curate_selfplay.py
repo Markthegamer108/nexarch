@@ -9,7 +9,7 @@ Filters:
 - Minimum game length (avoid trivial openings)
 - Positional entropy filter (high entropy = complex positions)
 - Blunder detection (positions where eval swings > 300 cp)
-- Deduplication by position hash (first 12 plies)
+- Deduplication by complete game move sequence
 - Balanced result distribution (not all White wins)
 
 Output: curated PGN ready for training pipeline.
@@ -26,12 +26,11 @@ from collections import defaultdict
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()[:16]
 
-def position_key(board: chess.Board) -> str:
-    """Stable key for deduplication: first 12 plies only."""
-    fen = board.fen()
-    # Use only piece placement + side to move + castling + ep (no move counters)
-    parts = fen.split(' ')[:4]
-    return ' '.join(parts)
+
+def game_signature(game: chess.pgn.Game) -> str:
+    """Hash of the complete move sequence, so only exact duplicates collapse."""
+    moves = ' '.join(move.uci() for move in game.mainline_moves())
+    return sha256_bytes(moves.encode('ascii'))
 
 def evaluate_entropy(board: chess.Board) -> float:
     """Shannon entropy of legal move distribution (proxy for position complexity)."""
@@ -74,7 +73,6 @@ def curate_pgn(input_path: str, output_path: str,
     
     seen_positions = set()
     result_counts = {'1-0': 0, '0-1': 0}
-    
     with open(input_path, 'r') as inf, open(output_path, 'w') as outf:
         while True:
             game = chess.pgn.read_game(inf)
@@ -133,21 +131,12 @@ def curate_pgn(input_path: str, output_path: str,
                 continue
             stats['blunder_pass'] += 1
             
-            # 5. Deduplication by early position key
-            board = game.board()
-            dup = False
-            for i, move in enumerate(game.mainline_moves()):
-                if i >= 12:
-                    break
-                key = position_key(board)
-                if key in seen_positions:
-                    dup = True
-                    break
-                seen_positions.add(key)
-                board.push(move)
-            if dup:
+            # 5. Deduplication by complete game sequence
+            key = game_signature(game)
+            if key in seen_positions:
                 stats['skipped_dup'] += 1
                 continue
+            seen_positions.add(key)
             stats['dedup_pass'] += 1
             
             # 6. Balance results (roughly 50/50)

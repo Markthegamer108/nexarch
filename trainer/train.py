@@ -207,6 +207,10 @@ def main_stream(args, dev):
     model = NNUE(args.hidden).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.0)
     done = 0
+    resume_epoch = 1
+    resume_chunk = 0
+    resume_intra = 0
+    plan = None
     if args.resume:
         state = torch.load(args.resume, map_location=dev)
         model.load_state_dict(state)
@@ -217,10 +221,15 @@ def main_stream(args, dev):
                 opt.load_state_dict(extra["opt"])
             if "progress" in extra:
                 done = int(extra["progress"].get("step", 0))
+                resume_epoch = max(1, int(extra["progress"].get("epoch", 1)))
+                resume_chunk = max(0, int(extra["progress"].get("chunk", 0)))
+                resume_intra = max(0, int(extra["progress"].get("intra", 0)))
                 if "rng" in extra:
                     np.random.set_state(extra["rng"]["numpy"])
                     torch.set_rng_state(extra["rng"]["torch"].cpu())
-            print(f"resumed from {args.resume} at step {done:,} with optimizer state", flush=True)
+            plan = extra.get("plan")
+            print(f"resumed from {args.resume} at step {done:,} epoch {resume_epoch} chunk {resume_chunk} "
+                  f"with optimizer state", flush=True)
         else:
             print(f"resumed from {args.resume} (weights only, no optimizer state)", flush=True)
 
@@ -230,7 +239,13 @@ def main_stream(args, dev):
     epoch_order = lambda e: [train_blocks[i] for i in np.random.default_rng(1000 + e).permutation(len(train_blocks))]
     steps_per_epoch = steps_in(chunks_of(epoch_order(1)))
     pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
-    first = pool.submit(load, chunks_of(epoch_order(1))[0])
+
+    def chunks_at(e):
+        return chunks_of(epoch_order(e))
+
+    probe_chunks = chunks_at(resume_epoch)
+    probe_at = min(resume_chunk, max(0, len(probe_chunks) - 1))
+    first = pool.submit(load, probe_chunks[probe_at]) if probe_chunks else None
 
     step_limit = None
     if args.time_budget:
@@ -259,10 +274,20 @@ def main_stream(args, dev):
               flush=True)
 
     total_steps = step_limit or steps_per_epoch * args.epochs
-    warmup = min(200, total_steps // 10 + 1)
-    sched = torch.optim.lr_scheduler.LambdaLR(
-        opt, lambda s: min(1.0, (s + 1) / warmup) * (0.02 + 0.98 * 0.5 * (1 + math.cos(math.pi * min(s, total_steps) / total_steps))))
-    print(f"training {n_train:,} positions, {args.epochs} epochs x {steps_per_epoch} steps, hidden {args.hidden}", flush=True)
+    if plan and plan.get("total_steps"):
+        total_steps = max(int(plan["total_steps"]), done + 1)
+        if step_limit is not None:
+            step_limit = min(step_limit, total_steps)
+    warmup = min(200, max(1, total_steps // 10 + 1))
+    start_step = done
+
+    def lr_factor(s):
+        g = start_step + s
+        return min(1.0, (g + 1) / warmup) * (0.02 + 0.98 * 0.5 * (1 + math.cos(math.pi * min(g, total_steps) / total_steps)))
+
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_factor)
+    print(f"training {n_train:,} positions, {args.epochs} epochs x {steps_per_epoch} steps, hidden {args.hidden}, "
+          f"plan {total_steps:,} steps from {start_step:,}", flush=True)
     start = time.time()
 
     def save_atomic(path, obj):
@@ -270,39 +295,54 @@ def main_stream(args, dev):
         torch.save(obj, tmp)
         os.replace(tmp, path)
 
-    def checkpoint(step, epoch, loss_value):
+    def checkpoint(step, epoch_label, loss_value, chunk, intra, next_epoch):
         base = args.out.rsplit(".", 1)[0]
         save_atomic(base + ".pt", model.state_dict())
         save_atomic(base + ".train.pt", {
             "opt": opt.state_dict(),
-            "progress": {"epoch": int(epoch), "step": int(step), "train_loss": float(loss_value),
-                         "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+            "progress": {"epoch": int(next_epoch), "step": int(step), "chunk": int(chunk), "intra": int(intra),
+                         "train_loss": float(loss_value), "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+            "plan": {"total_steps": int(total_steps), "warmup": int(warmup), "epochs": int(args.epochs),
+                     "batch": int(args.batch), "lr": float(args.lr), "hidden": int(args.hidden)},
             "rng": {"numpy": np.random.get_state(), "torch": torch.get_rng_state()},
         })
-        json.dump({"epoch": int(epoch), "step": int(step), "train_loss": float(loss_value),
+        json.dump({"epoch": int(epoch_label), "step": int(step), "train_loss": float(loss_value),
                    "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
                   open(base + ".state.json", "w"))
 
-    for epoch in range(1, args.epochs + 1):
+    for epoch in range(resume_epoch, args.epochs + 1):
         model.train()
-        chunks = chunks_of(epoch_order(epoch))
-        pending = first if epoch == 1 else pool.submit(load, chunks[0])
+        chunks = chunks_at(epoch)
+        if not chunks:
+            break
+        start_c = resume_chunk if epoch == resume_epoch else 0
+        start_c = min(start_c, len(chunks) - 1)
+        pending = first if epoch == resume_epoch else pool.submit(load, chunks[0])
         running, steps = 0.0, 0
         stop = False
-        for c in range(len(chunks)):
+        stop_at = None
+        for c in range(start_c, len(chunks)):
             cu, ct, cy = pending.result()
             if c + 1 < len(chunks):
                 pending = pool.submit(load, chunks[c + 1])
             tr = [to(cu), to(ct), to(cy)]
             del cu, ct, cy
             m = len(tr[2])
-            perm = torch.randperm(m, device=dev)
-            for i in range(max(1, m // args.batch)):
+            gen = torch.Generator(device=dev).manual_seed(1_000_000 + epoch * 10_000 + c)
+            perm = torch.randperm(m, device=dev, generator=gen)
+            first_i = resume_intra if (epoch == resume_epoch and c == resume_chunk) else 0
+            for i in range(first_i, max(1, m // args.batch)):
+                if args.stop_after and done >= args.stop_after:
+                    stop = True
+                    stop_at = (c, i)
+                    break
                 if step_limit is not None and done >= step_limit:
                     stop = True
+                    stop_at = (c, i)
                     break
                 if args.time_budget and time.time() - start >= args.time_budget * 60:
                     stop = True
+                    stop_at = (c, i)
                     break
                 idx = perm[i * args.batch:(i + 1) * args.batch]
                 loss = loss_on(tr[0][idx], tr[1][idx], tr[2][idx])
@@ -315,7 +355,7 @@ def main_stream(args, dev):
                 steps += 1
                 done += 1
                 if args.save_steps and done % args.save_steps == 0:
-                    checkpoint(done, epoch, running / max(1, steps))
+                    checkpoint(done, epoch, running / max(1, steps), c, i + 1, epoch)
                     print(f"checkpoint step {done:,} at {time.time() - start:.0f}s", flush=True)
             del tr, perm
             if stop:
@@ -327,9 +367,12 @@ def main_stream(args, dev):
         print(f"epoch {epoch:3d}  train {running / max(1, steps):.5f}  val {val:.5f}  lr {sched.get_last_lr()[0]:.2e}  "
               f"{time.time() - start:.0f}s", flush=True)
         export(model, args.out)
-        checkpoint(done, epoch, running / max(1, steps))
+        if stop_at is not None:
+            checkpoint(done, epoch, running / max(1, steps), stop_at[0], stop_at[1], epoch)
+        else:
+            checkpoint(done, epoch, running / max(1, steps), 0, 0, epoch + 1)
         if stop:
-            print(f"time budget reached after {done:,} steps", flush=True)
+            print(f"training stopped after {done:,} steps", flush=True)
             break
     pool.shutdown()
     q = quantize(model)
@@ -339,7 +382,6 @@ def main_stream(args, dev):
             pad = lambda f: torch.tensor([f + [PAD] * (32 - len(f))], device=dev)
             raw = float(model(pad(u), pad(t))[0]) * SCALE
             print(f"check: quantized {quantized_eval(q, fen):6d}  float {raw:8.1f}  {fen}", flush=True)
-
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -357,6 +399,8 @@ def main():
                    help="minutes: train fewer epochs if --epochs would not fit (timed on the first steps)")
     p.add_argument("--save-steps", type=int, default=4000,
                    help="write a checkpoint every N steps so a killed job loses at most that much")
+    p.add_argument("--stop-after", type=int, default=0, metavar="N",
+                   help="stop after N total steps without changing the LR plan (used by the recovery test)")
     p.add_argument("--stream", type=int, default=0, metavar="N",
                    help="train from disk in shuffled chunks of about N positions (for data that does not fit in memory)")
     args = p.parse_args()

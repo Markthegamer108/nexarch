@@ -70,4 +70,4 @@ else
 fi
 bash kaggle/ensure-kernel.sh "$NAME"
 say "$NAME finished: $(head -1 kaggle-out/$NAME.done 2>/dev/null)"
-say "candidates: $(ls kaggle-out/$NAME/g5-[ab].nnue 2>/dev/null | xargs -r -n1 basename | tr '\n' ' ')"
+say "candidates: $(find "kaggle-out/$NAME" -maxdepth 1 -name 'g5-[ab].nnue' -printf '%f ' 2>/dev/null)"

@@ -11,7 +11,6 @@ mkdir -p kaggle-out data/aws-raw
 KEY=${AWS_KEY:-$HOME/.ssh/nexarch-lightsail.pem}
 HOST=${AWS_HOST:-ubuntu@51.20.43.92}
 DAY=${1:-$(TZ=Europe/Berlin date '+%F')}
-TAG=${DAY//-/}
 say "pulling AWS self-play for $DAY from $HOST"
 
 ssh -i "$KEY" -o BatchMode=yes -o ConnectTimeout=15 "$HOST" "mkdir -p ~/nexarch/data/aws-shipped && ls ~/nexarch/data/aws/*.bin 2>/dev/null" \

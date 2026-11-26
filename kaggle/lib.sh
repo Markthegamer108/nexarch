@@ -1,7 +1,53 @@
-KAGGLE=.venv/bin/kaggle
+# shellcheck shell=bash
+KAGGLE=${KAGGLE:-.venv/bin/kaggle}
 GH=$HOME/.local/bin/gh
 
 say() { echo "$(TZ=Europe/Berlin date '+%F %H:%M:%S') $*" >> "$LOG"; }
+
+quota_minutes() {
+  local raw
+  raw=$("$KAGGLE" quota 2>/dev/null | awk '$1 == "GPU" {print $3}')
+  .venv/bin/python - "$raw" <<'PY'
+import re
+import sys
+raw = sys.argv[1].strip()
+m = re.fullmatch(r"([0-9.]+)([hdm])", raw)
+print(int(float(m.group(1)) * {"d": 1440, "h": 60, "m": 1}[m.group(2)]) if m else 0)
+PY
+}
+
+validate_download() {
+  local file=$1 size magic
+  [ -f "$file" ] || { printf 'validate_download: missing %s\n' "$file" >&2; return 1; }
+  size=$(stat -c%s "$file")
+  if [ "$size" -lt "${MIN_DOWNLOAD_BYTES:-1024}" ]; then
+    printf 'validate_download: %s is only %s bytes\n' "$file" "$size" >&2
+    return 1
+  fi
+  if head -c 4096 "$file" | LC_ALL=C grep -aqiE '<!doctype|<html|checking your browser|verifying you are not a bot'; then
+    printf 'validate_download: %s is an HTML/error page\n' "$file" >&2
+    return 1
+  fi
+  case "$file" in
+    *.zst)
+      magic=$(od -An -tx1 -N4 "$file" | tr -d ' \n')
+      [ "$magic" = 28b52ffd ] || { printf 'validate_download: %s has zstd magic %s\n' "$file" "$magic" >&2; return 1; }
+      ;;
+    *.gz)
+      magic=$(od -An -tx1 -N2 "$file" | tr -d ' \n')
+      [ "$magic" = 1f8b ] || { printf 'validate_download: %s has gzip magic %s\n' "$file" "$magic" >&2; return 1; }
+      ;;
+    *.zip)
+      magic=$(od -An -tx1 -N4 "$file" | tr -d ' \n')
+      [ "$magic" = 504b0304 ] || { printf 'validate_download: %s has zip magic %s\n' "$file" "$magic" >&2; return 1; }
+      ;;
+    *.parquet)
+      magic=$(head -c 4 "$file")
+      [ "$magic" = PAR1 ] || { printf 'validate_download: %s has parquet magic %s\n' "$file" "$magic" >&2; return 1; }
+      ;;
+  esac
+  return 0
+}
 mem() { awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo; }
 mit_license() { [ -s "$1/LICENSE" ] || cp LICENSE "$1/LICENSE"; }
 

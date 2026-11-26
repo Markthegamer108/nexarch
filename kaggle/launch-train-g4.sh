@@ -43,4 +43,4 @@ else
 fi
 bash kaggle/ensure-kernel.sh nexarch-train-g4
 say "Gen 4 finished: $(head -1 kaggle-out/nexarch-train-g4.done)"
-say "candidates: $(ls kaggle-out/nexarch-train-g4/g4-[ab].nnue 2>/dev/null | xargs -r -n1 basename | tr '\n' ' ')"
+say "candidates: $(find kaggle-out/nexarch-train-g4 -maxdepth 1 -name 'g4-[ab].nnue' -printf '%f ' 2>/dev/null)"

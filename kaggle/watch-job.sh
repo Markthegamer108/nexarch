@@ -22,6 +22,6 @@ while true; do
 done
 case "$S" in
   MISSING*) ;;
-  *) for i in 1 2 3 4 5 6; do .venv/bin/kaggle kernels output "$K" -p "$OUT" -o -q >> "$OUT.watch.log" 2>&1 && break; sleep 120; done ;;
+  *) for _ in 1 2 3 4 5 6; do .venv/bin/kaggle kernels output "$K" -p "$OUT" -o -q >> "$OUT.watch.log" 2>&1 && break; sleep 120; done ;;
 esac
 { echo "status: $S"; ls -la "$OUT"; grep -v '^PASS' "$OUT/run.log" 2>/dev/null | grep -vE '^\s*$' | tail -25; } > "$OUT.done"
