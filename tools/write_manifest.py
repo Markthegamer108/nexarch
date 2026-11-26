@@ -49,6 +49,8 @@ def main():
     pcs = np.ascontiguousarray(sample["pcs"]).view(np.uint64).reshape(len(sample), 2)
     keys = np.stack([sample["occ"].astype(np.uint64), pcs[:, 0], pcs[:, 1], sample["stm"].astype(np.uint64)], axis=1)
     uniq = len(np.unique(keys, axis=0))
+    with open(args.bin, "rb") as f:
+        full_sha256 = hashlib.sha256(f.read()).hexdigest()
     man = {
         "file": os.path.basename(args.bin),
         "month": args.month,
@@ -56,7 +58,8 @@ def main():
         "positions": int(n),
         "bytes": size,
         "sampled": int(len(sample)),
-        "sample_sha": digest(args.bin, args.digest_bytes),
+        "blake2b_16": digest(args.bin, args.digest_bytes),
+        "sha256": full_sha256,
         "built_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "score": {
             "min": int(scores.min()),

@@ -9,7 +9,7 @@ Updated 2026-11-23.
 |---|---|---|---|---|---|
 | Lichess fishnet-evals 2025-01 | 435,613,130 | 14 GB | Stockfish, per position | CC0 | on Kaggle |
 | Lichess evaluation database | 289,759,105 | 9 GB | Stockfish, per position | CC0 | on Kaggle |
-| Lc0 T80 2024 Jan/Feb/Mar | 1,200,695,328 | 37 GB | Leela visits | CC0 | on Kaggle |
+| Lc0 T80 2024 Jan/Feb/Mar | 1,200,695,328 | 37 GB | Leela visits | ODbL-1.0 + DbCL-1.0 | on Kaggle |
 | Gen 3 graded core | 33,516,621 | 1 GB | 33-engine panel + Lc0 | ours | on Kaggle |
 | Gen 3/4 self-play | 83,101,759 | 2.7 GB | own search | ours | on Kaggle |
 | AWS self-play 2026-11-23 | 1,189,526 | 38 MB | Gen 4 search | ours | on Kaggle |

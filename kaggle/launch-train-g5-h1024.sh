@@ -32,7 +32,7 @@ G5_MODE=h1024 G5_BUDGET=$BUDGET G5_EPOCHS=$EPOCHS G5_A_LR=0.0002 bash kaggle/tra
 EOF
 )
   push_kernel "$NAME" 40 .venv/bin/python kaggle/job.py --name "$NAME" --gpu \
-    --source markthegamer108/nexarch-confirm-g4 \
+    --dataset markthegamer108/nexarch-g4-checkpoint \
     --dataset markthegamer108/nexarch-graded-g3 \
     --dataset markthegamer108/nexarch-t80-2024-01-jan \
     --dataset markthegamer108/nexarch-t80-2024-02-feb \

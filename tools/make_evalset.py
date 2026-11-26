@@ -27,9 +27,12 @@ def main():
     idx = np.sort(rng.choice(len(src), size=min(args.positions, len(src)), replace=False))
     out = src[idx]
     out.tofile(args.out)
-    h = hashlib.blake2b(out.tobytes(), digest_size=16).hexdigest()
+    blake = hashlib.blake2b(out.tobytes(), digest_size=16).hexdigest()
+    with open(args.out, "rb") as f:
+        sha256 = hashlib.sha256(f.read()).hexdigest()
     man = {"file": os.path.basename(args.out), "source": os.path.basename(args.bin), "month": args.month,
-           "positions": int(len(out)), "bytes": int(out.nbytes), "seed": args.seed, "sha": h,
+           "positions": int(len(out)), "bytes": int(out.nbytes), "seed": args.seed,
+           "blake2b_16": blake, "sha256": sha256,
            "built_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     with open(args.out + ".json", "w") as f:
         json.dump(man, f, indent=1, sort_keys=True)

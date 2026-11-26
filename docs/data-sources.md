@@ -72,3 +72,33 @@ These are on Kaggle and do not need to be acquired again:
 Acquiring more of the same distribution before the h1024 data-quality
 experiment would confound it. The next acquisition should be justified by the
 label-noise or duplication study, not by volume alone.
+
+## Mixed-licence review — training corpus
+
+The training corpus combines sources under different licences. Before any
+combined dataset is published (uploaded to Kaggle or redistributed), the
+implications below must be reviewed. **No combined dataset is published yet.**
+
+| Source | Positions | Licence | Attribution | Redistribution | Derivative-dataset obligation |
+|---|---|---:|---|---|---|
+| Lichess fishnet-evals 2025-01 | 435,613,130 | CC0-1.0 | credit Lichess | free | none (public domain) |
+| Lichess evaluation database | 292,096,635 | CC0-1.0 | credit Lichess | free | none (public domain) |
+| Lc0 T80 2024 Jan/Feb/Mar | 1,200,695,328 | ODbL-1.0 + DbCL-1.0 | credit Leela Chess Zero project | free, but share-alike | derivative databases must remain ODbL |
+| Gen 3 graded core | 33,516,621 | MIT (ours) | credit Mark Ivanovskyy | free | none beyond MIT notice |
+| Gen 3/4 self-play | 83,101,759 | MIT (ours) | credit Mark Ivanovskyy | free | none beyond MIT notice |
+| AWS self-play 2026-11-23 | 1,189,526 | MIT (ours) | credit Mark Ivanovskyy | free | none beyond MIT notice |
+
+**Obligations summary:**
+
+- **CC0-1.0 sources** (Lichess fishnet, Lichess evaluations): public domain. No attribution legally required, but crediting Lichess is good practice. No restriction on redistribution or derivatives.
+- **ODbL-1.0 + DbCL-1.0** (Lc0 T80): the database and its contents are under ODbL/DbCL. You may redistribute, but any derivative database (including a converted/training subset) must be shared under the same ODbL licence, with the dataset kept open. Converting T80 binpacks to Nexarch format does not change the licence — converted files keep ODbL-1.0 + DbCL-1.0 (see `THIRD_PARTY.md` and `CREDITS.md`).
+- **MIT (own)**: Nexarch self-play, graded core, and AWS self-play are MIT licensed. Attribution via the MIT copyright notice is required on redistribution.
+
+**Incompatibility note:** Combining ODbL-1.0 (T80) with CC0-1.0 (Lichess) in one published dataset means the combined dataset inherits ODbL's share-alike obligation. This is permitted but must be clearly labelled. Do not publish a combined Kaggle dataset until this has been reviewed and the licence is correctly stated in `dataset-metadata.json`.
+
+**Not in corpus (blocked or deferred):**
+- `official-stockfish/master-binpacks` (ODbL-1.0): ingestion blocked by redistribution terms — not in the corpus.
+- `fishpack32.bin` (ODbL-1.0, 35,576,086,528 bytes): not yet in the corpus; deferred pending duplication audit and licence review.
+- Community sets on Hugging Face (mateuszgrzyb CC-BY-4.0, AGundawar Apache-2.0, etc.): not acquired; unclear or non-commercial terms may apply.
+
+**DATA.md correction:** The T80 row previously said CC0; it is ODbL-1.0 + DbCL-1.0 per `CREDITS.md` and `THIRD_PARTY.md`. Fixed 2026-11-26.
