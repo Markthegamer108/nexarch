@@ -1,0 +1,714 @@
+2026-11-29T18:12:11Z nexarch-fishnet-2025-01 attempt 1: local 1153433600 bytes, 33 GB free
+2026-11-29T18:12:16Z nexarch-fishnet-2025-01 resume marker: {"validator": "\"08cc9aa734f93dd02da69fb58bb2af03\"", "size": 5153252430}
+Dataset URL: https://www.kaggle.com/datasets/markthegamer108/nexarch-fishnet-2025-01
+License(s): CC0-1.0
+2026-11-29T18:20:43Z nexarch-fishnet-2025-01 attempt 1 exit 0 size 5153252430
+2026-11-29T18:20:43Z nexarch-fishnet-2025-01 attempt 2: local 5153252430 bytes, 21 GB free
+2026-11-29T18:20:43Z nexarch-fishnet-2025-01: complete (5153252430 bytes)
+2026-11-29T18:20:43Z nexarch-lichess-evals attempt 1: local 0 bytes, 21 GB free
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-_yw7s6tq'}
+  warnings.warn(
+2026-11-29T18:30:44Z wrapper restarted after the harness lost the first job
+2026-11-29T18:30:44Z nexarch-fishnet-2025-01 attempt 1: local 5153252430 bytes, 17 GB free
+2026-11-29T18:30:44Z nexarch-fishnet-2025-01: complete (5153252430 bytes)
+2026-11-29T18:30:44Z nexarch-lichess-evals attempt 1: local 3437232128 bytes, 17 GB free
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 989, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/bin/kaggle", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/cli.py", line 83, in main
+    api.authenticate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1496, in authenticate
+    if self._authenticate_with_access_token():
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1567, in _authenticate_with_access_token
+    username = self._introspect_token(access_token)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1609, in _introspect_token
+    response = kaggle.security.oauth_client.introspect_token(request)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/security/services/oauth_service.py", line 44, in introspect_token
+    return self._client.call("security.OAuthService", "IntrospectToken", request, IntrospectTokenResponse)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+2026-11-29T18:30:49Z nexarch-lichess-evals resume marker: {"validator": "\"45ce94763b2329e70e62bfb08aa86c37\"", "size": 4198363605}
+2026-11-29T18:30:49Z nexarch-lichess-evals attempt 1 exit 0 size 3437232128
+2026-11-29T18:30:49Z nexarch-lichess-evals attempt 2: local 3437232128 bytes, 17 GB free
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 989, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/bin/kaggle", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/cli.py", line 83, in main
+    api.authenticate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1496, in authenticate
+    if self._authenticate_with_access_token():
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1567, in _authenticate_with_access_token
+    username = self._introspect_token(access_token)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1609, in _introspect_token
+    response = kaggle.security.oauth_client.introspect_token(request)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/security/services/oauth_service.py", line 44, in introspect_token
+    return self._client.call("security.OAuthService", "IntrospectToken", request, IntrospectTokenResponse)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+2026-11-29T18:30:54Z nexarch-lichess-evals resume marker: {"validator": "\"45ce94763b2329e70e62bfb08aa86c37\"", "size": 4198363605}
+2026-11-29T18:30:54Z nexarch-lichess-evals attempt 2 exit 0 size 3437232128
+2026-11-29T18:30:54Z nexarch-lichess-evals attempt 3: local 3437232128 bytes, 17 GB free
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 989, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/bin/kaggle", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/cli.py", line 83, in main
+    api.authenticate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1496, in authenticate
+    if self._authenticate_with_access_token():
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1567, in _authenticate_with_access_token
+    username = self._introspect_token(access_token)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1609, in _introspect_token
+    response = kaggle.security.oauth_client.introspect_token(request)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/security/services/oauth_service.py", line 44, in introspect_token
+    return self._client.call("security.OAuthService", "IntrospectToken", request, IntrospectTokenResponse)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+2026-11-29T18:30:59Z nexarch-lichess-evals resume marker: {"validator": "\"45ce94763b2329e70e62bfb08aa86c37\"", "size": 4198363605}
+2026-11-29T18:30:59Z nexarch-lichess-evals attempt 3 exit 0 size 3437232128
+2026-11-29T18:30:59Z nexarch-lichess-evals attempt 4: local 3437232128 bytes, 17 GB free
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 989, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/bin/kaggle", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/cli.py", line 83, in main
+    api.authenticate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1496, in authenticate
+    if self._authenticate_with_access_token():
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1567, in _authenticate_with_access_token
+    username = self._introspect_token(access_token)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1609, in _introspect_token
+    response = kaggle.security.oauth_client.introspect_token(request)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/security/services/oauth_service.py", line 44, in introspect_token
+    return self._client.call("security.OAuthService", "IntrospectToken", request, IntrospectTokenResponse)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+2026-11-29T18:31:04Z nexarch-lichess-evals resume marker: {"validator": "\"45ce94763b2329e70e62bfb08aa86c37\"", "size": 4198363605}
+2026-11-29T18:31:04Z nexarch-lichess-evals attempt 4 exit 0 size 3437232128
+2026-11-29T18:31:04Z nexarch-lichess-evals attempt 5: local 3437232128 bytes, 17 GB free
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 989, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/bin/kaggle", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/cli.py", line 83, in main
+    api.authenticate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1496, in authenticate
+    if self._authenticate_with_access_token():
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1567, in _authenticate_with_access_token
+    username = self._introspect_token(access_token)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1609, in _introspect_token
+    response = kaggle.security.oauth_client.introspect_token(request)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/security/services/oauth_service.py", line 44, in introspect_token
+    return self._client.call("security.OAuthService", "IntrospectToken", request, IntrospectTokenResponse)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+2026-11-29T18:31:09Z nexarch-lichess-evals resume marker: {"validator": "\"45ce94763b2329e70e62bfb08aa86c37\"", "size": 4198363605}
+2026-11-29T18:31:09Z nexarch-lichess-evals attempt 5 exit 0 size 3437232128
+2026-11-29T18:31:09Z nexarch-lichess-evals attempt 6: local 3437232128 bytes, 17 GB free
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 989, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/bin/kaggle", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/cli.py", line 83, in main
+    api.authenticate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1496, in authenticate
+    if self._authenticate_with_access_token():
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1567, in _authenticate_with_access_token
+    username = self._introspect_token(access_token)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1609, in _introspect_token
+    response = kaggle.security.oauth_client.introspect_token(request)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/security/services/oauth_service.py", line 44, in introspect_token
+    return self._client.call("security.OAuthService", "IntrospectToken", request, IntrospectTokenResponse)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+2026-11-29T18:31:14Z nexarch-lichess-evals resume marker: {"validator": "\"45ce94763b2329e70e62bfb08aa86c37\"", "size": 4198363605}
+2026-11-29T18:31:14Z nexarch-lichess-evals attempt 6 exit 0 size 3437232128
+2026-11-29T18:31:14Z nexarch-lichess-evals attempt 7: local 3437232128 bytes, 17 GB free
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 989, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/bin/kaggle", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/cli.py", line 83, in main
+    api.authenticate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1496, in authenticate
+    if self._authenticate_with_access_token():
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1567, in _authenticate_with_access_token
+    username = self._introspect_token(access_token)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1609, in _introspect_token
+    response = kaggle.security.oauth_client.introspect_token(request)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/security/services/oauth_service.py", line 44, in introspect_token
+    return self._client.call("security.OAuthService", "IntrospectToken", request, IntrospectTokenResponse)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+2026-11-29T18:31:19Z nexarch-lichess-evals resume marker: {"validator": "\"45ce94763b2329e70e62bfb08aa86c37\"", "size": 4198363605}
+2026-11-29T18:31:19Z nexarch-lichess-evals attempt 7 exit 0 size 3437232128
+2026-11-29T18:31:19Z nexarch-lichess-evals attempt 8: local 3437232128 bytes, 17 GB free
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 989, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mark/projects/nexarch/.venv/bin/kaggle", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/cli.py", line 83, in main
+    api.authenticate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1496, in authenticate
+    if self._authenticate_with_access_token():
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1567, in _authenticate_with_access_token
+    username = self._introspect_token(access_token)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kaggle/api/kaggle_api_extended.py", line 1609, in _introspect_token
+    response = kaggle.security.oauth_client.introspect_token(request)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/security/services/oauth_service.py", line 44, in introspect_token
+    return self._client.call("security.OAuthService", "IntrospectToken", request, IntrospectTokenResponse)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/mark/projects/nexarch/.venv/lib/python3.14/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno -2] Name or service not known)"))
+2026-11-29T18:31:24Z nexarch-lichess-evals resume marker: {"validator": "\"45ce94763b2329e70e62bfb08aa86c37\"", "size": 4198363605}
+2026-11-29T18:31:24Z nexarch-lichess-evals attempt 8 exit 0 size 3437232128
+2026-11-29T18:31:24Z nexarch-lichess-evals: FAILED after 8 attempts
+2026-11-29T18:31:24Z fetch finished rc=0 free   17G
+2026-11-29T19:15:34Z restart after transient DNS failure (resolution confirmed at 19:15Z)
+2026-11-29T19:15:41Z nexarch-fishnet-2025-01 attempt 1: local 5153252430 bytes, 23 GB free
+2026-11-29T19:15:41Z nexarch-fishnet-2025-01: complete (5153252430 bytes)
+2026-11-29T19:15:41Z nexarch-lichess-evals attempt 1: local 3437232128 bytes, 23 GB free
+2026-11-29T19:15:46Z nexarch-lichess-evals resume marker: {"validator": "\"45ce94763b2329e70e62bfb08aa86c37\"", "size": 4198363605}
+Dataset URL: https://www.kaggle.com/datasets/markthegamer108/nexarch-lichess-evals
+License(s): CC0-1.0
+2026-11-29T19:16:04Z nexarch-lichess-evals attempt 1 exit 0 size 4198363605
+2026-11-29T19:16:04Z nexarch-lichess-evals attempt 2: local 4198363605 bytes, 22 GB free
+2026-11-29T19:16:04Z nexarch-lichess-evals: complete (4198363605 bytes)
+2026-11-29T19:16:04Z fetch finished rc=0 free   22G

@@ -1,7 +1,7 @@
 # Position databases
 
 Every source of chess positions with evaluations that is publicly available, what it costs, and what we can do with it.
-Updated 2026-11-23.
+Updated 2026-11-30.
 
 ## In the training pool
 
@@ -19,7 +19,24 @@ Updated 2026-11-23.
 | Source | Raw size | Usable estimate | Labels | Licence | Blocker |
 |---|---|---|---|---|---|
 | Lichess fishnet-evals, months 2013-01..2025-03 | 415 GB parquet | ~1B positions at `every=5`, ~4B at `every=1` | Stockfish | CC0 | disk throughput only |
-| official-stockfish/master-binpacks | 287.1 GB binpack | ~4B | Stockfish, 5000+ nodes, farseer | ODbL | redistribution terms |
+
+## Audited, not acquired
+
+### official-stockfish/master-binpacks (audit 2026-11-29)
+
+Full audit: `experiments/GEN5-MB-PREACQUISITION-AUDIT.md`. Every position count below is an **estimate**
+extrapolated from eight 4 MiB byte ranges per file (2.18–3.10 bytes/position), not an exact total.
+
+| Measure | Estimate | Basis |
+|---|---:|---|
+| Total positions, 13 files | **≈ 108.8B** | 287.1 GB at the measured bytes/position |
+| After our filter (in-check, capture, promotion removed) | **≈ 81.6B** | 65–77% keep rate per file |
+| New distinct after exact corpus overlap | **≈ 72.5B** | 1.7–21.3% overlap per file |
+
+- **Stockfish-generated files** (`nodes5000pv2_UHO`, `data_pv-2_diff-100_nodes-5000`, `multinet_pv-2_diff-100_nodes-5000`, `wrongIsRight_nodes5000pv2`, `wrongNNUE_02_d9`, `dfrc_n5000`): 2.2–5.2% exact corpus overlap, no opening positions, 47–69% of positions at ≤ 12 pieces.
+- **Lc0-derived files** (`T60T70wIsRightFarseer`, `farseerT74/75/76`, `training_data_pylon`, `test80-2022-08`): 17–22% exact corpus overlap, i.e. substantially T80's own data from older runs.
+- **Licence:** ODbL-1.0. Redistribution is permitted under the ODbL; a derivative database must stay ODbL, a released network needs the ODbL notice, and the conversion method must be published. No additional restriction was found; the earlier "redistribution terms" blocker was wrong.
+- **Status (2026-11-30):** a bounded 100M-position pilot was approved and built in `experiments/mb-pilot/` (G1–G4): 60M `wrongIsRight_nodes5000pv2` + 40M `nodes5000pv2_UHO`, deduplicated and SF19-calibrated. It is arm B's extra input in the Gen 5 A/B (`experiments/gen5-ab/`), which has not run; it is **not** in the training pool. SF19 calibration of the three audited files is in `experiments/mb-calibration/`.
 
 ## Not yet usable
 
@@ -45,7 +62,10 @@ Updated 2026-11-23.
 
 ## What matters
 
-1. **Stockfish's own binpacks are the single best source we do not yet use.** Same format family our converter already reads, labels from 5000-node searches and farseer runs, not from a browser's 1-second analysis.
+1. **Stockfish's own binpacks are the largest existing-SF source we do not use.** The Stockfish-generated
+   files are the useful part: 5000-node self-play, 2–5% corpus overlap, late-game heavy. The Lc0-derived
+   files are older T80-family data (17–22% overlap) and are not recommended. Labels need a per-file SF19
+   calibration; see `experiments/mb-calibration/`.
 2. **fishnet at `every=1` is 5x bigger than what we are taking.** We are currently sampling 1 in 5 rows; the cost of taking all of them is 5x the download and 5x the Kaggle datasets.
 3. **Raw Leela tars are 15 TB and need a different converter.** Worth writing only if the first two run dry.
 4. **Unlabelled position sets are not training data.** They become training data only after someone searches them, at engine cost.

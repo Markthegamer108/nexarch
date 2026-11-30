@@ -1,0 +1,50 @@
+{
+ "all_checks_pass": true,
+ "checks": {
+  "manifest_read_only": true,
+  "exactly_the_two_required_shards": true,
+  "shard_file_names_as_required": true,
+  "declared_records_60M_and_40M": true,
+  "declared_total_exactly_100M": true,
+  "declared_fractions_exactly_3_5_and_2_5": true,
+  "declared_bytes_equal_32_x_records": true,
+  "mixture_id_recomputes": true,
+  "wrongIsRight_nodes5000pv2_sha256_matches": true,
+  "wrongIsRight_nodes5000pv2_record_count_matches": true,
+  "nodes5000pv2_UHO_sha256_matches": true,
+  "nodes5000pv2_UHO_record_count_matches": true,
+  "actual_total_exactly_100M": true,
+  "actual_fractions_exactly_60_40": true,
+  "all_referenced_artifacts_exist": true,
+  "all_referenced_sizes_match": true,
+  "all_referenced_sha256_match": true,
+  "all_earlier_records_agree": true,
+  "all_git_blobs_match": true,
+  "all_marker_texts_match": true,
+  "unpinned_documents_exist": true,
+  "wrongIsRight_nodes5000pv2_content_lineage_and_validity": true,
+  "nodes5000pv2_UHO_content_lineage_and_validity": true,
+  "content_covers_exactly_100M_records": true,
+  "all_100M_positions_distinct": true
+ },
+ "references": {
+  "objects_with_path_and_sha256": 193,
+  "distinct_files": 186,
+  "earlier_records_checked": 187,
+  "first_recorded_in_G4": 16,
+  "bytes_hashed": 20392160967
+ },
+ "failures": {},
+ "distinctness": {
+  "positions": 100000000,
+  "equal_adjacent_pairs_after_sort": 0,
+  "of_which_across_shards": 0,
+  "seconds": 46.1
+ },
+ "info": {
+  "wrongIsRight_nodes5000pv2_inode_and_mode_unchanged": true,
+  "nodes5000pv2_UHO_inode_and_mode_unchanged": true
+ },
+ "seconds": 98.5,
+ "peak_rss_MiB": 8811
+}

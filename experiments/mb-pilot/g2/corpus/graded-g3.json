@@ -1,0 +1,40 @@
+{
+ "label": "graded-g3",
+ "expect": 33516621,
+ "count_ok": true,
+ "stats": {
+  "records": 33516621,
+  "padding_not_zero": 0,
+  "over_32_pieces": 0,
+  "stm_not_0_or_1": 0,
+  "h1_candidates": 394069,
+  "key_matches": 394069,
+  "matched_records": 394069,
+  "collision_records": 0,
+  "m2_occupancy_candidates": 63045,
+  "m2_matched_pairs": 4012
+ },
+ "rows_hit": 209519,
+ "sample_hits": 1214,
+ "members": [
+  {
+   "name": "data/graded-g3-full.bin",
+   "records": 33516621,
+   "bytes": 1072531872,
+   "sha256": "043bd78d303c48c7c6336d11dd1dffff63c239a37c796c0d4388d456dbd3a550",
+   "zip_size": null,
+   "zip_crc32": null,
+   "crc_verified": false,
+   "seconds": 25.6
+  }
+ ],
+ "seconds": 25.6,
+ "records_per_s": 1308291,
+ "memory": {
+  "vm_hwm_bytes": 5769580544,
+  "peak_rss_sampled_bytes": 5770162176,
+  "peak_anon_sampled_bytes": 616480768,
+  "ru_maxrss_bytes": 5769580544
+ },
+ "groups": 125182347
+}

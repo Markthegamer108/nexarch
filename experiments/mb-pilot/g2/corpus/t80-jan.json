@@ -1,0 +1,40 @@
+{
+ "label": "t80-2024-01",
+ "expect": 236453680,
+ "count_ok": true,
+ "stats": {
+  "records": 236453680,
+  "padding_not_zero": 0,
+  "over_32_pieces": 0,
+  "stm_not_0_or_1": 0,
+  "h1_candidates": 1256940,
+  "key_matches": 1256940,
+  "matched_records": 1256940,
+  "collision_records": 0,
+  "m2_occupancy_candidates": 352320,
+  "m2_matched_pairs": 10544
+ },
+ "rows_hit": 588756,
+ "sample_hits": 2293,
+ "members": [
+  {
+   "name": "stdin",
+   "records": 236453680,
+   "bytes": 7566517760,
+   "sha256": "1b494f32497eed8e9fd3875883593e33728d8ecf6fe48fa9445fed6872ce6215",
+   "zip_size": null,
+   "zip_crc32": null,
+   "crc_verified": false,
+   "seconds": 479.2
+  }
+ ],
+ "seconds": 479.2,
+ "records_per_s": 493400,
+ "memory": {
+  "vm_hwm_bytes": 5767483392,
+  "peak_rss_sampled_bytes": 5767774208,
+  "peak_anon_sampled_bytes": 616448000,
+  "ru_maxrss_bytes": 5767483392
+ },
+ "groups": 125182347
+}

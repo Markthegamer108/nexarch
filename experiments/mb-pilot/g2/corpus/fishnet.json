@@ -1,0 +1,41 @@
+{
+ "label": "fishnet-2025-01",
+ "expect": 435613130,
+ "count_ok": true,
+ "stats": {
+  "records": 435613130,
+  "padding_not_zero": 0,
+  "over_32_pieces": 0,
+  "stm_not_0_or_1": 0,
+  "h1_candidates": 966916,
+  "key_matches": 966916,
+  "matched_records": 966916,
+  "collision_records": 0,
+  "m2_occupancy_candidates": 193926,
+  "m2_matched_pairs": 21049
+ },
+ "rows_hit": 351090,
+ "sample_hits": 1966,
+ "members": [
+  {
+   "name": "fishnet-2025-01.bin",
+   "records": 435613130,
+   "bytes": 13939620160,
+   "sha256": "795cddb7869cc66fe58c8ecc111629eceb9b56e2a0235e57fa269b5e7302905e",
+   "zip_size": 13939620160,
+   "zip_crc32": "a2905624",
+   "crc_verified": true,
+   "seconds": 214.0,
+   "size_matches_zip_entry": true
+  }
+ ],
+ "seconds": 214.1,
+ "records_per_s": 2034950,
+ "memory": {
+  "vm_hwm_bytes": 5895655424,
+  "peak_rss_sampled_bytes": 5849575424,
+  "peak_anon_sampled_bytes": 697253888,
+  "ru_maxrss_bytes": 5895655424
+ },
+ "groups": 125182347
+}

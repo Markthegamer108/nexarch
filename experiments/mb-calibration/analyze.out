@@ -1,0 +1,25 @@
+metric                            wrongIsRight_nodes5000  data_pv-2_diff-100_nod        nodes5000pv2_UHO           T80 reference
+n                                                  10000                   10000                   10000                   30000
+n_mate                                                 2                      32                       9                    1201
+pearson                                           0.9561                  0.9423                  0.9417                  0.8474
+spearman                                          0.9282                  0.9696                  0.9701                  0.9456
+mae                                              45.2644                114.1533                 60.6635                668.4972
+median_abs                                          20.0                    38.0                    34.0                    15.0
+mean_signed_y_minus_x                             6.1595                  8.0534                  6.9446                -19.7367
+ols_slope_y_on_x_abs_le_2000                      0.8815                  0.6505                  0.8771                  0.4815
+sign_agree_both_ge30                              0.9961                  0.9964                  0.9933                  0.9988
+sign_agree_both_ge100                                1.0                  0.9996                  0.9998                     1.0
+large_diff_gt_100                                  0.122                  0.2579                  0.1646                  0.1326
+large_diff_gt_300                                 0.0128                  0.0992                  0.0173                  0.0869
+large_diff_gt_600                                 0.0032                  0.0402                  0.0043                  0.0741
+label_near0_sf_decisive                           0.0008                  0.0009                  0.0006                     0.0
+label_decisive_sf_near0                           0.0003                  0.0004                     0.0                  0.0002
+mate_positions                                         2                      32                       9                    1201
+mate_label_sign_agrees                               1.0                     1.0                     1.0                     1.0
+mate_label_abs_ge_1000                               1.0                  0.9375                  0.7778                     1.0
+mate_label_abs_le_50                                 0.0                     0.0                     0.0                     0.0
+wrongIsRight_nodes5000pv2: Brier label 0.0401  SF19 0.0409  calibrated 0.0419
+data_pv-2_diff-100_nodes-5000: Brier label 0.05  SF19 0.0576  calibrated 0.0581
+nodes5000pv2_UHO: Brier label 0.056  SF19 0.0584  calibrated 0.0594
+T80 reference: Brier label 0.0666  SF19 0.0738  calibrated 0.0749
+T80 builder check: {'max_abs_diff': 0.059, 'mean_abs_diff': 0.0125}

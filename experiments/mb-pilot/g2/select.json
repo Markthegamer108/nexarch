@@ -1,0 +1,177 @@
+{
+ "targets": {
+  "wrongIsRight_nodes5000pv2": 60000000,
+  "nodes5000pv2_UHO": 40000000
+ },
+ "stages": {
+  "wrongIsRight_nodes5000pv2": {
+   "distinct_positions": 64119408,
+   "in_corpus": 1953042,
+   "in_h1024_extra_selfplay_only": 5669,
+   "uho_book_only": 0,
+   "unique_new": 62160697
+  },
+  "nodes5000pv2_UHO": {
+   "distinct_positions": 61062939,
+   "in_corpus": 719361,
+   "in_h1024_extra_selfplay_only": 2209,
+   "uho_book_only": 0,
+   "unique_new": 60341369
+  }
+ },
+ "corpus_sources": {
+  "t80-jan": {
+   "records": 236453680,
+   "rows_hit": 588756,
+   "rows_hit_by_pilot_source": {
+    "wrongIsRight_nodes5000pv2": 454312,
+    "nodes5000pv2_UHO": 134444
+   },
+   "matched_records": 1256940,
+   "collision_records": 0,
+   "padding_not_zero": 0
+  },
+  "t80-feb": {
+   "records": 425309969,
+   "rows_hit": 865078,
+   "rows_hit_by_pilot_source": {
+    "wrongIsRight_nodes5000pv2": 660083,
+    "nodes5000pv2_UHO": 204995
+   },
+   "matched_records": 2245205,
+   "collision_records": 0,
+   "padding_not_zero": 0
+  },
+  "t80-mar": {
+   "records": 538931679,
+   "rows_hit": 1003044,
+   "rows_hit_by_pilot_source": {
+    "wrongIsRight_nodes5000pv2": 761323,
+    "nodes5000pv2_UHO": 241721
+   },
+   "matched_records": 2873635,
+   "collision_records": 0,
+   "padding_not_zero": 0
+  },
+  "selfplay-1122": {
+   "records": 83101759,
+   "rows_hit": 445281,
+   "rows_hit_by_pilot_source": {
+    "wrongIsRight_nodes5000pv2": 336491,
+    "nodes5000pv2_UHO": 108790
+   },
+   "matched_records": 992605,
+   "collision_records": 0,
+   "padding_not_zero": 0
+  },
+  "graded-g3": {
+   "records": 33516621,
+   "rows_hit": 209519,
+   "rows_hit_by_pilot_source": {
+    "wrongIsRight_nodes5000pv2": 159100,
+    "nodes5000pv2_UHO": 50419
+   },
+   "matched_records": 394069,
+   "collision_records": 0,
+   "padding_not_zero": 0
+  },
+  "fishnet": {
+   "records": 435613130,
+   "rows_hit": 351090,
+   "rows_hit_by_pilot_source": {
+    "wrongIsRight_nodes5000pv2": 272160,
+    "nodes5000pv2_UHO": 78930
+   },
+   "matched_records": 966916,
+   "collision_records": 0,
+   "padding_not_zero": 0
+  },
+  "lichess": {
+   "records": 289759105,
+   "rows_hit": 921439,
+   "rows_hit_by_pilot_source": {
+    "wrongIsRight_nodes5000pv2": 683380,
+    "nodes5000pv2_UHO": 238059
+   },
+   "matched_records": 921555,
+   "collision_records": 0,
+   "padding_not_zero": 0
+  },
+  "selfplay-aws": {
+   "records": 1189526,
+   "rows_hit": 14765,
+   "rows_hit_by_pilot_source": {
+    "wrongIsRight_nodes5000pv2": 12096,
+    "nodes5000pv2_UHO": 2669
+   },
+   "matched_records": 25375,
+   "collision_records": 0,
+   "padding_not_zero": 0
+  },
+  "selfplay-1124": {
+   "records": 605640,
+   "rows_hit": 12681,
+   "rows_hit_by_pilot_source": {
+    "wrongIsRight_nodes5000pv2": 10388,
+    "nodes5000pv2_UHO": 2293
+   },
+   "matched_records": 13668,
+   "collision_records": 0,
+   "padding_not_zero": 0
+  }
+ },
+ "corpus_records": 2042685943,
+ "build_groups": {
+  "entries": 133059067,
+  "groups": 125182347,
+  "key_groups": 125182347,
+  "hash_free_groups": 125182347,
+  "key_collisions": 0,
+  "key_mismatch": 0,
+  "groups_wir": 64119408,
+  "groups_n5k_only": 61062939,
+  "groups_in_both": 1218517,
+  "wir_within_source_duplicates": 4731451,
+  "n5k_within_source_duplicates": 879988,
+  "n5k_records_attributed_to_wir": 2265281
+ },
+ "shortfall": {},
+ "written": true,
+ "outputs": {
+  "wrongIsRight_nodes5000pv2": {
+   "file": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-wrongIsRight-60M.bin",
+   "records": 60000000,
+   "bytes": 1920000000,
+   "sha256": "61defe7255745440f93b0eb3dc8770aabfe8075e4411d04f8023e19869c6818b",
+   "max_selected_key_row": 120827923
+  },
+  "nodes5000pv2_UHO": {
+   "file": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-nodes5000-40M.bin",
+   "records": 40000000,
+   "bytes": 1280000000,
+   "sha256": "198feea8f59019ca70a62fe0378e9c493fb3e544109f7d4350dae0858f7143d6",
+   "max_selected_key_row": 82984091
+  }
+ },
+ "split": {
+  "wrongIsRight_nodes5000pv2": 0.6,
+  "nodes5000pv2_UHO": 0.4
+ },
+ "mixture": {
+  "corpus": 2042685943,
+  "pilot": 100000000,
+  "total": 2142685943,
+  "pilot_share": 0.04667,
+  "with_h1024_extra_selfplay": {
+   "total": 2144481109,
+   "pilot_share": 0.046631
+  }
+ },
+ "seconds": 76.4,
+ "memory": {
+  "vm_hwm_bytes": 4296581120,
+  "peak_rss_sampled_bytes": 4160913408,
+  "peak_anon_sampled_bytes": 1759477760,
+  "ru_maxrss_bytes": 4296581120
+ }
+}

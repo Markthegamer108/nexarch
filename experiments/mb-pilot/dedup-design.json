@@ -1,0 +1,26 @@
+{
+ "n_corpus": 2042685943,
+ "n_pilot_raw": 120000000,
+ "collision": {
+  "64bit_expected_collisions_2.14B": 0.11309762430315748,
+  "128bit_expected_collisions_2.14B": 6.131034498621636e-21,
+  "64bit_note": "not collision-proof at this scale; not used for dedup",
+  "128bit_note": "used; full canonical key available as an optional final check"
+ },
+ "bloom": {
+  "bits": 34359738368,
+  "hashes": 12,
+  "bytes": 4294967296,
+  "fpr": 0.000309807652351646,
+  "expected_false_positives_120M": 37176.91828219752,
+  "positives": "verified against a second corpus pass using the 128-bit key; none discarded on the Bloom result alone",
+  "loss_of_unique_positions": "0 from Bloom false positives; 128-bit collision bound above"
+ },
+ "empirical": {
+  "records": 3956296,
+  "unique_64bit": 3808300,
+  "unique_128bit": 3808300,
+  "unique_full_25byte": 3808300,
+  "same_counts": true
+ }
+}

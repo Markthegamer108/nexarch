@@ -1,0 +1,9 @@
+{
+ "label": "selfplay",
+ "records": 83101759,
+ "matched_records": 301298,
+ "sample_fps": 3808300,
+ "sample_fps_matched": 37156,
+ "seconds": 23.5,
+ "npz": "/home/mark/.cache/nexarch-mb-audit/work/ov-selfplay.npz"
+}

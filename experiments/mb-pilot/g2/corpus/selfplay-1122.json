@@ -1,0 +1,40 @@
+{
+ "label": "selfplay-2026-11-22",
+ "expect": 83101759,
+ "count_ok": true,
+ "stats": {
+  "records": 83101759,
+  "padding_not_zero": 0,
+  "over_32_pieces": 0,
+  "stm_not_0_or_1": 0,
+  "h1_candidates": 992605,
+  "key_matches": 992605,
+  "matched_records": 992605,
+  "collision_records": 0,
+  "m2_occupancy_candidates": 156926,
+  "m2_matched_pairs": 10345
+ },
+ "rows_hit": 445281,
+ "sample_hits": 2401,
+ "members": [
+  {
+   "name": "data/selfplay-2026-11-22.bin",
+   "records": 83101759,
+   "bytes": 2659256288,
+   "sha256": "5106a17f15eae6763cfb3fe472731d71a1db63305711abdd19640ac56395e4f6",
+   "zip_size": null,
+   "zip_crc32": null,
+   "crc_verified": false,
+   "seconds": 78.5
+  }
+ ],
+ "seconds": 78.6,
+ "records_per_s": 1057753,
+ "memory": {
+  "vm_hwm_bytes": 5767606272,
+  "peak_rss_sampled_bytes": 5768351744,
+  "peak_anon_sampled_bytes": 616484864,
+  "ru_maxrss_bytes": 5767606272
+ },
+ "groups": 125182347
+}

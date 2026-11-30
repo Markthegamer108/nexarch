@@ -1,0 +1,41 @@
+{
+ "label": "B-zip",
+ "expect": 1000000,
+ "count_ok": true,
+ "stats": {
+  "records": 1000000,
+  "padding_not_zero": 0,
+  "over_32_pieces": 0,
+  "stm_not_0_or_1": 0,
+  "h1_candidates": 1000000,
+  "key_matches": 1000000,
+  "matched_records": 1000000,
+  "collision_records": 0,
+  "m2_occupancy_candidates": 2731,
+  "m2_matched_pairs": 2598
+ },
+ "rows_hit": 986151,
+ "sample_hits": 2516,
+ "members": [
+  {
+   "name": "B.bin",
+   "records": 1000000,
+   "bytes": 32000000,
+   "sha256": "a5750e4559180273ad99b32a260f64c9e120f54a99d36ce440fcb9277d74910e",
+   "zip_size": 32000000,
+   "zip_crc32": "6b275f67",
+   "crc_verified": true,
+   "seconds": 0.5,
+   "size_matches_zip_entry": true
+  }
+ ],
+ "seconds": 0.5,
+ "records_per_s": 1999268,
+ "memory": {
+  "vm_hwm_bytes": 287911936,
+  "peak_rss_sampled_bytes": 164528128,
+  "peak_anon_sampled_bytes": 62296064,
+  "ru_maxrss_bytes": 287911936
+ },
+ "groups": 1954797
+}

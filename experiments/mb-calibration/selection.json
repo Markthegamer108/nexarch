@@ -1,0 +1,30 @@
+{
+ "n": 10000,
+ "seed": 20261129,
+ "files": {
+  "wrongIsRight_nodes5000pv2": {
+   "source": "/home/mark/.cache/nexarch-mb-audit/work/mb-wrongIsRight_nodes5000pv2.bin",
+   "source_records": 307608,
+   "source_sha256": "f878b2d7fc69a66f8139c8d08dc30e29a2686c46d0a93a3ef0c55bd6aa1b0a26",
+   "selected": 10000,
+   "output": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.bin",
+   "output_sha256": "a19f37959dce02df7dfbc508c7f8c6372377ceff9dd5eb38092faef158e1dddb"
+  },
+  "data_pv-2_diff-100_nodes-5000": {
+   "source": "/home/mark/.cache/nexarch-mb-audit/work/mb-data_pv-2_diff-100_nodes-5000.bin",
+   "source_records": 304981,
+   "source_sha256": "af05e1f2e705ddcf8e8d7b94c576129333f6251693be0d8ed6fa01088e7192d8",
+   "selected": 10000,
+   "output": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.bin",
+   "output_sha256": "7da8045bacc94d670d32d6e9911afdb52eceeb56a2fee761ec4144b522e836f4"
+  },
+  "nodes5000pv2_UHO": {
+   "source": "/home/mark/.cache/nexarch-mb-audit/work/mb-nodes5000pv2_UHO.bin",
+   "source_records": 302540,
+   "source_sha256": "3bfab560ef15aa01ef6cf1bce4976dbd04bce08df4096e2bbba05037174e441a",
+   "selected": 10000,
+   "output": "experiments/mb-calibration/calib-nodes5000pv2_UHO.bin",
+   "output_sha256": "6abc8e833e0a66afe6de1d04d3ecfa157a05a4f35ffc7781b425af1138aa14bc"
+  }
+ }
+}

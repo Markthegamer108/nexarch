@@ -1,0 +1,5 @@
+checking graders:
+  ok    referee          Stockfish 19                     -733 cp    297 ms
+loaded 10,000 positions from ['experiments/mb-calibration/calib-nodes5000pv2_UHO.bin']
+grading 10,000 positions (shard 0/1), 6 workers, roles: referee[1]
+done: 10,000 positions -> experiments/mb-calibration/calib-nodes5000pv2_UHO.sf19 in 0.02 h

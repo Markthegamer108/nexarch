@@ -1,0 +1,28 @@
+T60T70wIsRightFarseer: 8,348,919 range records (fullmove >= 16), 240,630 of 3,184,145 sample positions present
+data_pv-2_diff-100_nodes-5000: 7,193,596 range records (fullmove >= 16), 275,166 of 3,184,145 sample positions present
+dfrc_n5000: 7,404,539 range records (fullmove >= 16), 277,045 of 3,184,145 sample positions present
+farseerT74: 8,417,854 range records (fullmove >= 16), 238,788 of 3,184,145 sample positions present
+farseerT75: 8,271,840 range records (fullmove >= 16), 234,243 of 3,184,145 sample positions present
+farseerT76: 7,897,983 range records (fullmove >= 16), 229,900 of 3,184,145 sample positions present
+fishpack32: 8,655,682 range records (fullmove >= 16), 240,450 of 3,184,145 sample positions present
+multinet_pv-2_diff-100_nodes-5000: 7,569,739 range records (fullmove >= 16), 277,129 of 3,184,145 sample positions present
+nodes5000pv2_UHO: 7,453,477 range records (fullmove >= 16), 272,014 of 3,184,145 sample positions present
+test80-2022-08-aug-16tb7p.v6-dd.min: 7,791,540 range records (fullmove >= 16), 259,448 of 3,184,145 sample positions present
+training_data_pylon: 7,932,127 range records (fullmove >= 16), 231,003 of 3,184,145 sample positions present
+wrongIsRight_nodes5000pv2: 6,785,694 range records (fullmove >= 16), 272,789 of 3,184,145 sample positions present
+wrongNNUE_02_d9: 7,471,059 range records (fullmove >= 16), 276,044 of 3,184,145 sample positions present
+containment (share of A's sample found in B's ranges / B's coverage; 1.0 = contained)
+A                                     T60T70wIs  data_pv-2  dfrc_n500  farseerT7  farseerT7  farseerT7  fishpack3  multinet_  nodes5000  test80-20  training_  wrongIsRi  wrongNNUE
+T60T70wIsRightFarseer                         -      0.003      0.003       0.01       0.01       0.01      0.003      0.004      0.005      0.001      0.009      0.009      0.013
+data_pv-2_diff-100_nodes-5000             0.003          -      0.008      0.001      0.002      0.001      0.003      0.008      0.004        0.0      0.001      0.008      0.006
+dfrc_n5000                                0.003      0.008          -      0.001      0.001      0.001      0.002      0.006      0.004        0.0      0.001      0.007      0.006
+farseerT74                                0.013      0.001      0.001          -      0.017      0.016      0.001      0.002      0.001        0.0      0.014      0.002      0.018
+farseerT75                                0.012      0.001      0.001      0.017          -      0.016      0.001      0.002      0.001      0.001      0.014      0.002      0.017
+farseerT76                                0.011      0.001      0.001      0.015      0.016          -      0.001      0.002      0.001        0.0      0.012      0.002      0.016
+fishpack32                                0.004      0.004      0.004      0.002      0.003      0.003          -      0.006      0.005        0.0      0.002      0.008      0.007
+multinet_pv-2_diff-100_nodes-5000         0.005      0.008      0.006      0.002      0.002      0.002      0.004          -      0.005        0.0      0.002      0.009      0.008
+nodes5000pv2_UHO                          0.005      0.004      0.003      0.001      0.001      0.001      0.004      0.004          -        0.0      0.001      0.014      0.006
+test80-2022-08-aug-16tb7p.v6-dd.min       0.001        0.0        0.0        0.0      0.001      0.001        0.0        0.0        0.0          -        0.0        0.0        0.0
+training_data_pylon                       0.009      0.001      0.001      0.012      0.012      0.011      0.001      0.002      0.001        0.0          -      0.002      0.012
+wrongIsRight_nodes5000pv2                 0.015      0.011      0.009      0.003      0.003      0.003      0.008      0.012      0.021        0.0      0.003          -      0.017
+wrongNNUE_02_d9                            0.02      0.006      0.006      0.024      0.025      0.023      0.005      0.009      0.007      0.001       0.02      0.014          -

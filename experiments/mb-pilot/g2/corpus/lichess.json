@@ -1,0 +1,250 @@
+{
+ "label": "lichess-evals",
+ "expect": 289759105,
+ "count_ok": true,
+ "stats": {
+  "records": 289759105,
+  "padding_not_zero": 0,
+  "over_32_pieces": 0,
+  "stm_not_0_or_1": 0,
+  "h1_candidates": 921555,
+  "key_matches": 921555,
+  "matched_records": 921555,
+  "collision_records": 0,
+  "m2_occupancy_candidates": 199161,
+  "m2_matched_pairs": 4399
+ },
+ "rows_hit": 921439,
+ "sample_hits": 4398,
+ "members": [
+  {
+   "name": "lichess-data_0000.bin",
+   "records": 10545345,
+   "bytes": 337451040,
+   "sha256": "f5406f36c59d6de255aae15eab98df52e1d87fb101f93ef620ea1084d224169c",
+   "zip_size": 337451040,
+   "zip_crc32": "bbe5051f",
+   "crc_verified": true,
+   "seconds": 6.4,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0001.bin",
+   "records": 11779856,
+   "bytes": 376955392,
+   "sha256": "3e1d2eb63ef2a6c36734489ca8a8124749449eb4cc8186405d08828c9483d4e4",
+   "zip_size": 376955392,
+   "zip_crc32": "75db8ac8",
+   "crc_verified": true,
+   "seconds": 6.8,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0002.bin",
+   "records": 12256212,
+   "bytes": 392198784,
+   "sha256": "1fb1557faa56cce2b561b705ab67d413faad52cff0e6bdfe81410c21987620eb",
+   "zip_size": 392198784,
+   "zip_crc32": "cd7b2877",
+   "crc_verified": true,
+   "seconds": 6.3,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0003.bin",
+   "records": 12558613,
+   "bytes": 401875616,
+   "sha256": "95c9fbcbc999bb75761d8ee5dd86fa16308cbba666a09f7a8f9495fd1e9e88cc",
+   "zip_size": 401875616,
+   "zip_crc32": "191bb097",
+   "crc_verified": true,
+   "seconds": 6.3,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0004.bin",
+   "records": 12832596,
+   "bytes": 410643072,
+   "sha256": "ea36ee4796a0db69f235eb949f73ec9bae01a846cd30d55606d2a148deae3e39",
+   "zip_size": 410643072,
+   "zip_crc32": "80c41de7",
+   "crc_verified": true,
+   "seconds": 6.2,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0005.bin",
+   "records": 13011071,
+   "bytes": 416354272,
+   "sha256": "e711392218d27ad22513f7d6cf3292e551e040cbd08a20098460f99be6886378",
+   "zip_size": 416354272,
+   "zip_crc32": "8dfb71f0",
+   "crc_verified": true,
+   "seconds": 6.3,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0006.bin",
+   "records": 13259910,
+   "bytes": 424317120,
+   "sha256": "a6f88dab9f72d8b4247089e1e51e02135d2bfd832037a4a303fdedb2e35545e6",
+   "zip_size": 424317120,
+   "zip_crc32": "ad1b2f36",
+   "crc_verified": true,
+   "seconds": 6.5,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0007.bin",
+   "records": 14523255,
+   "bytes": 464744160,
+   "sha256": "df8baa6d9a31ec2e9729d2717eedad282ea41f4600d65341b4283a6813305fc8",
+   "zip_size": 464744160,
+   "zip_crc32": "4d2d6e93",
+   "crc_verified": true,
+   "seconds": 7.7,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0008.bin",
+   "records": 17359773,
+   "bytes": 555512736,
+   "sha256": "7235836e0044f02174c5c177fd8834cbef665a36e5ad9cfb6f7919f55b1e0487",
+   "zip_size": 555512736,
+   "zip_crc32": "1e92ecba",
+   "crc_verified": true,
+   "seconds": 8.5,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0009.bin",
+   "records": 14969509,
+   "bytes": 479024288,
+   "sha256": "c5e3af9b87a71c905f865a4c8370abc09b9725aa10d4cfefccaaa00775a90cdd",
+   "zip_size": 479024288,
+   "zip_crc32": "e4ec0bb3",
+   "crc_verified": true,
+   "seconds": 7.3,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0010.bin",
+   "records": 14986008,
+   "bytes": 479552256,
+   "sha256": "45fb0d9a7acbfeca6e943bad4ddc5486e07a8c2f8f383008bcdf492b42d8fa9a",
+   "zip_size": 479552256,
+   "zip_crc32": "0f1397a4",
+   "crc_verified": true,
+   "seconds": 7.6,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0011.bin",
+   "records": 14903601,
+   "bytes": 476915232,
+   "sha256": "4d5d4d449e00c9934e0b8d1886fd8100f2f15b4ea5a60b8484c636ca4da1e6b9",
+   "zip_size": 476915232,
+   "zip_crc32": "7d3ec4ed",
+   "crc_verified": true,
+   "seconds": 7.4,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0012.bin",
+   "records": 14861765,
+   "bytes": 475576480,
+   "sha256": "18b6b728854605d6ea3f90bea72463e402869814f8e5de7742e2d894cc8425f8",
+   "zip_size": 475576480,
+   "zip_crc32": "bafc5f5a",
+   "crc_verified": true,
+   "seconds": 7.3,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0013.bin",
+   "records": 14929587,
+   "bytes": 477746784,
+   "sha256": "6b7b0f05c610e7b680402a81ea818c39d653856f4fb5149652438e4e8063308b",
+   "zip_size": 477746784,
+   "zip_crc32": "57c3a0cf",
+   "crc_verified": true,
+   "seconds": 7.8,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0014.bin",
+   "records": 14978512,
+   "bytes": 479312384,
+   "sha256": "2a5e59e74125b1f30dea908b958f725b27de8500520e119e1ff3dfc5cac9f877",
+   "zip_size": 479312384,
+   "zip_crc32": "53fc125c",
+   "crc_verified": true,
+   "seconds": 7.5,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0015.bin",
+   "records": 15469564,
+   "bytes": 495026048,
+   "sha256": "f129c8d305155abe1898c4bb196d07e6e4dcd0ed0a96ec100f8658780af4b460",
+   "zip_size": 495026048,
+   "zip_crc32": "61c54185",
+   "crc_verified": true,
+   "seconds": 8.2,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0016.bin",
+   "records": 15691040,
+   "bytes": 502113280,
+   "sha256": "e33ebd1ea8d2d6c887a6a83a118568ed623882849fd5a18dee1be76e1e55981e",
+   "zip_size": 502113280,
+   "zip_crc32": "077094dd",
+   "crc_verified": true,
+   "seconds": 8.2,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0017.bin",
+   "records": 16528432,
+   "bytes": 528909824,
+   "sha256": "9ab8bc3f827ac90938b733f99b03480f1c6ced8bad11f61b55fb9bc8b37bab4e",
+   "zip_size": 528909824,
+   "zip_crc32": "2e1824d6",
+   "crc_verified": true,
+   "seconds": 8.8,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0018.bin",
+   "records": 17067269,
+   "bytes": 546152608,
+   "sha256": "ed70f5ab3229bfcccbea9a6e9d9b4a301869fa4571be8193bd81ebdade1b7c7c",
+   "zip_size": 546152608,
+   "zip_crc32": "89b4c4d3",
+   "crc_verified": true,
+   "seconds": 8.6,
+   "size_matches_zip_entry": true
+  },
+  {
+   "name": "lichess-data_0019.bin",
+   "records": 17247187,
+   "bytes": 551909984,
+   "sha256": "855be912ff209ecc063aca68d5a7f548bd8453636722669d97612005b1322f28",
+   "zip_size": 551909984,
+   "zip_crc32": "48dc8360",
+   "crc_verified": true,
+   "seconds": 8.6,
+   "size_matches_zip_entry": true
+  }
+ ],
+ "seconds": 148.4,
+ "records_per_s": 1952826,
+ "memory": {
+  "vm_hwm_bytes": 5902360576,
+  "peak_rss_sampled_bytes": 5852954624,
+  "peak_anon_sampled_bytes": 697753600,
+  "ru_maxrss_bytes": 5902360576
+ },
+ "groups": 125182347
+}

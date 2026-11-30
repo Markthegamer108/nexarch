@@ -1,0 +1,3 @@
+wrongIsRight_nodes5000pv2: valid True checks {'nonscore_byte_mismatch_records': 0, 'formula_mismatch_records': 0, 'nonfinite': 0, 'below_table': 223, 'above_table': 16, 'p_clipped_low': 0, 'p_clipped_high': 0, 'sign_change_raw_ge30': 0, 'sign_change_raw_nonzero': 1197046, 'result_draw': 36599268} seconds 39.0
+nodes5000pv2_UHO: valid True checks {'nonscore_byte_mismatch_records': 0, 'formula_mismatch_records': 0, 'nonfinite': 0, 'below_table': 124, 'above_table': 43, 'p_clipped_low': 0, 'p_clipped_high': 0, 'sign_change_raw_ge30': 0, 'sign_change_raw_nonzero': 828690, 'result_draw': 17948616} seconds 70.9
+{"clip_bound": 2763, "seconds": 125.2}

@@ -1,0 +1,40 @@
+{
+ "label": "t80-slice",
+ "expect": 3000000,
+ "count_ok": true,
+ "stats": {
+  "records": 3000000,
+  "padding_not_zero": 0,
+  "over_32_pieces": 0,
+  "stm_not_0_or_1": 0,
+  "h1_candidates": 1083,
+  "key_matches": 1083,
+  "matched_records": 1083,
+  "collision_records": 0,
+  "m2_occupancy_candidates": 99,
+  "m2_matched_pairs": 2
+ },
+ "rows_hit": 977,
+ "sample_hits": 1,
+ "members": [
+  {
+   "name": "stdin",
+   "records": 3000000,
+   "bytes": 96000000,
+   "sha256": "99ec3f388ee84fcafe63178d609b710eb3d375de71e67baa45db73a4ad89520e",
+   "zip_size": null,
+   "zip_crc32": null,
+   "crc_verified": false,
+   "seconds": 1.3
+  }
+ ],
+ "seconds": 1.3,
+ "records_per_s": 2274790,
+ "memory": {
+  "vm_hwm_bytes": 445161472,
+  "peak_rss_sampled_bytes": 379686912,
+  "peak_anon_sampled_bytes": 342089728,
+  "ru_maxrss_bytes": 445161472
+ },
+ "groups": 1954797
+}

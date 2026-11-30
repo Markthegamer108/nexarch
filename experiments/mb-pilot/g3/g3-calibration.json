@@ -1,0 +1,347 @@
+{
+ "clip_bound": 2763,
+ "sources": {
+  "wrongIsRight_nodes5000pv2": {
+   "input": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-wrongIsRight-60M.bin",
+   "calibration": "experiments/mb-calibration/calibration-wrongIsRight_nodes5000pv2.json",
+   "output": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin",
+   "input_sha256_ok": true,
+   "calibration_sha256_ok": true,
+   "copy_sha256_ok": true,
+   "tool_command": "tools/rescale_scores.py --calibration experiments/mb-calibration/calibration-wrongIsRight_nodes5000pv2.json /home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin",
+   "tool_stdout": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin: 60,000,000 positions rescaled in 17s",
+   "tool_returncode": 0,
+   "marker": "official-stockfish/master-binpacks wrongIsRight_nodes5000pv2, 10,000 positions graded by Stockfish 19 at 20k nodes (1 thread, 16 MB hash)",
+   "checks": {
+    "nonscore_byte_mismatch_records": 0,
+    "formula_mismatch_records": 0,
+    "nonfinite": 0,
+    "below_table": 223,
+    "above_table": 16,
+    "p_clipped_low": 0,
+    "p_clipped_high": 0,
+    "sign_change_raw_ge30": 0,
+    "sign_change_raw_nonzero": 1197046,
+    "result_draw": 36599268
+   },
+   "all_records_valid": true,
+   "mapping": {
+    "table_points": 27,
+    "table_x": [
+     -3419.0,
+     4213.0
+    ],
+    "table_p": [
+     0.0025,
+     0.9673
+    ],
+    "calibrated_range": [
+     -2396,
+     1355
+    ],
+    "monotone_non_decreasing": true,
+    "raw_zero_maps_to": 3
+   },
+   "raw_stm": {
+    "n": 60000000,
+    "mean": 2.281,
+    "std": 309.784,
+    "min": -4806,
+    "max": 4755,
+    "percentiles": {
+     "0.1": -1485.0,
+     "1": -913.0,
+     "5": -554.0,
+     "25": -49.0,
+     "50": 0.0,
+     "75": 53.0,
+     "95": 563.0,
+     "99": 922.0,
+     "99.9": 1492.0
+    },
+    "abs_percentiles": {
+     "50": 51.0,
+     "90": 560.0,
+     "99": 1069.0,
+     "99.9": 1723.0
+    },
+    "draw_band_le20": 0.376806,
+    "draw_band_le50": 0.499617,
+    "draw_band_le100": 0.607227,
+    "ge500": 0.12091,
+    "ge1000": 0.013585,
+    "ge2000": 0.000484,
+    "at_clip_2763": 0,
+    "mate_encoded_ge10000": 0,
+    "zero": 12205139
+   },
+   "calibrated_stm": {
+    "n": 60000000,
+    "mean": 8.633,
+    "std": 262.836,
+    "min": -2396,
+    "max": 1355,
+    "percentiles": {
+     "0.1": -838.0,
+     "1": -714.0,
+     "5": -513.0,
+     "25": -37.0,
+     "50": 3.0,
+     "75": 53.0,
+     "95": 541.0,
+     "99": 759.0,
+     "99.9": 900.0
+    },
+    "abs_percentiles": {
+     "50": 45.0,
+     "90": 525.0,
+     "99": 790.0,
+     "99.9": 900.0
+    },
+    "draw_band_le20": 0.395689,
+    "draw_band_le50": 0.518928,
+    "draw_band_le100": 0.626798,
+    "ge500": 0.111478,
+    "ge1000": 0.000439,
+    "ge2000": 7e-06,
+    "at_clip_2763": 0,
+    "mate_encoded_ge10000": 0,
+    "zero": 304651
+   },
+   "result_draw_share": 0.609988,
+   "by_phase": {
+    "middlegame_ge21": {
+     "share": 0.107055,
+     "cal_abs_mean": 96.49,
+     "cal_draw_band_le50": 0.474407,
+     "cal_ge500": 0.015715
+    },
+    "late_middlegame_11_20": {
+     "share": 0.431062,
+     "cal_abs_mean": 149.65,
+     "cal_draw_band_le50": 0.457389,
+     "cal_ge500": 0.086459
+    },
+    "endgame_le10": {
+     "share": 0.461883,
+     "cal_abs_mean": 171.86,
+     "cal_draw_band_le50": 0.58668,
+     "cal_ge500": 0.157024
+    }
+   },
+   "paired_scores": "/home/mark/.cache/nexarch-mb-pilot/g3/scores-wrongIsRight_nodes5000pv2.npz",
+   "output_sha256": "6533e38d5b32146369fa6bacecd12751b3381851512add3dab4ec6621bf69481",
+   "paired_scores_sha256": "776b86aef37c8f42359d4f65a93aa19e87da91c0b9a1a12fb2953f916c463996",
+   "seconds": 39.0
+  },
+  "nodes5000pv2_UHO": {
+   "input": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-nodes5000-40M.bin",
+   "calibration": "experiments/mb-calibration/calibration-nodes5000pv2_UHO.json",
+   "output": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin",
+   "input_sha256_ok": true,
+   "calibration_sha256_ok": true,
+   "copy_sha256_ok": true,
+   "tool_command": "tools/rescale_scores.py --calibration experiments/mb-calibration/calibration-nodes5000pv2_UHO.json /home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin",
+   "tool_stdout": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin: 40,000,000 positions rescaled in 50s",
+   "tool_returncode": 0,
+   "marker": "official-stockfish/master-binpacks nodes5000pv2_UHO, 10,000 positions graded by Stockfish 19 at 20k nodes (1 thread, 16 MB hash)",
+   "checks": {
+    "nonscore_byte_mismatch_records": 0,
+    "formula_mismatch_records": 0,
+    "nonfinite": 0,
+    "below_table": 124,
+    "above_table": 43,
+    "p_clipped_low": 0,
+    "p_clipped_high": 0,
+    "sign_change_raw_ge30": 0,
+    "sign_change_raw_nonzero": 828690,
+    "result_draw": 17948616
+   },
+   "all_records_valid": true,
+   "mapping": {
+    "table_points": 30,
+    "table_x": [
+     -4745.0,
+     4768.0
+    ],
+    "table_p": [
+     0.0516,
+     0.9108
+    ],
+    "calibrated_range": [
+     -1165,
+     929
+    ],
+    "monotone_non_decreasing": true,
+    "raw_zero_maps_to": 6
+   },
+   "raw_stm": {
+    "n": 40000000,
+    "mean": 3.974,
+    "std": 379.809,
+    "min": -4802,
+    "max": 4806,
+    "percentiles": {
+     "0.1": -1621.0,
+     "1": -1008.0,
+     "5": -660.0,
+     "25": -143.0,
+     "50": 0.0,
+     "75": 154.0,
+     "95": 665.0,
+     "99": 1015.0,
+     "99.9": 1646.0
+    },
+    "abs_percentiles": {
+     "50": 149.0,
+     "90": 663.0,
+     "99": 1177.0,
+     "99.9": 1904.0
+    },
+    "draw_band_le20": 0.208739,
+    "draw_band_le50": 0.302963,
+    "draw_band_le100": 0.41342,
+    "ge500": 0.175767,
+    "ge1000": 0.021305,
+    "ge2000": 0.000866,
+    "at_clip_2763": 1,
+    "mate_encoded_ge10000": 0,
+    "zero": 4069053
+   },
+   "calibrated_stm": {
+    "n": 40000000,
+    "mean": 12.162,
+    "std": 319.16,
+    "min": -1165,
+    "max": 929,
+    "percentiles": {
+     "0.1": -918.0,
+     "1": -755.0,
+     "5": -602.0,
+     "25": -116.0,
+     "50": 6.0,
+     "75": 142.0,
+     "95": 615.0,
+     "99": 824.0,
+     "99.9": 929.0
+    },
+    "abs_percentiles": {
+     "50": 129.0,
+     "90": 609.0,
+     "99": 855.0,
+     "99.9": 929.0
+    },
+    "draw_band_le20": 0.22052,
+    "draw_band_le50": 0.323182,
+    "draw_band_le100": 0.443252,
+    "ge500": 0.16086,
+    "ge1000": 0.000885,
+    "ge2000": 0.0,
+    "at_clip_2763": 0,
+    "mate_encoded_ge10000": 0,
+    "zero": 121922
+   },
+   "result_draw_share": 0.448715,
+   "by_phase": {
+    "middlegame_ge21": {
+     "share": 0.25258,
+     "cal_abs_mean": 161.34,
+     "cal_draw_band_le50": 0.216279,
+     "cal_ge500": 0.036136
+    },
+    "late_middlegame_11_20": {
+     "share": 0.406754,
+     "cal_abs_mean": 227.98,
+     "cal_draw_band_le50": 0.283452,
+     "cal_ge500": 0.162527
+    },
+    "endgame_le10": {
+     "share": 0.340667,
+     "cal_abs_mean": 251.45,
+     "cal_draw_band_le50": 0.449881,
+     "cal_ge500": 0.251343
+    }
+   },
+   "paired_scores": "/home/mark/.cache/nexarch-mb-pilot/g3/scores-nodes5000pv2_UHO.npz",
+   "output_sha256": "ff657cd54678c1c55558562d702bdcbbfc5324ab75d7a11f2aa180193e1d030a",
+   "paired_scores_sha256": "5c46cc78e2dbd7ea09c846e70a6a5a062b9aaada14f6d0e0ab46cb4daabbb48e",
+   "seconds": 70.9
+  }
+ },
+ "combined": {
+  "raw_stm": {
+   "n": 100000000,
+   "mean": 2.958,
+   "std": 339.533,
+   "min": -4806,
+   "max": 4806,
+   "percentiles": {
+    "0.1": -1531.0,
+    "1": -957.0,
+    "5": -604.0,
+    "25": -81.0,
+    "50": 0.0,
+    "75": 89.0,
+    "95": 612.0,
+    "99": 963.0,
+    "99.9": 1546.0
+   },
+   "abs_percentiles": {
+    "50": 85.0,
+    "90": 608.0,
+    "99": 1119.0,
+    "99.9": 1792.0
+   },
+   "draw_band_le20": 0.309579,
+   "draw_band_le50": 0.420955,
+   "draw_band_le100": 0.529704,
+   "ge500": 0.142853,
+   "ge1000": 0.016673,
+   "ge2000": 0.000637,
+   "at_clip_2763": 1,
+   "mate_encoded_ge10000": 0,
+   "zero": 16274192
+  },
+  "calibrated_stm": {
+   "n": 100000000,
+   "mean": 10.045,
+   "std": 286.702,
+   "min": -2396,
+   "max": 1355,
+   "percentiles": {
+    "0.1": -857.0,
+    "1": -735.0,
+    "5": -547.0,
+    "25": -63.0,
+    "50": 3.0,
+    "75": 86.0,
+    "95": 573.0,
+    "99": 785.0,
+    "99.9": 929.0
+   },
+   "abs_percentiles": {
+    "50": 75.0,
+    "90": 561.0,
+    "99": 814.0,
+    "99.9": 929.0
+   },
+   "draw_band_le20": 0.325621,
+   "draw_band_le50": 0.44063,
+   "draw_band_le100": 0.55338,
+   "ge500": 0.131231,
+   "ge1000": 0.000617,
+   "ge2000": 4e-06,
+   "at_clip_2763": 0,
+   "mate_encoded_ge10000": 0,
+   "zero": 426573
+  },
+  "result_draw_share": 0.545479
+ },
+ "seconds": 125.2,
+ "memory": {
+  "vm_hwm_bytes": 6174167040,
+  "peak_rss_sampled_bytes": 6174978048,
+  "peak_anon_sampled_bytes": 3528785920,
+  "ru_maxrss_bytes": 6174167040
+ }
+}

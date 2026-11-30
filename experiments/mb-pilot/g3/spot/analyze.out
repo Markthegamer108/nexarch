@@ -1,0 +1,10 @@
+grading: {'positions_graded': 1000, 'sf19_missing': 0, 'rerun_identical_scores': 1000, 'roles': ['referee'], 'engines': ['referee:Stockfish 19']} | invalid FENs: 0
+gate: {'criterion': 'population-weighted residual MAE <= 60.0 cp', 'population_mae': 45.5112, 'population_mae_95': [42.6991, 48.4806], 'sample_mae': 54.381, 'sample_mae_95': [51.2098, 57.6153], 'pass_population': True, 'pass_sample': True, 'per_source_population_pass': {'wrongIsRight_nodes5000pv2': True, 'nodes5000pv2_UHO': True}}
+overall                    population n 1000 mates 0 MAE 45.5112 med 24.0 bias -1.9258 r 0.9716 slope 1.0359 >100 0.1225 >300 0.0058 |dp| 0.0227
+overall                    sample     n 1000 mates 0 MAE 54.381 med 34.0 bias -2.773 r 0.9693 slope 1.0182 >100 0.16 >300 0.006 |dp| 0.0273
+wrongIsRight_nodes5000pv2  population n  600 mates 0 MAE 37.6628 med 18.0 bias -2.1273 r 0.9729 slope 1.0212 >100 0.0924 >300 0.0013 |dp| 0.0197
+wrongIsRight_nodes5000pv2  sample     n  600 mates 0 MAE 51.5217 med 31.0 bias -1.7983 r 0.968 slope 0.9998 >100 0.1467 >300 0.0033 |dp| 0.0267
+nodes5000pv2_UHO           population n  400 mates 0 MAE 57.2838 med 36.0 bias -1.6236 r 0.9706 slope 1.0492 >100 0.1675 >300 0.0125 |dp| 0.0273
+nodes5000pv2_UHO           sample     n  400 mates 0 MAE 58.67 med 39.0 bias -4.235 r 0.9711 slope 1.0405 >100 0.18 >300 0.01 |dp| 0.0282
+raw labels: {'overall': (53.6756, 62.369), 'wrongIsRight_nodes5000pv2': (44.5194, 58.9), 'nodes5000pv2_UHO': (67.4099, 67.5725)}
+bootstrap: {'overall': {'mae_population': [42.6991, 48.4806], 'mae_sample': [51.2098, 57.6153], 'bias_population': [-6.3391, 2.4767]}, 'wrongIsRight_nodes5000pv2': {'mae_population': [34.6837, 40.7237], 'mae_sample': [47.708, 55.6885], 'bias_population': [-6.947, 2.6578]}, 'nodes5000pv2_UHO': {'mae_population': [51.5399, 62.9617], 'mae_sample': [53.4297, 63.8903], 'bias_population': [-10.5129, 7.1734]}}

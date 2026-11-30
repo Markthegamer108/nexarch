@@ -96,8 +96,16 @@ implications below must be reviewed. **No combined dataset is published yet.**
 
 **Incompatibility note:** Combining ODbL-1.0 (T80) with CC0-1.0 (Lichess) in one published dataset means the combined dataset inherits ODbL's share-alike obligation. This is permitted but must be clearly labelled. Do not publish a combined Kaggle dataset until this has been reviewed and the licence is correctly stated in `dataset-metadata.json`.
 
-**Not in corpus (blocked or deferred):**
-- `official-stockfish/master-binpacks` (ODbL-1.0): ingestion blocked by redistribution terms — not in the corpus.
+**Not in corpus (audited, blocked or deferred):**
+- `official-stockfish/master-binpacks` (ODbL-1.0): not in the corpus. **Audited 2026-11-29**
+  (`experiments/GEN5-MB-PREACQUISITION-AUDIT.md`): 287.1 GB; **≈ 108.8B total positions**, **≈ 81.6B after
+  our filter**, **≈ 72.5B new distinct** (all estimates from sampled bytes/position, not exact totals). Not
+  blocked by a licence term: the ODbL share-alike and attribution obligations are the same as for T80. A
+  bounded 100M-position pilot on two Stockfish-generated files was approved and built (`experiments/mb-pilot/`,
+  G1–G4). It is arm B's input in the Gen 5 A/B, which has not run. Its private Kaggle dataset,
+  `nexarch-mb-pilot-100m`, is staged but not uploaded; it would carry only master-binpacks data, with ODbL-1.0
+  metadata and a LICENSE notice (`experiments/gen5-ab/UPLOAD-CHECKLIST.md`). SF19 calibration is in
+  `experiments/mb-calibration/`.
 - `fishpack32.bin` (ODbL-1.0, 35,576,086,528 bytes): not yet in the corpus; deferred pending duplication audit and licence review.
 - Community sets on Hugging Face (mateuszgrzyb CC-BY-4.0, AGundawar Apache-2.0, etc.): not acquired; unclear or non-commercial terms may apply.
 

@@ -1,0 +1,40 @@
+{
+ "label": "A-self",
+ "expect": 1000000,
+ "count_ok": true,
+ "stats": {
+  "records": 1000000,
+  "padding_not_zero": 0,
+  "over_32_pieces": 0,
+  "stm_not_0_or_1": 0,
+  "h1_candidates": 1000000,
+  "key_matches": 1000000,
+  "matched_records": 1000000,
+  "collision_records": 0,
+  "m2_occupancy_candidates": 2905,
+  "m2_matched_pairs": 2679
+ },
+ "rows_hit": 972728,
+ "sample_hits": 2519,
+ "members": [
+  {
+   "name": "/home/mark/.cache/nexarch-mb-pilot/test/base/A.bin",
+   "records": 1000000,
+   "bytes": 32000000,
+   "sha256": "682c7b231e2481ad60bb389cd8a7e55be3df3b18fa81c1bdb591b1301c0a7fc0",
+   "zip_size": null,
+   "zip_crc32": null,
+   "crc_verified": false,
+   "seconds": 1.2
+  }
+ ],
+ "seconds": 1.5,
+ "records_per_s": 683674,
+ "memory": {
+  "vm_hwm_bytes": 283250688,
+  "peak_rss_sampled_bytes": 130408448,
+  "peak_anon_sampled_bytes": 108171264,
+  "ru_maxrss_bytes": 283250688
+ },
+ "groups": 1954797
+}

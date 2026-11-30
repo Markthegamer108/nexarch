@@ -1,0 +1,239 @@
+{
+ "sources": {
+  "wrongIsRight_nodes5000pv2": {
+   "records": 60000000,
+   "table_points": 27,
+   "graded_bins": 25,
+   "calibrated_range": [
+    -2396,
+    1355
+   ],
+   "beyond_table": {
+    "below": 223,
+    "above": 16
+   },
+   "extrapolated_segments": {
+    "low": {
+     "raw_interval": [
+      -3419.0,
+      -2400.0
+     ],
+     "cal_interval": [
+      -2396,
+      -1429
+     ],
+     "records": 4619
+    },
+    "high": {
+     "raw_interval": [
+      2846.0,
+      4213.0
+     ],
+     "cal_interval": [
+      1116,
+      1355
+     ],
+     "records": 1446
+    }
+   },
+   "extrapolated_total_incl_beyond": {
+    "records": 6304,
+    "share": 0.00010507
+   },
+   "plateaus": [
+    {
+     "raw_interval": [
+      -1766.0,
+      -1489.3333
+     ],
+     "extends_to_table_end": false,
+     "p": 0.1094,
+     "calibrated": -839,
+     "records": 34403,
+     "share": 0.000573
+    },
+    {
+     "raw_interval": [
+      1328.125,
+      1769.0
+     ],
+     "extends_to_table_end": false,
+     "p": 0.9047,
+     "calibrated": 900,
+     "records": 81113,
+     "share": 0.001352
+    },
+    {
+     "raw_interval": [
+      1811.5,
+      2037.6667
+     ],
+     "extends_to_table_end": false,
+     "p": 0.9141,
+     "calibrated": 946,
+     "records": 9091,
+     "share": 0.000152
+    },
+    {
+     "raw_interval": [
+      2238.0,
+      2846.0
+     ],
+     "extends_to_table_end": false,
+     "p": 0.9421,
+     "calibrated": 1116,
+     "records": 6196,
+     "share": 0.000103
+    }
+   ],
+   "saturation": {
+    "at_max_calibrated": {
+     "value": 1355,
+     "records": 16
+    },
+    "at_min_calibrated": {
+     "value": -2396,
+     "records": 227
+    },
+    "abs_cal_ge_900": 127329,
+    "raw_abs_ge_1500": 116368,
+    "raw_abs_ge_1500_cal_range": [
+     -2396,
+     1355
+    ]
+   },
+   "zero_shift": {
+    "raw_0_maps_to": 3,
+    "raw_zero_records": 12205139,
+    "sign_changes_nonzero_raw": 1197046,
+    "sign_change_raw_interval": [
+     -4,
+     -1
+    ],
+    "sign_change_cal_interval": [
+     0,
+     2
+    ]
+   },
+   "mean_stm": {
+    "raw": 2.281,
+    "calibrated": 8.633
+   }
+  },
+  "nodes5000pv2_UHO": {
+   "records": 40000000,
+   "table_points": 30,
+   "graded_bins": 28,
+   "calibrated_range": [
+    -1165,
+    929
+   ],
+   "beyond_table": {
+    "below": 124,
+    "above": 43
+   },
+   "extrapolated_segments": {
+    "low": {
+     "raw_interval": [
+      -4745.0,
+      -4730.0
+     ],
+     "cal_interval": [
+      -1165,
+      -1165
+     ],
+     "records": 84
+    },
+    "high": {
+     "raw_interval": [
+      4736.0,
+      4768.0
+     ],
+     "cal_interval": [
+      929,
+      929
+     ],
+     "records": 150
+    }
+   },
+   "extrapolated_total_incl_beyond": {
+    "records": 401,
+    "share": 1.002e-05
+   },
+   "plateaus": [
+    {
+     "raw_interval": [
+      -4745.0,
+      -2093.5
+     ],
+     "extends_to_table_end": true,
+     "p": 0.0516,
+     "calibrated": -1165,
+     "records": 13587,
+     "share": 0.00034
+    },
+    {
+     "raw_interval": [
+      1371.4762,
+      4768.0
+     ],
+     "extends_to_table_end": true,
+     "p": 0.9108,
+     "calibrated": 929,
+     "records": 97290,
+     "share": 0.002432
+    }
+   ],
+   "saturation": {
+    "at_max_calibrated": {
+     "value": 929,
+     "records": 99291
+    },
+    "at_min_calibrated": {
+     "value": -1165,
+     "records": 13587
+    },
+    "abs_cal_ge_900": 252444,
+    "raw_abs_ge_1500": 120795,
+    "raw_abs_ge_1500_cal_range": [
+     -1165,
+     929
+    ]
+   },
+   "zero_shift": {
+    "raw_0_maps_to": 6,
+    "raw_zero_records": 4069053,
+    "sign_changes_nonzero_raw": 828690,
+    "sign_change_raw_interval": [
+     -7,
+     -1
+    ],
+    "sign_change_cal_interval": [
+     0,
+     5
+    ]
+   },
+   "mean_stm": {
+    "raw": 3.974,
+    "calibrated": 12.162
+   }
+  }
+ },
+ "t80_calibration_reference": {
+  "file": "nets/t80-calibration.json",
+  "points": 105,
+  "x_ends": [
+   -12799.57,
+   12795.08
+  ],
+  "p_ends": [
+   0.0052,
+   0.99568
+  ],
+  "calibrated_ends": [
+   -2102,
+   2176
+  ],
+  "note": "comparison only; the T80 calibration is not applied to the pilot"
+ }
+}

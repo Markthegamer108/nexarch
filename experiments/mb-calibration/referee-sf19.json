@@ -1,0 +1,27 @@
+{
+ "engines": [
+  {
+   "name": "Stockfish 19",
+   "path": "engines/bin/stockfish",
+   "init": [
+    "setoption name Threads value 1",
+    "setoption name Hash value 16"
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "name": "referee",
+   "categories": [
+    "all"
+   ],
+   "nodes": 20000,
+   "weight": 2.0,
+   "engines": [
+    "Stockfish 19"
+   ],
+   "why": "same configuration as the T80 calibration (tools/grade.py, 1 thread, 16 MB hash, 20k nodes); used here only to grade master-binpacks samples, never to rescale T80 labels",
+   "referee": true
+  }
+ ]
+}

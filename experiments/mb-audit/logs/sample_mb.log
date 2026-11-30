@@ -1,0 +1,130 @@
+T60T70wIsRightFarseer r0 size 32981564118 offset 2061347757: {"range_bytes": 4194304, "first_header": 281513, "chunks": 3, "chunk_bytes": 3146283}
+T60T70wIsRightFarseer r1 size 32981564118 offset 6184043272: {"range_bytes": 4194304, "first_header": 322186, "chunks": 4, "chunk_bytes": 3837071}
+T60T70wIsRightFarseer r2 size 32981564118 offset 10306738786: {"range_bytes": 4194304, "first_header": 113045, "chunks": 4, "chunk_bytes": 3552453}
+T60T70wIsRightFarseer r3 size 32981564118 offset 14429434301: {"range_bytes": 4194304, "first_header": 454460, "chunks": 3, "chunk_bytes": 3145939}
+T60T70wIsRightFarseer r4 size 32981564118 offset 18552129816: {"range_bytes": 4194304, "first_header": 62262, "chunks": 4, "chunk_bytes": 3930514}
+T60T70wIsRightFarseer r5 size 32981564118 offset 22674825331: {"range_bytes": 4194304, "first_header": 168077, "chunks": 4, "chunk_bytes": 3257947}
+T60T70wIsRightFarseer r6 size 32981564118 offset 26797520845: {"range_bytes": 4194304, "first_header": 858577, "chunks": 3, "chunk_bytes": 3146089}
+T60T70wIsRightFarseer r7 size 32981564118 offset 30920216360: {"range_bytes": 4194304, "first_header": 313693, "chunks": 3, "chunk_bytes": 3145919}
+T60T70wIsRightFarseer counts: binpack2nexarch: 11267794 positions read, 11267794 sampled, 8644536 kept (skipped: 0 marked, 781738 in check, 1841520 capture/promotion) | chunk bytes 27162215
+T60T70wIsRightFarseer sample every=28: binpack2nexarch: 11267794 positions read, 402422 sampled, 308599 kept (skipped: 0 marked, 28195 in check, 65628 capture/promotion)
+data_pv-2_diff-100_nodes-5000 r0 size 31580023731 offset 1973751483: {"range_bytes": 4194304, "first_header": 174050, "chunks": 3, "chunk_bytes": 3145956}
+data_pv-2_diff-100_nodes-5000 r1 size 31580023731 offset 5921254449: {"range_bytes": 4194304, "first_header": 943780, "chunks": 3, "chunk_bytes": 3145812}
+data_pv-2_diff-100_nodes-5000 r2 size 31580023731 offset 9868757415: {"range_bytes": 4194304, "first_header": 952962, "chunks": 3, "chunk_bytes": 3145915}
+data_pv-2_diff-100_nodes-5000 r3 size 31580023731 offset 13816260382: {"range_bytes": 4194304, "first_header": 668404, "chunks": 3, "chunk_bytes": 3145795}
+data_pv-2_diff-100_nodes-5000 r4 size 31580023731 offset 17763763348: {"range_bytes": 4194304, "first_header": 643798, "chunks": 3, "chunk_bytes": 3145964}
+data_pv-2_diff-100_nodes-5000 r5 size 31580023731 offset 21711266315: {"range_bytes": 4194304, "first_header": 1032749, "chunks": 3, "chunk_bytes": 3145954}
+data_pv-2_diff-100_nodes-5000 r6 size 31580023731 offset 25658769281: {"range_bytes": 4194304, "first_header": 187368, "chunks": 3, "chunk_bytes": 3146093}
+data_pv-2_diff-100_nodes-5000 r7 size 31580023731 offset 29606272247: {"range_bytes": 4194304, "first_header": 530936, "chunks": 3, "chunk_bytes": 3145898}
+data_pv-2_diff-100_nodes-5000 counts: binpack2nexarch: 8217110 positions read, 8217110 sampled, 6099013 kept (skipped: 0 marked, 797540 in check, 1320557 capture/promotion) | chunk bytes 25167387
+data_pv-2_diff-100_nodes-5000 sample every=20: binpack2nexarch: 8217110 positions read, 410856 sampled, 304981 kept (skipped: 0 marked, 39759 in check, 66116 capture/promotion)
+dfrc_n5000 r0 size 37483192507 offset 2342699531: {"range_bytes": 4194304, "first_header": 1682, "chunks": 3, "chunk_bytes": 3145841}
+dfrc_n5000 r1 size 37483192507 offset 7028098595: {"range_bytes": 4194304, "first_header": 538, "chunks": 3, "chunk_bytes": 3145762}
+dfrc_n5000 r2 size 37483192507 offset 11713497658: {"range_bytes": 4194304, "first_header": 1452, "chunks": 3, "chunk_bytes": 3145824}
+dfrc_n5000 r3 size 37483192507 offset 16398896721: {"range_bytes": 4194304, "first_header": 2516, "chunks": 3, "chunk_bytes": 3146028}
+dfrc_n5000 r4 size 37483192507 offset 21084295785: {"range_bytes": 4194304, "first_header": 4282, "chunks": 3, "chunk_bytes": 3146073}
+dfrc_n5000 r5 size 37483192507 offset 25769694848: {"range_bytes": 4194304, "first_header": 1048061, "chunks": 3, "chunk_bytes": 3145857}
+dfrc_n5000 r6 size 37483192507 offset 30455093911: {"range_bytes": 4194304, "first_header": 1047820, "chunks": 3, "chunk_bytes": 3145890}
+dfrc_n5000 r7 size 37483192507 offset 35140492975: {"range_bytes": 4194304, "first_header": 4153, "chunks": 3, "chunk_bytes": 3146004}
+dfrc_n5000 counts: binpack2nexarch: 8363103 positions read, 8363103 sampled, 6095839 kept (skipped: 0 marked, 795401 in check, 1471863 capture/promotion) | chunk bytes 25167279
+dfrc_n5000 sample every=20: binpack2nexarch: 8363103 positions read, 418156 sampled, 305297 kept (skipped: 0 marked, 39580 in check, 73279 capture/promotion)
+farseerT74 r0 size 20144023865 offset 1259001491: {"range_bytes": 4194304, "first_header": 403133, "chunks": 3, "chunk_bytes": 3146064}
+farseerT74 r1 size 20144023865 offset 3777004474: {"range_bytes": 4194304, "first_header": 1011200, "chunks": 3, "chunk_bytes": 3145992}
+farseerT74 r2 size 20144023865 offset 6295007457: {"range_bytes": 4194304, "first_header": 32227, "chunks": 3, "chunk_bytes": 3146225}
+farseerT74 r3 size 20144023865 offset 8813010440: {"range_bytes": 4194304, "first_header": 194881, "chunks": 3, "chunk_bytes": 3146159}
+farseerT74 r4 size 20144023865 offset 11331013424: {"range_bytes": 4194304, "first_header": 732074, "chunks": 3, "chunk_bytes": 3146157}
+farseerT74 r5 size 20144023865 offset 13849016407: {"range_bytes": 4194304, "first_header": 98356, "chunks": 4, "chunk_bytes": 3916498}
+farseerT74 r6 size 20144023865 offset 16367019390: {"range_bytes": 4194304, "first_header": 231493, "chunks": 4, "chunk_bytes": 3515056}
+farseerT74 r7 size 20144023865 offset 18885022373: {"range_bytes": 4194304, "first_header": 751623, "chunks": 4, "chunk_bytes": 3439751}
+farseerT74 counts: binpack2nexarch: 11517953 positions read, 11517953 sampled, 8826924 kept (skipped: 0 marked, 732563 in check, 1958466 capture/promotion) | chunk bytes 26601902
+farseerT74 sample every=28: binpack2nexarch: 11517953 positions read, 411356 sampled, 315160 kept (skipped: 0 marked, 25977 in check, 70219 capture/promotion)
+farseerT75 r0 size 46983203020 offset 2936450188: {"range_bytes": 4194304, "first_header": 830974, "chunks": 3, "chunk_bytes": 3146022}
+farseerT75 r1 size 46983203020 offset 8809350566: {"range_bytes": 4194304, "first_header": 250010, "chunks": 4, "chunk_bytes": 3753515}
+farseerT75 r2 size 46983203020 offset 14682250943: {"range_bytes": 4194304, "first_header": 797204, "chunks": 3, "chunk_bytes": 3146243}
+farseerT75 r3 size 46983203020 offset 20555151321: {"range_bytes": 4194304, "first_header": 5017, "chunks": 3, "chunk_bytes": 3146831}
+farseerT75 r4 size 46983203020 offset 26428051698: {"range_bytes": 4194304, "first_header": 530618, "chunks": 3, "chunk_bytes": 3145969}
+farseerT75 r5 size 46983203020 offset 32300952076: {"range_bytes": 4194304, "first_header": 979337, "chunks": 3, "chunk_bytes": 3146487}
+farseerT75 r6 size 46983203020 offset 38173852453: {"range_bytes": 4194304, "first_header": 638154, "chunks": 3, "chunk_bytes": 3145816}
+farseerT75 r7 size 46983203020 offset 44046752831: {"range_bytes": 4194304, "first_header": 43617, "chunks": 3, "chunk_bytes": 3146582}
+farseerT75 counts: binpack2nexarch: 11265867 positions read, 11265867 sampled, 8624469 kept (skipped: 0 marked, 730935 in check, 1910463 capture/promotion) | chunk bytes 25777465
+farseerT75 sample every=28: binpack2nexarch: 11265867 positions read, 402353 sampled, 308005 kept (skipped: 0 marked, 26156 in check, 68192 capture/promotion)
+farseerT76 r0 size 6141321549 offset 383832596: {"range_bytes": 4194304, "first_header": 728049, "chunks": 3, "chunk_bytes": 2824263}
+farseerT76 r1 size 6141321549 offset 1151497790: {"range_bytes": 4194304, "first_header": 19901, "chunks": 3, "chunk_bytes": 3146153}
+farseerT76 r2 size 6141321549 offset 1919162984: {"range_bytes": 4194304, "first_header": 561076, "chunks": 3, "chunk_bytes": 3145937}
+farseerT76 r3 size 6141321549 offset 2686828177: {"range_bytes": 4194304, "first_header": 211740, "chunks": 3, "chunk_bytes": 3145931}
+farseerT76 r4 size 6141321549 offset 3454493371: {"range_bytes": 4194304, "first_header": 171638, "chunks": 3, "chunk_bytes": 3146077}
+farseerT76 r5 size 6141321549 offset 4222158564: {"range_bytes": 4194304, "first_header": 537243, "chunks": 3, "chunk_bytes": 3146148}
+farseerT76 r6 size 6141321549 offset 4989823758: {"range_bytes": 4194304, "first_header": 8958, "chunks": 3, "chunk_bytes": 3146181}
+farseerT76 r7 size 6141321549 offset 5757488952: {"range_bytes": 4194304, "first_header": 761707, "chunks": 3, "chunk_bytes": 3146226}
+farseerT76 counts: binpack2nexarch: 10804895 positions read, 10804895 sampled, 8235862 kept (skipped: 0 marked, 711111 in check, 1857922 capture/promotion) | chunk bytes 24846916
+farseerT76 sample every=27: binpack2nexarch: 10804895 positions read, 400182 sampled, 305040 kept (skipped: 0 marked, 26325 in check, 68817 capture/promotion)
+fishpack32 r0 size 5579166857 offset 348697928: {"range_bytes": 4194304, "first_header": 534453, "chunks": 3, "chunk_bytes": 3146509}
+fishpack32 r1 size 5579166857 offset 1046093785: {"range_bytes": 4194304, "first_header": 540474, "chunks": 3, "chunk_bytes": 3146308}
+fishpack32 r2 size 5579166857 offset 1743489642: {"range_bytes": 4194304, "first_header": 71515, "chunks": 3, "chunk_bytes": 3146215}
+fishpack32 r3 size 5579166857 offset 2440885499: {"range_bytes": 4194304, "first_header": 838671, "chunks": 3, "chunk_bytes": 3146473}
+fishpack32 r4 size 5579166857 offset 3138281357: {"range_bytes": 4194304, "first_header": 643805, "chunks": 3, "chunk_bytes": 2941938}
+fishpack32 r5 size 5579166857 offset 3835677214: {"range_bytes": 4194304, "first_header": 163728, "chunks": 3, "chunk_bytes": 3146299}
+fishpack32 r6 size 5579166857 offset 4533073071: {"range_bytes": 4194304, "first_header": 543601, "chunks": 3, "chunk_bytes": 3146187}
+fishpack32 r7 size 5579166857 offset 5230468928: {"range_bytes": 4194304, "first_header": 760351, "chunks": 3, "chunk_bytes": 3146128}
+fishpack32 counts: binpack2nexarch: 11452956 positions read, 11452956 sampled, 8748903 kept (skipped: 0 marked, 879023 in check, 1825030 capture/promotion) | chunk bytes 24966057
+fishpack32 sample every=28: binpack2nexarch: 11452956 positions read, 409035 sampled, 312477 kept (skipped: 0 marked, 31261 in check, 65297 capture/promotion)
+multinet_pv-2_diff-100_nodes-5000 r0 size 27640096171 offset 1727506010: {"range_bytes": 4194304, "first_header": 649439, "chunks": 3, "chunk_bytes": 3145806}
+multinet_pv-2_diff-100_nodes-5000 r1 size 27640096171 offset 5182518032: {"range_bytes": 4194304, "first_header": 926812, "chunks": 3, "chunk_bytes": 3145916}
+multinet_pv-2_diff-100_nodes-5000 r2 size 27640096171 offset 8637530053: {"range_bytes": 4194304, "first_header": 29946, "chunks": 3, "chunk_bytes": 3145883}
+multinet_pv-2_diff-100_nodes-5000 r3 size 27640096171 offset 12092542074: {"range_bytes": 4194304, "first_header": 547183, "chunks": 3, "chunk_bytes": 3146318}
+multinet_pv-2_diff-100_nodes-5000 r4 size 27640096171 offset 15547554096: {"range_bytes": 4194304, "first_header": 985013, "chunks": 3, "chunk_bytes": 3145919}
+multinet_pv-2_diff-100_nodes-5000 r5 size 27640096171 offset 19002566117: {"range_bytes": 4194304, "first_header": 819848, "chunks": 3, "chunk_bytes": 3145833}
+multinet_pv-2_diff-100_nodes-5000 r6 size 27640096171 offset 22457578138: {"range_bytes": 4194304, "first_header": 415417, "chunks": 3, "chunk_bytes": 3145947}
+multinet_pv-2_diff-100_nodes-5000 r7 size 27640096171 offset 25912590160: {"range_bytes": 4194304, "first_header": 693118, "chunks": 4, "chunk_bytes": 3302262}
+multinet_pv-2_diff-100_nodes-5000 counts: binpack2nexarch: 8649137 positions read, 8649137 sampled, 6415721 kept (skipped: 0 marked, 830478 in check, 1402938 capture/promotion) | chunk bytes 25323884
+multinet_pv-2_diff-100_nodes-5000 sample every=21: binpack2nexarch: 8649137 positions read, 411864 sampled, 305590 kept (skipped: 0 marked, 39298 in check, 66976 capture/promotion)
+nodes5000pv2_UHO r0 size 40292454358 offset 2518278397: {"range_bytes": 4194304, "first_header": 722454, "chunks": 3, "chunk_bytes": 3145995}
+nodes5000pv2_UHO r1 size 40292454358 offset 7554835192: {"range_bytes": 4194304, "first_header": 607888, "chunks": 3, "chunk_bytes": 3145919}
+nodes5000pv2_UHO r2 size 40292454358 offset 12591391986: {"range_bytes": 4194304, "first_header": 282846, "chunks": 3, "chunk_bytes": 3145820}
+nodes5000pv2_UHO r3 size 40292454358 offset 17627948781: {"range_bytes": 4194304, "first_header": 500289, "chunks": 3, "chunk_bytes": 3145791}
+nodes5000pv2_UHO r4 size 40292454358 offset 22664505576: {"range_bytes": 4194304, "first_header": 959460, "chunks": 3, "chunk_bytes": 3146003}
+nodes5000pv2_UHO r5 size 40292454358 offset 27701062371: {"range_bytes": 4194304, "first_header": 416328, "chunks": 3, "chunk_bytes": 3146100}
+nodes5000pv2_UHO r6 size 40292454358 offset 32737619165: {"range_bytes": 4194304, "first_header": 542215, "chunks": 3, "chunk_bytes": 3145962}
+nodes5000pv2_UHO r7 size 40292454358 offset 37774175960: {"range_bytes": 4194304, "first_header": 297333, "chunks": 3, "chunk_bytes": 3145821}
+nodes5000pv2_UHO counts: binpack2nexarch: 8619957 positions read, 8619957 sampled, 6353350 kept (skipped: 0 marked, 797015 in check, 1469592 capture/promotion) | chunk bytes 25167411
+nodes5000pv2_UHO sample every=21: binpack2nexarch: 8619957 positions read, 410475 sampled, 302540 kept (skipped: 0 marked, 37938 in check, 69997 capture/promotion)
+test80-2022-08-aug-16tb7p.v6-dd.min r0 size 10809713086 offset 675607067: {"range_bytes": 4194304, "first_header": 811457, "chunks": 3, "chunk_bytes": 3145961}
+test80-2022-08-aug-16tb7p.v6-dd.min r1 size 10809713086 offset 2026821203: {"range_bytes": 4194304, "first_header": 325355, "chunks": 3, "chunk_bytes": 3146512}
+test80-2022-08-aug-16tb7p.v6-dd.min r2 size 10809713086 offset 3378035339: {"range_bytes": 4194304, "first_header": 890490, "chunks": 3, "chunk_bytes": 3145874}
+test80-2022-08-aug-16tb7p.v6-dd.min r3 size 10809713086 offset 4729249475: {"range_bytes": 4194304, "first_header": 405469, "chunks": 3, "chunk_bytes": 3146157}
+test80-2022-08-aug-16tb7p.v6-dd.min r4 size 10809713086 offset 6080463610: {"range_bytes": 4194304, "first_header": 968300, "chunks": 3, "chunk_bytes": 3146085}
+test80-2022-08-aug-16tb7p.v6-dd.min r5 size 10809713086 offset 7431677746: {"range_bytes": 4194304, "first_header": 480674, "chunks": 3, "chunk_bytes": 3146052}
+test80-2022-08-aug-16tb7p.v6-dd.min r6 size 10809713086 offset 8782891882: {"range_bytes": 4194304, "first_header": 1038928, "chunks": 3, "chunk_bytes": 3145937}
+test80-2022-08-aug-16tb7p.v6-dd.min r7 size 10809713086 offset 10134106018: {"range_bytes": 4194304, "first_header": 548981, "chunks": 3, "chunk_bytes": 3145790}
+test80-2022-08-aug-16tb7p.v6-dd.min counts: binpack2nexarch: 8839166 positions read, 8839166 sampled, 5754733 kept (skipped: 985805 marked, 656138 in check, 1442490 capture/promotion) | chunk bytes 25168368
+test80-2022-08-aug-16tb7p.v6-dd.min sample every=22: binpack2nexarch: 8839166 positions read, 401781 sampled, 261504 kept (skipped: 44881 marked, 29892 in check, 65504 capture/promotion)
+training_data_pylon r0 size 14366468016 offset 897904251: {"range_bytes": 4194304, "first_header": 329273, "chunks": 3, "chunk_bytes": 3146006}
+training_data_pylon r1 size 14366468016 offset 2693712753: {"range_bytes": 4194304, "first_header": 758571, "chunks": 3, "chunk_bytes": 3145892}
+training_data_pylon r2 size 14366468016 offset 4489521255: {"range_bytes": 4194304, "first_header": 233578, "chunks": 4, "chunk_bytes": 3553088}
+training_data_pylon r3 size 14366468016 offset 6285329757: {"range_bytes": 4194304, "first_header": 716441, "chunks": 3, "chunk_bytes": 3145920}
+training_data_pylon r4 size 14366468016 offset 8081138259: {"range_bytes": 4194304, "first_header": 139932, "chunks": 5, "chunk_bytes": 3321125}
+training_data_pylon r5 size 14366468016 offset 9876946761: {"range_bytes": 4194304, "first_header": 804410, "chunks": 3, "chunk_bytes": 3146156}
+training_data_pylon r6 size 14366468016 offset 11672755263: {"range_bytes": 4194304, "first_header": 1008637, "chunks": 3, "chunk_bytes": 2315135}
+training_data_pylon r7 size 14366468016 offset 13468563765: {"range_bytes": 4194304, "first_header": 120572, "chunks": 3, "chunk_bytes": 3146166}
+training_data_pylon counts: binpack2nexarch: 11037187 positions read, 11037187 sampled, 8483571 kept (skipped: 0 marked, 665590 in check, 1888026 capture/promotion) | chunk bytes 24919488
+training_data_pylon sample every=27: binpack2nexarch: 11037187 positions read, 408785 sampled, 314367 kept (skipped: 0 marked, 24652 in check, 69766 capture/promotion)
+wrongIsRight_nodes5000pv2 r0 size 7319926088 offset 457495380: {"range_bytes": 4194304, "first_header": 227904, "chunks": 3, "chunk_bytes": 3145845}
+wrongIsRight_nodes5000pv2 r1 size 7319926088 offset 1372486141: {"range_bytes": 4194304, "first_header": 304334, "chunks": 3, "chunk_bytes": 3145815}
+wrongIsRight_nodes5000pv2 r2 size 7319926088 offset 2287476902: {"range_bytes": 4194304, "first_header": 555741, "chunks": 3, "chunk_bytes": 3145925}
+wrongIsRight_nodes5000pv2 r3 size 7319926088 offset 3202467663: {"range_bytes": 4194304, "first_header": 752151, "chunks": 3, "chunk_bytes": 3145859}
+wrongIsRight_nodes5000pv2 r4 size 7319926088 offset 4117458424: {"range_bytes": 4194304, "first_header": 73962, "chunks": 3, "chunk_bytes": 3145994}
+wrongIsRight_nodes5000pv2 r5 size 7319926088 offset 5032449185: {"range_bytes": 4194304, "first_header": 186229, "chunks": 3, "chunk_bytes": 3145928}
+wrongIsRight_nodes5000pv2 r6 size 7319926088 offset 5947439946: {"range_bytes": 4194304, "first_header": 312046, "chunks": 3, "chunk_bytes": 3146108}
+wrongIsRight_nodes5000pv2 r7 size 7319926088 offset 6862430707: {"range_bytes": 4194304, "first_header": 929669, "chunks": 3, "chunk_bytes": 3146006}
+wrongIsRight_nodes5000pv2 counts: binpack2nexarch: 8121859 positions read, 8121859 sampled, 6148404 kept (skipped: 0 marked, 908554 in check, 1064901 capture/promotion) | chunk bytes 25167480
+wrongIsRight_nodes5000pv2 sample every=20: binpack2nexarch: 8121859 positions read, 406093 sampled, 307608 kept (skipped: 0 marked, 45553 in check, 52932 capture/promotion)
+wrongNNUE_02_d9 r0 size 5781185404 offset 361324087: {"range_bytes": 4194304, "first_header": 103141, "chunks": 3, "chunk_bytes": 3145931}
+wrongNNUE_02_d9 r1 size 5781185404 offset 1083972263: {"range_bytes": 4194304, "first_header": 951598, "chunks": 3, "chunk_bytes": 3145964}
+wrongNNUE_02_d9 r2 size 5781185404 offset 1806620438: {"range_bytes": 4194304, "first_header": 751967, "chunks": 3, "chunk_bytes": 3145771}
+wrongNNUE_02_d9 r3 size 5781185404 offset 2529268614: {"range_bytes": 4194304, "first_header": 820313, "chunks": 3, "chunk_bytes": 3145956}
+wrongNNUE_02_d9 r4 size 5781185404 offset 3251916789: {"range_bytes": 4194304, "first_header": 1006176, "chunks": 3, "chunk_bytes": 3145830}
+wrongNNUE_02_d9 r5 size 5781185404 offset 3974564965: {"range_bytes": 4194304, "first_header": 736474, "chunks": 3, "chunk_bytes": 3145773}
+wrongNNUE_02_d9 r6 size 5781185404 offset 4697213140: {"range_bytes": 4194304, "first_header": 1048488, "chunks": 2, "chunk_bytes": 2097326}
+wrongNNUE_02_d9 r7 size 5781185404 offset 5419861316: {"range_bytes": 4194304, "first_header": 931535, "chunks": 3, "chunk_bytes": 3145905}
+wrongNNUE_02_d9 counts: binpack2nexarch: 8926954 positions read, 8926954 sampled, 6719605 kept (skipped: 0 marked, 939444 in check, 1267905 capture/promotion) | chunk bytes 24118456
+wrongNNUE_02_d9 sample every=22: binpack2nexarch: 8926954 positions read, 405771 sampled, 305128 kept (skipped: 0 marked, 42605 in check, 58038 capture/promotion)

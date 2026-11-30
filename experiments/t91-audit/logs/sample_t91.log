@@ -1,0 +1,32 @@
+01-jan r1 size 5580345401 offset 697543175: {"range_bytes": 6291456, "first_header": 370964, "chunks": 5, "chunk_bytes": 5243542}
+01-jan r3 size 5580345401 offset 2092629525: {"range_bytes": 6291456, "first_header": 775018, "chunks": 5, "chunk_bytes": 5243600}
+01-jan r5 size 5580345401 offset 3487715875: {"range_bytes": 6291456, "first_header": 576344, "chunks": 6, "chunk_bytes": 5416254}
+01-jan r7 size 5580345401 offset 4882802225: {"range_bytes": 6291456, "first_header": 761635, "chunks": 5, "chunk_bytes": 5243592}
+01-jan counts: binpack2nexarch: 7446167 positions read, 7446167 sampled, 5137517 kept (skipped: 2308650 marked, 0 in check, 0 capture/promotion) | chunk bytes 21146988
+01-jan sample: binpack2nexarch: 7446167 positions read, 744617 sampled, 513231 kept (skipped: 231386 marked, 0 in check, 0 capture/promotion)
+02-feb r1 size 2686420863 offset 335802607: {"range_bytes": 6291456, "first_header": 227202, "chunks": 5, "chunk_bytes": 5243767}
+02-feb r3 size 2686420863 offset 1007407823: {"range_bytes": 6291456, "first_header": 671556, "chunks": 5, "chunk_bytes": 5244092}
+02-feb r5 size 2686420863 offset 1679013039: {"range_bytes": 6291456, "first_header": 728849, "chunks": 5, "chunk_bytes": 5244295}
+02-feb r7 size 2686420863 offset 2350618255: {"range_bytes": 6291456, "first_header": 737429, "chunks": 5, "chunk_bytes": 5243460}
+02-feb counts: binpack2nexarch: 7392107 positions read, 7392107 sampled, 5097757 kept (skipped: 2294350 marked, 0 in check, 0 capture/promotion) | chunk bytes 20975614
+02-feb sample: binpack2nexarch: 7392107 positions read, 739211 sampled, 510178 kept (skipped: 229033 marked, 0 in check, 0 capture/promotion)
+03-mar r1 size 1412310953 offset 176538869: {"range_bytes": 6291456, "first_header": 692309, "chunks": 5, "chunk_bytes": 5243534}
+03-mar r3 size 1412310953 offset 529616607: {"range_bytes": 6291456, "first_header": 1033894, "chunks": 5, "chunk_bytes": 5243795}
+03-mar r5 size 1412310953 offset 882694345: {"range_bytes": 6291456, "first_header": 331361, "chunks": 5, "chunk_bytes": 5243636}
+03-mar r7 size 1412310953 offset 1235772083: {"range_bytes": 6291456, "first_header": 672417, "chunks": 5, "chunk_bytes": 5243632}
+03-mar counts: binpack2nexarch: 7374408 positions read, 7374408 sampled, 5190761 kept (skipped: 2137350 marked, 0 in check, 46297 capture/promotion) | chunk bytes 20974597
+03-mar sample: binpack2nexarch: 7374408 positions read, 737441 sampled, 519034 kept (skipped: 213890 marked, 0 in check, 4517 capture/promotion)
+04-apr r1 size 1202786867 offset 150348358: {"range_bytes": 6291456, "first_header": 667957, "chunks": 5, "chunk_bytes": 5243992}
+04-apr r3 size 1202786867 offset 451045075: {"range_bytes": 6291456, "first_header": 958036, "chunks": 5, "chunk_bytes": 5243387}
+04-apr r5 size 1202786867 offset 751741791: {"range_bytes": 6291456, "first_header": 197332, "chunks": 5, "chunk_bytes": 5243966}
+04-apr r7 size 1202786867 offset 1052438508: {"range_bytes": 6291456, "first_header": 483644, "chunks": 5, "chunk_bytes": 5243228}
+04-apr counts: binpack2nexarch: 7358751 positions read, 7358751 sampled, 5180177 kept (skipped: 2132177 marked, 0 in check, 46397 capture/promotion) | chunk bytes 20974573
+04-apr sample: binpack2nexarch: 7358751 positions read, 735876 sampled, 517524 kept (skipped: 213661 marked, 0 in check, 4691 capture/promotion)
+05-may r1 size 1735406999 offset 216925874: {"range_bytes": 6291456, "first_header": 593271, "chunks": 6, "chunk_bytes": 5585274}
+05-may r3 size 1735406999 offset 650777624: {"range_bytes": 6291456, "first_header": 99973, "chunks": 5, "chunk_bytes": 5243318}
+05-may r5 size 1735406999 offset 1084629374: {"range_bytes": 6291456, "first_header": 545883, "chunks": 6, "chunk_bytes": 5593583}
+05-may r7 size 1735406999 offset 1518481124: {"range_bytes": 6291456, "first_header": 345639, "chunks": 5, "chunk_bytes": 5243483}
+05-may counts: binpack2nexarch: 7606536 positions read, 7606536 sampled, 5240388 kept (skipped: 2366148 marked, 0 in check, 0 capture/promotion) | chunk bytes 21665658
+05-may sample: binpack2nexarch: 7606536 positions read, 760654 sampled, 523552 kept (skipped: 237102 marked, 0 in check, 0 capture/promotion)
+mar spread: binpack2nexarch: 496443532 positions read, 496444 sampled, 348904 kept (skipped: 144348 marked, 0 in check, 3192 capture/promotion)
+mar full (exact): binpack2nexarch: 496443532 positions read, 496443532 sampled, 349534911 kept (skipped: 143815035 marked, 0 in check, 3093586 capture/promotion) [45.2 s]

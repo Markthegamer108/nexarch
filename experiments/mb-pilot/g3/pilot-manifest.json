@@ -1,0 +1,755 @@
+{
+ "manifest": "master-binpacks pilot, calibrated shards (G3)",
+ "dataset": "official-stockfish/master-binpacks",
+ "revision": "1e095a758c630bc58d0b6dac4da44fcd38ac89c2",
+ "licence": "ODbL-1.0: the shards are a Derivative Database of official-stockfish/master-binpacks (private use; plan section 9 lists the obligations if a net trained on them is released)",
+ "converter": {
+  "source": "tools/binpack/binpack2nexarch.cpp",
+  "source_commit": "e668d44 2026-11-24 13:12:01 +0100",
+  "binary": "/home/mark/.cache/nexarch-binpack/build/binpack2nexarch",
+  "binary_sha256": "e429f81bb8135d4cc8308f75995b8f5b8e202c547e1e411497ae283a8bf08ae3",
+  "binary_built": "1.8 s after the source's last modification; usage and summary strings match the source",
+  "nnue_pytorch_headers_commit": "aa7f4818b42fdc0230f0f85e54046fb34085f348 (tools/binpack/build.sh)",
+  "arguments": "IN.binpack OUT.bin (defaults: every=1, offset=0, max=0, filter=1)",
+  "filter": "skips VALUE_NONE scores ('marked'), positions in check, and positions whose move is a capture, promotion or en passant",
+  "score": "cp = round(binpack score x 100 / 208), White's view, clamped to +/-32000"
+ },
+ "tools": {
+  "tools/binpack/binpack2nexarch.cpp": {
+   "sha256": "0e3354ff0c19ec4d3d9e2029543f41a094efed6d57b8decceae61d742390d729",
+   "git_blob_HEAD": "ed5d09360bae08bc761403aea7f2277c3de61ec9",
+   "modified_vs_HEAD": false
+  },
+  "tools/binpack/build.sh": {
+   "sha256": "8c4ea3626d339f9d061f4c7b9f3a62c3ef39cce3a91dddc8d2ba1ffc80fe6f1d",
+   "git_blob_HEAD": "04d9828c94f7d1f8714c260f425625673eeaae95",
+   "modified_vs_HEAD": false
+  },
+  "tools/rescale_scores.py": {
+   "sha256": "eb969a6441ab60738b76532a9a468baef9db95805a4e3e42596257784ce6dc92",
+   "git_blob_HEAD": "ab8a16d914acc583181c220624f46b7f933c0d83",
+   "modified_vs_HEAD": false
+  },
+  "tools/grade.py": {
+   "sha256": "84c114de3b56822b423ab6963b49424e8f0ab81798ad07cc5e9dd0db0b957f38",
+   "git_blob_HEAD": "0325424b03574a4f21dcf54e1a3f3e247701c544",
+   "modified_vs_HEAD": false
+  },
+  "tools/relabel_ensemble.py": {
+   "sha256": "8c92508495f22f20098946a839fd5cdf60d93ef05099d30017ecdd208e56e0f0",
+   "git_blob_HEAD": "7b7980801f03cdcaab0b45cb1ec744f8b7af146c",
+   "modified_vs_HEAD": false
+  }
+ },
+ "pilot_scripts_sha256": {
+  "acquire_g1.py": "311d1122e13b2b5bdccabb0a74ae45e8eed5a1f7d5773a54f838cce13d177f9e",
+  "acquire_topup.py": "a68cb18d1ec1f8ffdc449395da09e0ffd2aac2e056c928775445d255ffc4c3e6",
+  "dedup_design.py": "9da5d559b0b95ec9d4f037f9aa02243ae77d7de0d61ed9c3d57b8ed112a6ac55",
+  "fetch_corpus.sh": "1bc38fd7cf3de05bca687453b3d358f1610884f4f30fecf2374e63586a38f5a3",
+  "g2_build.py": "9c2e6bdac279cb930194e0199569e1592006a2e583b032877501b1d7c7f298a9",
+  "g2_common.py": "84b593e8259ce9094bef9c06196d94b4fbb56c64f4ca7171ce9ec87708c7e229",
+  "g2_corpus.py": "eef1c9334db969552453faabe42ceee15e7d5050451633d157ce462d3574bd4f",
+  "g2_corpus_passes.sh": "02173d58014b5fb64541e3b55cb0e1d909b545c31ce6011f4da516cc30a57ea5",
+  "g2_select.py": "2f3886daa5c46c4e777d08ad6ded7d7631a24cf67988a34d428721e510c5174c",
+  "g2_verify.py": "aa964206a739f071b6695f27c0d66a82ca75f3f51869612b6071f6a484a078e7",
+  "g3_anomalies.py": "8acf5ab34e340f49e232d2a42e80ba7a2add49aa4715213b0b0e814dc161f905",
+  "g3_calibrate.py": "56ea18456fc13e839d6ca77d9bdf259e065cb627d563e4dbbce8984b4419a187",
+  "g3_manifest.py": "fe8b7eec45754c61453cbbefa629e5e6bf90650918e50111a3a16ec4e6b507ea",
+  "g3_spot_analyze.py": "8761b839fcfab4d61388eaee1d62d4b38abcc3d2fb10a5fd8cf6fa029ffb39cd",
+  "g3_spot_select.py": "d7c98244f696f230f75bff3b91ba4c9cf91b6dfb87f601588eb0e684b7936fe0",
+  "range_integrity_test.py": "ebbc89e2126b68be58214297ad4830dd769f3d0676a8d28c2bfc5af591abc01b"
+ },
+ "shards": {
+  "wrongIsRight_nodes5000pv2": {
+   "shard": "pilot-wrongIsRight-60M.calibrated.bin",
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin",
+   "records": 60000000,
+   "bytes": 1920000000,
+   "sha256": "6533e38d5b32146369fa6bacecd12751b3381851512add3dab4ec6621bf69481",
+   "licence": "ODbL-1.0: the shards are a Derivative Database of official-stockfish/master-binpacks (private use; plan section 9 lists the obligations if a net trained on them is released)",
+   "source": {
+    "file": "wrongIsRight_nodes5000pv2.binpack",
+    "size": 7319926088,
+    "whole_file_sha256": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+    "whole_file_sha256_basis": "Hugging Face LFS oid; the x-linked-etag of every range response equalled it (the whole file was never downloaded)"
+   },
+   "byte_ranges": [
+    {
+     "kind": "g1",
+     "k": 0,
+     "offset": 228747690,
+     "bytes": 16777216,
+     "content_range": "bytes 228747690-245524905/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729913,
+     "part_sha256": "a838202f4448e8603f485d50d553d085fbad9f633eafad99ac7d8506454017a3",
+     "positions_read": 5000884,
+     "kept": 3786818
+    },
+    {
+     "kind": "g1",
+     "k": 1,
+     "offset": 686243070,
+     "bytes": 16777216,
+     "content_range": "bytes 686243070-703020285/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729315,
+     "part_sha256": "ecf65cf790df7e90fa09bad84f10977e2bba7c89b630967d6a5ff93d54702842",
+     "positions_read": 4973425,
+     "kept": 3759658
+    },
+    {
+     "kind": "g1",
+     "k": 2,
+     "offset": 1143738451,
+     "bytes": 16777216,
+     "content_range": "bytes 1143738451-1160515666/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729217,
+     "part_sha256": "7121bda336573ee9a068085af3aa8940a6af0370919f5734b0dca773960e8b7b",
+     "positions_read": 4993950,
+     "kept": 3781933
+    },
+    {
+     "kind": "g1",
+     "k": 3,
+     "offset": 1601233831,
+     "bytes": 16777216,
+     "content_range": "bytes 1601233831-1618011046/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 16,
+     "chunk_bytes": 15768108,
+     "part_sha256": "3e9451e9a5f3f80aef1449a05ca235e2f9ba8b3f7b92e89257d867e8ca8849d8",
+     "positions_read": 5107393,
+     "kept": 3868295
+    },
+    {
+     "kind": "g1",
+     "k": 4,
+     "offset": 2058729212,
+     "bytes": 16777216,
+     "content_range": "bytes 2058729212-2075506427/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 16,
+     "chunk_bytes": 15767336,
+     "part_sha256": "063702e847fe5ced30c77215e933345b6c219d534d520a1686fc48cfe72ee7f7",
+     "positions_read": 5095746,
+     "kept": 3860644
+    },
+    {
+     "kind": "g1",
+     "k": 5,
+     "offset": 2516224592,
+     "bytes": 16777216,
+     "content_range": "bytes 2516224592-2533001807/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729433,
+     "part_sha256": "03b9f76b6a25e0de5188c4aa9816ac889a3921fb3b0c874ae8b9963dcf0ca59e",
+     "positions_read": 5049336,
+     "kept": 3818756
+    },
+    {
+     "kind": "g1",
+     "k": 6,
+     "offset": 2973719973,
+     "bytes": 16777216,
+     "content_range": "bytes 2973719973-2990497188/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729454,
+     "part_sha256": "a7e812ee0372f4bfe04a5881afeb2cac5a536393a9f6c125fda9ac46fc6428fe",
+     "positions_read": 5013288,
+     "kept": 3797024
+    },
+    {
+     "kind": "g1",
+     "k": 7,
+     "offset": 3431215353,
+     "bytes": 16777216,
+     "content_range": "bytes 3431215353-3447992568/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 16,
+     "chunk_bytes": 16055932,
+     "part_sha256": "b026218227b54f227131bd1c312fc4f4d1cc9108ff5395be3a1a1862e3b9b3a5",
+     "positions_read": 5187768,
+     "kept": 3931972
+    },
+    {
+     "kind": "g1",
+     "k": 8,
+     "offset": 3888710734,
+     "bytes": 16777216,
+     "content_range": "bytes 3888710734-3905487949/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729456,
+     "part_sha256": "61abf2f643e97fa5665013ab7b90ba7b4853b7ca49e356a13885d697608d2f95",
+     "positions_read": 5049513,
+     "kept": 3825380
+    },
+    {
+     "kind": "g1",
+     "k": 9,
+     "offset": 4346206114,
+     "bytes": 16777216,
+     "content_range": "bytes 4346206114-4362983329/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 16,
+     "chunk_bytes": 16111982,
+     "part_sha256": "e6951d7a0408ac58e0bb930b9a7f6b66f18aca13d1afbd9ccd6ea17f3f5d601b",
+     "positions_read": 5189743,
+     "kept": 3929542
+    },
+    {
+     "kind": "g1",
+     "k": 10,
+     "offset": 4803701495,
+     "bytes": 16777216,
+     "content_range": "bytes 4803701495-4820478710/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729173,
+     "part_sha256": "a1b77881371536f626c4c1bda1a70ff5cb1bee3d4ea5fb6743df7abd80ea5d20",
+     "positions_read": 5074076,
+     "kept": 3841775
+    },
+    {
+     "kind": "g1",
+     "k": 11,
+     "offset": 5261196875,
+     "bytes": 16777216,
+     "content_range": "bytes 5261196875-5277974090/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 16,
+     "chunk_bytes": 15956491,
+     "part_sha256": "aa126a33314afbfae0141fa192180e84c0f7bd95b8cf41b020b649a85e624195",
+     "positions_read": 5099962,
+     "kept": 3857248
+    },
+    {
+     "kind": "g1",
+     "k": 12,
+     "offset": 5718692256,
+     "bytes": 16777216,
+     "content_range": "bytes 5718692256-5735469471/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 16,
+     "chunk_bytes": 15887092,
+     "part_sha256": "8895160676875ed0c5505b334d68e09d93947c9a5b07110bd6e213f37f1cb29d",
+     "positions_read": 5145207,
+     "kept": 3896551
+    },
+    {
+     "kind": "g1",
+     "k": 13,
+     "offset": 6176187636,
+     "bytes": 16777216,
+     "content_range": "bytes 6176187636-6192964851/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15304981,
+     "part_sha256": "fe491c3cbd7de5920271c95b8396f850d765c5ca789213afb895a792216cb02c",
+     "positions_read": 4859980,
+     "kept": 3674155
+    },
+    {
+     "kind": "g1",
+     "k": 14,
+     "offset": 6633683017,
+     "bytes": 16777216,
+     "content_range": "bytes 6633683017-6650460232/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729878,
+     "part_sha256": "3ea24fc70637ee2d11ce358258f0e0401cd836fe98b8c3dede5a40d5f6bcb486",
+     "positions_read": 4969096,
+     "kept": 3760227
+    },
+    {
+     "kind": "g1",
+     "k": 15,
+     "offset": 7091178397,
+     "bytes": 16777216,
+     "content_range": "bytes 7091178397-7107955612/7319926088",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729839,
+     "part_sha256": "96175dd32d76f442922419ade0af0add43b28ac88dd97f0af7d5276a8b5c5703",
+     "positions_read": 5076768,
+     "kept": 3840181
+    },
+    {
+     "kind": "topup",
+     "k": 0,
+     "offset": 457495380,
+     "bytes": 16777216,
+     "content_range": "bytes 457495380-474272595/7319926088",
+     "chunks": 15,
+     "positions_read": 5051643,
+     "kept": 3823186,
+     "part_sha256": "7b8b2cdf6cb8d755d1741be67537d34c0fb720f714e9db3b94d3c79cc46e3c1e",
+     "lfs_matches": true
+    },
+    {
+     "kind": "topup",
+     "k": 1,
+     "offset": 6862430707,
+     "bytes": 16777216,
+     "content_range": "bytes 6862430707-6879207922/7319926088",
+     "chunks": 15,
+     "positions_read": 5021199,
+     "kept": 3797514,
+     "part_sha256": "efe2ddc0454a34c55eca9bbba0b5f6eff462a59b8beb95b85259efeccc329083",
+     "lfs_matches": true
+    }
+   ],
+   "range_file": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g1/g1-wrongIsRight_nodes5000pv2.binpack",
+    "bytes": 283876460,
+    "sha256": "ae8eda1877cbe1eb18027c92d31d29e21b7d8366ee594822f4e4532ab53dcffc",
+    "conversion": "binpack2nexarch: 90958977 positions read, 90958977 sampled, 68850859 kept (skipped: 0 marked, 10165239 in check, 11942879 capture/promotion)",
+    "note": "G1 range file with the two approved top-up ranges' chunks appended"
+   },
+   "conversion_output": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/pilot/wrongIsRight-raw.bin",
+    "bytes": 2203227488,
+    "records": 68850859,
+    "sha256": "e158d3a22d966a2f750114ae1e8210e70f9be841edd2c1a140490a050e5606fa"
+   },
+   "dedup": {
+    "method": "exact pilot-side key set (G2): canonical position = 24 placement bytes with zeroed padding + side to move (castling and en passant not part of the key); 128-bit (h1, h2) keys only find candidates, every match confirmed on the canonical words",
+    "index_sha256": {
+     "h1": "47e16d1c95961263697411b9ef54c432a95b92ff112fe3cc6df5455db344ebc6",
+     "h2": "6450df6455297e67d4d0055bf5e17acea1865a1aeaf7d7204d9879266e0a403e",
+     "w0": "45b3c795c60018440973b0135dd14a2ea35663bb01f1d56de1318840e887146e",
+     "w1": "e704a69a59678de9660875c111b73e27f78e5d4c55f61afbff996859483d93a2",
+     "w2": "820918dc471474c9eb2e653ac388ef7795f7537abf009b24411d6cdd124e78c9",
+     "stm": "d952542c55e9077096d0f2bfbf93e75bf2ab988fb11d8a18b9ba247f321d0cd6",
+     "rep_src": "c98b18afa9ec9506b38fab61abb1b54762bc1b1f7966e254c701a38cd95ae2b8",
+     "rep_idx": "d4546f761fbda8802e16aa69b530b65ad851754804dc9e1d156f178e381032b4",
+     "a": "b30531c29643fbb5174dd65ac9e946cfb60f7a9b0f14e1b3bf94429ef89a75cc",
+     "b": "976d31b2e09e06900d5c2bb335a3917ae185d3dfed745ab8526f33a335ddeaf1"
+    },
+    "corpus_records": 2042685943,
+    "corpus_sources": {
+     "t80-jan": 236453680,
+     "t80-feb": 425309969,
+     "t80-mar": 538931679,
+     "selfplay-1122": 83101759,
+     "graded-g3": 33516621,
+     "fishnet": 435613130,
+     "lichess": 289759105,
+     "selfplay-aws": 1189526,
+     "selfplay-1124": 605640
+    },
+    "uho_book_positions": 8533,
+    "independent_verification": "experiments/mb-pilot/g2/verify.json (all checks pass)"
+   },
+   "counts": {
+    "positions_read": 90958977,
+    "kept_after_filter": 68850859,
+    "within_source_duplicates_removed": 4731451,
+    "records_attributed_to_wrongIsRight": 0,
+    "distinct_positions": 64119408,
+    "in_corpus": 1953042,
+    "in_h1024_extra_selfplay_only": 5669,
+    "uho_book": 0,
+    "unique_new": 62160697,
+    "selected": 60000000
+   },
+   "selection": {
+    "rule": "hash priority: the first N surviving positions in 128-bit key order (deterministic; no random seed)",
+    "target": 60000000,
+    "selected_idx": "/home/mark/.cache/nexarch-mb-pilot/g2/final/selected-idx-wrongIsRight_nodes5000pv2.npy",
+    "selected_idx_sha256": "e7b37a67ceacbe7ba9e5bb5bc3c7102357b33c9451714c24730f48239189a860",
+    "g2_output": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-wrongIsRight-60M.bin",
+    "g2_output_sha256": "61defe7255745440f93b0eb3dc8770aabfe8075e4411d04f8023e19869c6818b"
+   },
+   "calibration": {
+    "file": "experiments/mb-calibration/calibration-wrongIsRight_nodes5000pv2.json",
+    "sha256": "b5b9ba040dfd9737b58a3eac5b6120055dcf45159de91ff4843bffb263bf4cbf",
+    "command": "tools/rescale_scores.py --calibration experiments/mb-calibration/calibration-wrongIsRight_nodes5000pv2.json /home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin",
+    "marker": "official-stockfish/master-binpacks wrongIsRight_nodes5000pv2, 10,000 positions graded by Stockfish 19 at 20k nodes (1 thread, 16 MB hash)",
+    "paired_scores": "/home/mark/.cache/nexarch-mb-pilot/g3/scores-wrongIsRight_nodes5000pv2.npz",
+    "paired_scores_sha256": "776b86aef37c8f42359d4f65a93aa19e87da91c0b9a1a12fb2953f916c463996",
+    "records_valid": true,
+    "checks": {
+     "nonscore_byte_mismatch_records": 0,
+     "formula_mismatch_records": 0,
+     "nonfinite": 0,
+     "below_table": 223,
+     "above_table": 16,
+     "p_clipped_low": 0,
+     "p_clipped_high": 0,
+     "sign_change_raw_ge30": 0,
+     "sign_change_raw_nonzero": 1197046,
+     "result_draw": 36599268
+    }
+   },
+   "sampling_seeds": {
+    "g2_check_sample": 20261129,
+    "calibration_sample": 20261129,
+    "spot_check": 20261130
+   }
+  },
+  "nodes5000pv2_UHO": {
+   "shard": "pilot-nodes5000-40M.calibrated.bin",
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin",
+   "records": 40000000,
+   "bytes": 1280000000,
+   "sha256": "ff657cd54678c1c55558562d702bdcbbfc5324ab75d7a11f2aa180193e1d030a",
+   "licence": "ODbL-1.0: the shards are a Derivative Database of official-stockfish/master-binpacks (private use; plan section 9 lists the obligations if a net trained on them is released)",
+   "source": {
+    "file": "nodes5000pv2_UHO.binpack",
+    "size": 40292454358,
+    "whole_file_sha256": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+    "whole_file_sha256_basis": "Hugging Face LFS oid; the x-linked-etag of every range response equalled it (the whole file was never downloaded)"
+   },
+   "byte_ranges": [
+    {
+     "kind": "g1",
+     "k": 0,
+     "offset": 1259139198,
+     "bytes": 16777216,
+     "content_range": "bytes 1259139198-1275916413/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729678,
+     "part_sha256": "ccdec5c9fc47ad0dd1273b21689962d0175b8521731b571d279f9a5a419731d0",
+     "positions_read": 5544764,
+     "kept": 4087940
+    },
+    {
+     "kind": "g1",
+     "k": 1,
+     "offset": 3777417596,
+     "bytes": 16777216,
+     "content_range": "bytes 3777417596-3794194811/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729497,
+     "part_sha256": "6b5adb29c1465bc886a95ee38d5eb98865d94afab28bb6dcd1b58e5819993742",
+     "positions_read": 5405177,
+     "kept": 3981587
+    },
+    {
+     "kind": "g1",
+     "k": 2,
+     "offset": 6295695993,
+     "bytes": 16777216,
+     "content_range": "bytes 6295695993-6312473208/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729665,
+     "part_sha256": "a40328fae057a831a32282884f65913efc6c4927f68e714e3b4d858b9f856714",
+     "positions_read": 5506871,
+     "kept": 4060682
+    },
+    {
+     "kind": "g1",
+     "k": 3,
+     "offset": 8813974390,
+     "bytes": 16777216,
+     "content_range": "bytes 8813974390-8830751605/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729786,
+     "part_sha256": "aba8b3d5df74def363d4bbc1f13bab9411296ee9dfe74cd7e6a8640dae5fe1a0",
+     "positions_read": 5442283,
+     "kept": 4008284
+    },
+    {
+     "kind": "g1",
+     "k": 4,
+     "offset": 11332252788,
+     "bytes": 16777216,
+     "content_range": "bytes 11332252788-11349030003/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729743,
+     "part_sha256": "73546b04c31c6be90bc2b265a443f3dc4b85e7d1bc13a165f9b6c26fb106b799",
+     "positions_read": 5380723,
+     "kept": 3959773
+    },
+    {
+     "kind": "g1",
+     "k": 5,
+     "offset": 13850531185,
+     "bytes": 16777216,
+     "content_range": "bytes 13850531185-13867308400/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15730142,
+     "part_sha256": "cb915b85b2f3e3224910f411c48632b1e188b5f6b542a7bedf2bfd5d472eb484",
+     "positions_read": 5444763,
+     "kept": 4009292
+    },
+    {
+     "kind": "g1",
+     "k": 6,
+     "offset": 16368809582,
+     "bytes": 16777216,
+     "content_range": "bytes 16368809582-16385586797/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15730291,
+     "part_sha256": "046a0cb9ab22b80b7241a4a7fb1f1e6872495c61efc62ab8d2bed41a1ab9e51e",
+     "positions_read": 5382370,
+     "kept": 3965007
+    },
+    {
+     "kind": "g1",
+     "k": 7,
+     "offset": 18887087980,
+     "bytes": 16777216,
+     "content_range": "bytes 18887087980-18903865195/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729665,
+     "part_sha256": "92cc4a6ba069daa48c12b0762074abca419cd7317e0134a9a20c9e45912e20f4",
+     "positions_read": 5546712,
+     "kept": 4088884
+    },
+    {
+     "kind": "g1",
+     "k": 8,
+     "offset": 21405366377,
+     "bytes": 16777216,
+     "content_range": "bytes 21405366377-21422143592/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15730390,
+     "part_sha256": "4d362fb46f385ad072e34b81dfffe472d0f2c6a3b6470e85bdd5130e908fd959",
+     "positions_read": 5490012,
+     "kept": 4044815
+    },
+    {
+     "kind": "g1",
+     "k": 9,
+     "offset": 23923644775,
+     "bytes": 16777216,
+     "content_range": "bytes 23923644775-23940421990/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15730262,
+     "part_sha256": "d3317a2cc2720c1f97ed39d51e2e0e56b8518f664ddc6fe934bac0692670a89f",
+     "positions_read": 5368510,
+     "kept": 3953963
+    },
+    {
+     "kind": "g1",
+     "k": 10,
+     "offset": 26441923172,
+     "bytes": 16777216,
+     "content_range": "bytes 26441923172-26458700387/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729710,
+     "part_sha256": "b2c07377e0e8cceee4228bcd43630052a1261dba2249b81f82a28cc487f230cb",
+     "positions_read": 5404417,
+     "kept": 3978117
+    },
+    {
+     "kind": "g1",
+     "k": 11,
+     "offset": 28960201569,
+     "bytes": 16777216,
+     "content_range": "bytes 28960201569-28976978784/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729521,
+     "part_sha256": "626b9992824506a76c29508821327dbae6b2643c84a932599ab1f84fc8439345",
+     "positions_read": 5442206,
+     "kept": 4004042
+    },
+    {
+     "kind": "g1",
+     "k": 12,
+     "offset": 31478479967,
+     "bytes": 16777216,
+     "content_range": "bytes 31478479967-31495257182/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729890,
+     "part_sha256": "aa611b7865e8bd3452b0295c11c7d2fcb8d25519ccfe05e3c6b8fe7d3bfe5e9f",
+     "positions_read": 5373791,
+     "kept": 3956717
+    },
+    {
+     "kind": "g1",
+     "k": 13,
+     "offset": 33996758364,
+     "bytes": 16777216,
+     "content_range": "bytes 33996758364-34013535579/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15730053,
+     "part_sha256": "30c5f3c75cd77349863e9e36100d1234657f3219107538e6d68d4ca5eb38dead",
+     "positions_read": 5468730,
+     "kept": 4027033
+    },
+    {
+     "kind": "g1",
+     "k": 14,
+     "offset": 36515036761,
+     "bytes": 16777216,
+     "content_range": "bytes 36515036761-36531813976/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15730285,
+     "part_sha256": "67d3641e81a2ffa6767181cb82b23f46297a9ede413a0c19d9a91864d17c7473",
+     "positions_read": 5576787,
+     "kept": 4107761
+    },
+    {
+     "kind": "g1",
+     "k": 15,
+     "offset": 39033315159,
+     "bytes": 16777216,
+     "content_range": "bytes 39033315159-39050092374/40292454358",
+     "x_linked_etag_equals_lfs": true,
+     "chunks": 15,
+     "chunk_bytes": 15729848,
+     "part_sha256": "99a6f4b2426f3a1b412ba8513bd67487981f8c17a25e78c0657f5c09f6c437fa",
+     "positions_read": 5399412,
+     "kept": 3974311
+    }
+   ],
+   "range_file": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g1/g1-nodes5000pv2_UHO.binpack",
+    "bytes": 251678426,
+    "sha256": "24d4ee9f777c7fd52cfbac6cd562532e6ca3c70e806f7ec84c1f0be31470f244",
+    "conversion": "binpack2nexarch: 87177528 positions read, 87177528 sampled, 64208208 kept (skipped: 0 marked, 8086990 in check, 14882330 capture/promotion)"
+   },
+   "conversion_output": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/pilot/nodes5000-raw.bin",
+    "bytes": 2054662656,
+    "records": 64208208,
+    "sha256": "e68cf5a19719b534f04db3731ce998a2eacd0ded5faf7ac8e22be824c42a4f81"
+   },
+   "dedup": {
+    "method": "exact pilot-side key set (G2): canonical position = 24 placement bytes with zeroed padding + side to move (castling and en passant not part of the key); 128-bit (h1, h2) keys only find candidates, every match confirmed on the canonical words",
+    "index_sha256": {
+     "h1": "47e16d1c95961263697411b9ef54c432a95b92ff112fe3cc6df5455db344ebc6",
+     "h2": "6450df6455297e67d4d0055bf5e17acea1865a1aeaf7d7204d9879266e0a403e",
+     "w0": "45b3c795c60018440973b0135dd14a2ea35663bb01f1d56de1318840e887146e",
+     "w1": "e704a69a59678de9660875c111b73e27f78e5d4c55f61afbff996859483d93a2",
+     "w2": "820918dc471474c9eb2e653ac388ef7795f7537abf009b24411d6cdd124e78c9",
+     "stm": "d952542c55e9077096d0f2bfbf93e75bf2ab988fb11d8a18b9ba247f321d0cd6",
+     "rep_src": "c98b18afa9ec9506b38fab61abb1b54762bc1b1f7966e254c701a38cd95ae2b8",
+     "rep_idx": "d4546f761fbda8802e16aa69b530b65ad851754804dc9e1d156f178e381032b4",
+     "a": "b30531c29643fbb5174dd65ac9e946cfb60f7a9b0f14e1b3bf94429ef89a75cc",
+     "b": "976d31b2e09e06900d5c2bb335a3917ae185d3dfed745ab8526f33a335ddeaf1"
+    },
+    "corpus_records": 2042685943,
+    "corpus_sources": {
+     "t80-jan": 236453680,
+     "t80-feb": 425309969,
+     "t80-mar": 538931679,
+     "selfplay-1122": 83101759,
+     "graded-g3": 33516621,
+     "fishnet": 435613130,
+     "lichess": 289759105,
+     "selfplay-aws": 1189526,
+     "selfplay-1124": 605640
+    },
+    "uho_book_positions": 8533,
+    "independent_verification": "experiments/mb-pilot/g2/verify.json (all checks pass)"
+   },
+   "counts": {
+    "positions_read": 87177528,
+    "kept_after_filter": 64208208,
+    "within_source_duplicates_removed": 879988,
+    "records_attributed_to_wrongIsRight": 2265281,
+    "distinct_positions": 61062939,
+    "in_corpus": 719361,
+    "in_h1024_extra_selfplay_only": 2209,
+    "uho_book": 0,
+    "unique_new": 60341369,
+    "selected": 40000000
+   },
+   "selection": {
+    "rule": "hash priority: the first N surviving positions in 128-bit key order (deterministic; no random seed)",
+    "target": 40000000,
+    "selected_idx": "/home/mark/.cache/nexarch-mb-pilot/g2/final/selected-idx-nodes5000pv2_UHO.npy",
+    "selected_idx_sha256": "fb797e1ff6e0ff225936d7970b0da2a1d99f2847ee507788bac40aca14f0d304",
+    "g2_output": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-nodes5000-40M.bin",
+    "g2_output_sha256": "198feea8f59019ca70a62fe0378e9c493fb3e544109f7d4350dae0858f7143d6"
+   },
+   "calibration": {
+    "file": "experiments/mb-calibration/calibration-nodes5000pv2_UHO.json",
+    "sha256": "9b8707e7413be20a286a098496cc340f81ab4e8682518c7b95415691918e98af",
+    "command": "tools/rescale_scores.py --calibration experiments/mb-calibration/calibration-nodes5000pv2_UHO.json /home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin",
+    "marker": "official-stockfish/master-binpacks nodes5000pv2_UHO, 10,000 positions graded by Stockfish 19 at 20k nodes (1 thread, 16 MB hash)",
+    "paired_scores": "/home/mark/.cache/nexarch-mb-pilot/g3/scores-nodes5000pv2_UHO.npz",
+    "paired_scores_sha256": "5c46cc78e2dbd7ea09c846e70a6a5a062b9aaada14f6d0e0ab46cb4daabbb48e",
+    "records_valid": true,
+    "checks": {
+     "nonscore_byte_mismatch_records": 0,
+     "formula_mismatch_records": 0,
+     "nonfinite": 0,
+     "below_table": 124,
+     "above_table": 43,
+     "p_clipped_low": 0,
+     "p_clipped_high": 0,
+     "sign_change_raw_ge30": 0,
+     "sign_change_raw_nonzero": 828690,
+     "result_draw": 17948616
+    }
+   },
+   "sampling_seeds": {
+    "g2_check_sample": 20261129,
+    "calibration_sample": 20261129,
+    "spot_check": 20261131
+   }
+  }
+ },
+ "rehash_checks": {
+  "wrongIsRight_nodes5000pv2/conversion_output": {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/pilot/wrongIsRight-raw.bin",
+   "sha256": "e158d3a22d966a2f750114ae1e8210e70f9be841edd2c1a140490a050e5606fa",
+   "equals_recorded": true
+  },
+  "wrongIsRight_nodes5000pv2/g2_output": {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-wrongIsRight-60M.bin",
+   "sha256": "61defe7255745440f93b0eb3dc8770aabfe8075e4411d04f8023e19869c6818b",
+   "equals_recorded": true
+  },
+  "wrongIsRight_nodes5000pv2/calibrated_shard": {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin",
+   "sha256": "6533e38d5b32146369fa6bacecd12751b3381851512add3dab4ec6621bf69481",
+   "equals_recorded": true
+  },
+  "wrongIsRight_nodes5000pv2/paired_scores": {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g3/scores-wrongIsRight_nodes5000pv2.npz",
+   "sha256": "776b86aef37c8f42359d4f65a93aa19e87da91c0b9a1a12fb2953f916c463996",
+   "equals_recorded": true
+  },
+  "nodes5000pv2_UHO/conversion_output": {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/pilot/nodes5000-raw.bin",
+   "sha256": "e68cf5a19719b534f04db3731ce998a2eacd0ded5faf7ac8e22be824c42a4f81",
+   "equals_recorded": true
+  },
+  "nodes5000pv2_UHO/g2_output": {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-nodes5000-40M.bin",
+   "sha256": "198feea8f59019ca70a62fe0378e9c493fb3e544109f7d4350dae0858f7143d6",
+   "equals_recorded": true
+  },
+  "nodes5000pv2_UHO/calibrated_shard": {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin",
+   "sha256": "ff657cd54678c1c55558562d702bdcbbfc5324ab75d7a11f2aa180193e1d030a",
+   "equals_recorded": true
+  },
+  "nodes5000pv2_UHO/paired_scores": {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g3/scores-nodes5000pv2_UHO.npz",
+   "sha256": "5c46cc78e2dbd7ea09c846e70a6a5a062b9aaada14f6d0e0ab46cb4daabbb48e",
+   "equals_recorded": true
+  }
+ },
+ "all_rehash_checks_pass": true,
+ "g2_verify_all_checks_pass": true
+}

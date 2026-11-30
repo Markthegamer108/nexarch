@@ -1,0 +1,197 @@
+{
+ "seed": 20261130,
+ "design": {
+  "quota": {
+   "wrongIsRight_nodes5000pv2": 600,
+   "nodes5000pv2_UHO": 400
+  },
+  "phases": [
+   "middlegame_ge21",
+   "late_middlegame_11_20",
+   "endgame_le10"
+  ],
+  "bands": [
+   "near_level_le50",
+   "51_300",
+   "gt300"
+  ],
+  "phase_rule": "pieces >= 21 / 11-20 / <= 10 (kings included)",
+  "band_rule": "|calibrated label| <= 50 / 51-300 / > 300 cp"
+ },
+ "calibration_set": {
+  "calib-wrongIsRight_nodes5000pv2.bin": {
+   "records": 10000,
+   "sha256": "a19f37959dce02df7dfbc508c7f8c6372377ceff9dd5eb38092faef158e1dddb"
+  },
+  "calib-data_pv-2_diff-100_nodes-5000.bin": {
+   "records": 10000,
+   "sha256": "7da8045bacc94d670d32d6e9911afdb52eceeb56a2fee761ec4144b522e836f4"
+  },
+  "calib-nodes5000pv2_UHO.bin": {
+   "records": 10000,
+   "sha256": "6abc8e833e0a66afe6de1d04d3ecfa157a05a4f35ffc7781b425af1138aa14bc"
+  }
+ },
+ "calibration_set_distinct_positions": 30000,
+ "range_independence": {
+  "wrongIsRight_nodes5000pv2": {
+   "audit_ranges": 8,
+   "pilot_ranges": 18,
+   "overlaps": [
+    {
+     "pilot_range": "topup0",
+     "pilot_offset": 457495380,
+     "audit_range": "r0",
+     "audit_offset": 457495380,
+     "overlap_bytes": 4194304
+    },
+    {
+     "pilot_range": "topup1",
+     "pilot_offset": 6862430707,
+     "audit_range": "r7",
+     "audit_offset": 6862430707,
+     "overlap_bytes": 4194304
+    }
+   ],
+   "min_gap_g1_to_audit_bytes": 211970474,
+   "g1_overlaps": 0,
+   "raw_index_boundary": {
+    "g1_kept": 61230159,
+    "topup_kept": [
+     3823186,
+     3797514
+    ],
+    "combined_kept": 68850859,
+    "first_topup_raw_index": 61230159,
+    "consistent": true
+   }
+  },
+  "nodes5000pv2_UHO": {
+   "audit_ranges": 8,
+   "pilot_ranges": 16,
+   "overlaps": [],
+   "min_gap_g1_to_audit_bytes": 1242361982,
+   "g1_overlaps": 0
+  }
+ },
+ "sources": {
+  "wrongIsRight_nodes5000pv2": {
+   "calibrated_file": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin",
+   "raw_order_file": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-wrongIsRight-60M.bin",
+   "records": 60000000,
+   "quota": 600,
+   "seed": 20261130,
+   "strata": [
+    "middlegame_ge21/near_level_le50",
+    "middlegame_ge21/51_300",
+    "middlegame_ge21/gt300",
+    "late_middlegame_11_20/near_level_le50",
+    "late_middlegame_11_20/51_300",
+    "late_middlegame_11_20/gt300",
+    "endgame_le10/near_level_le50",
+    "endgame_le10/51_300",
+    "endgame_le10/gt300"
+   ],
+   "quota_by_stratum": [
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    66,
+    66,
+    66
+   ],
+   "population_by_stratum": [
+    3047256,
+    2931239,
+    444805,
+    11829800,
+    9236716,
+    4797224,
+    16258638,
+    4221205,
+    7233117
+   ],
+   "eligible_by_stratum": [
+    2713393,
+    2605382,
+    395098,
+    10527385,
+    8214007,
+    4260336,
+    14517301,
+    3760364,
+    6433512
+   ],
+   "excluded_topup_records": 6573222,
+   "candidates_rejected_as_calibration_positions": 0,
+   "max_raw_index_selected": 61217991
+  },
+  "nodes5000pv2_UHO": {
+   "calibrated_file": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin",
+   "raw_order_file": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-nodes5000-40M.bin",
+   "records": 40000000,
+   "quota": 400,
+   "seed": 20261131,
+   "strata": [
+    "middlegame_ge21/near_level_le50",
+    "middlegame_ge21/51_300",
+    "middlegame_ge21/gt300",
+    "late_middlegame_11_20/near_level_le50",
+    "late_middlegame_11_20/51_300",
+    "late_middlegame_11_20/gt300",
+    "endgame_le10/near_level_le50",
+    "endgame_le10/51_300",
+    "endgame_le10/gt300"
+   ],
+   "quota_by_stratum": [
+    45,
+    45,
+    45,
+    45,
+    44,
+    44,
+    44,
+    44,
+    44
+   ],
+   "population_by_stratum": [
+    2185109,
+    6513597,
+    1404480,
+    4611806,
+    6748442,
+    4909901,
+    6130376,
+    2345998,
+    5150291
+   ],
+   "eligible_by_stratum": [
+    2185109,
+    6513597,
+    1404480,
+    4611806,
+    6748442,
+    4909901,
+    6130376,
+    2345998,
+    5150291
+   ],
+   "excluded_topup_records": 0,
+   "candidates_rejected_as_calibration_positions": 0,
+   "max_raw_index_selected": 63748088
+  }
+ },
+ "checks": {
+  "positions": 1000,
+  "distinct_positions": 1000,
+  "overlap_with_calibration_set": 0,
+  "wrongIsRight_topup_records_selected": 0
+ },
+ "spot_bin": "/home/mark/.cache/nexarch-mb-pilot/g3/spot/spot.bin",
+ "spot_bin_sha256": "ea940ae314a52ae09bef7963cc08d85f7a1378a808aa6c2d9a637a4c5e55ff44",
+ "spot_index": "/home/mark/.cache/nexarch-mb-pilot/g3/spot/spot-index.npz",
+ "spot_index_sha256": "2a99ed26c40f9f7dffd16790eec5ee34fcf2db0fb9d5ee3334201227d4f9dff6"
+}

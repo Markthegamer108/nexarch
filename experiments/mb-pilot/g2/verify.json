@@ -1,0 +1,128 @@
+{
+ "checks": {
+  "wrongIsRight_nodes5000pv2_records_exact": true,
+  "wrongIsRight_nodes5000pv2_bytes_identical_to_raw": true,
+  "wrongIsRight_nodes5000pv2_indices_strictly_increasing": true,
+  "nodes5000pv2_UHO_records_exact": true,
+  "nodes5000pv2_UHO_bytes_identical_to_raw": true,
+  "nodes5000pv2_UHO_indices_strictly_increasing": true,
+  "outputs_pairwise_distinct": true,
+  "no_position_in_both_outputs": true,
+  "no_nodes5000_output_in_wrongIsRight_raw": true,
+  "no_uho_book_position_in_outputs": true,
+  "methods_agree_on_every_sample_record": true,
+  "no_selected_sample_record_in_corpus": true,
+  "lichess_local_shards_equal_zip_members": true
+ },
+ "wrongIsRight_nodes5000pv2_byte_mismatches": 0,
+ "nodes5000pv2_UHO_byte_mismatches": 0,
+ "partition_sizes": {
+  "min": 1562415,
+  "max": 12698365
+ },
+ "duplicate_pairs": 0,
+ "cross_output_pairs": 0,
+ "nodes5000_outputs_found_in_wrongIsRight_raw": 0,
+ "uho_book_hits": 0,
+ "sample_cross_check": {
+  "sample": 200000,
+  "per_source": {
+   "t80-jan": {
+    "method1": 2293,
+    "method2": 2293,
+    "disagree": 0
+   },
+   "t80-feb": {
+    "method1": 3128,
+    "method2": 3128,
+    "disagree": 0
+   },
+   "t80-mar": {
+    "method1": 3489,
+    "method2": 3489,
+    "disagree": 0
+   },
+   "selfplay-1122": {
+    "method1": 2401,
+    "method2": 2401,
+    "disagree": 0
+   },
+   "graded-g3": {
+    "method1": 1214,
+    "method2": 1214,
+    "disagree": 0
+   },
+   "fishnet": {
+    "method1": 1966,
+    "method2": 1966,
+    "disagree": 0
+   },
+   "lichess": {
+    "method1": 4398,
+    "method2": 4398,
+    "disagree": 0
+   },
+   "selfplay-aws": {
+    "method1": 162,
+    "method2": 162,
+    "disagree": 0
+   },
+   "selfplay-1124": {
+    "method1": 130,
+    "method2": 130,
+    "disagree": 0
+   }
+  },
+  "in_corpus_method1": 9194,
+  "in_corpus_method2": 9194,
+  "disagree": 0,
+  "sample_records_selected": 156412,
+  "selected_but_in_corpus_method2": 0
+ },
+ "lichess_local_shards_equal_zip_members": {
+  "lichess-data_0000.bin": true,
+  "lichess-data_0001.bin": true,
+  "lichess-data_0002.bin": true,
+  "lichess-data_0003.bin": true,
+  "lichess-data_0004.bin": true,
+  "lichess-data_0005.bin": true,
+  "lichess-data_0006.bin": true,
+  "lichess-data_0007.bin": true,
+  "lichess-data_0008.bin": true,
+  "lichess-data_0009.bin": true,
+  "lichess-data_0010.bin": true,
+  "lichess-data_0011.bin": true,
+  "lichess-data_0012.bin": true,
+  "lichess-data_0013.bin": true,
+  "lichess-data_0014.bin": true,
+  "lichess-data_0015.bin": true,
+  "lichess-data_0016.bin": true,
+  "lichess-data_0017.bin": true,
+  "lichess-data_0018.bin": true,
+  "lichess-data_0019.bin": true
+ },
+ "zip_identity": {
+  "nexarch-fishnet-2025-01": {
+   "etag": "08cc9aa734f93dd02da69fb58bb2af03",
+   "size_reported": 5153252430,
+   "zip_md5": "08cc9aa734f93dd02da69fb58bb2af03",
+   "zip_size": 5153252430,
+   "md5_equals_etag": true
+  },
+  "nexarch-lichess-evals": {
+   "etag": "45ce94763b2329e70e62bfb08aa86c37",
+   "size_reported": 4198363605,
+   "zip_md5": "45ce94763b2329e70e62bfb08aa86c37",
+   "zip_size": 4198363605,
+   "md5_equals_etag": true
+  }
+ },
+ "seconds": 307.1,
+ "memory": {
+  "vm_hwm_bytes": 9478610944,
+  "peak_rss_sampled_bytes": 9445814272,
+  "peak_anon_sampled_bytes": 2394009600,
+  "ru_maxrss_bytes": 9478610944
+ },
+ "all_checks_pass": true
+}

@@ -1,0 +1,9 @@
+{
+ "label": "fishnet-2024-07-proxy",
+ "records": 342491136,
+ "matched_records": 42510816,
+ "sample_fps": 3808300,
+ "sample_fps_matched": 94114,
+ "seconds": 85.1,
+ "npz": "/home/mark/.cache/nexarch-mb-audit/work/ov-fishnet-2024-07-proxy.npz"
+}

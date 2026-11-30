@@ -1,0 +1,14 @@
+2,700,147 unique fingerprints from 2,932,423 records -> /home/mark/.cache/nexarch-t91-audit/work/t91-fps.npy
+{"label": "selfplay", "records": 83101759, "matched_records": 182592, "sample_fps": 2700147, "sample_fps_matched": 19435, "seconds": 16.4, "npz": "/home/mark/.cache/nexarch-t91-audit/work/ov-selfplay.npz"}
+{"label": "graded-g3", "records": 33516621, "matched_records": 73874, "sample_fps": 2700147, "sample_fps_matched": 10620, "seconds": 6.5, "npz": "/home/mark/.cache/nexarch-t91-audit/work/ov-graded-g3.npz"}
+{"label": "lichess-evals-partial", "records": 34581413, "matched_records": 91388, "sample_fps": 2700147, "sample_fps_matched": 89261, "seconds": 6.8, "npz": "/home/mark/.cache/nexarch-t91-audit/work/ov-lichess-evals-partial.npz"}
+{"label": "fishnet-2024-07-proxy", "records": 342491136, "matched_records": 40942629, "sample_fps": 2700147, "sample_fps_matched": 98023, "seconds": 69.5, "npz": "/home/mark/.cache/nexarch-t91-audit/work/ov-fishnet-2024-07-proxy.npz"}
+{"label": "t91-mar-full", "records": 349534911, "matched_records": 32582205, "sample_fps": 2700147, "sample_fps_matched": 1005567, "seconds": 142.1, "npz": "/home/mark/.cache/nexarch-t91-audit/work/mult-t91-mar-full.npz"}
+{"label": "t80-jan", "records": 236453680, "matched_records": 24186264, "sample_fps": 2700147, "sample_fps_matched": 259376, "seconds": 351.6, "npz": "/home/mark/.cache/nexarch-t91-audit/work/ov-t80-jan.npz"}
+{"label": "t80-feb", "records": 425309969, "matched_records": 43304246, "sample_fps": 2700147, "sample_fps_matched": 298917, "seconds": 396.0, "npz": "/home/mark/.cache/nexarch-t91-audit/work/ov-t80-feb.npz"}
+{"label": "t80-mar", "records": 538931679, "matched_records": 54514243, "sample_fps": 2700147, "sample_fps_matched": 315774, "seconds": 470.3, "npz": "/home/mark/.cache/nexarch-t91-audit/work/ov-t80-mar.npz"}
+t80-feb.conv.log: binpack2nexarch: 3159293215 positions read, 631858643 sampled, 425309969 kept (skipped: 116553719 marked, 20362152 in check, 69632803 capture/promotion)
+t80-jan.conv.log: binpack2nexarch: 3511635808 positions read, 351163581 sampled, 236453680 kept (skipped: 64564110 marked, 11372600 in check, 38773191 capture/promotion)
+t80-mar.conv.log: binpack2nexarch: 4002807615 positions read, 800561523 sampled, 538931679 kept (skipped: 147726636 marked, 25771515 in check, 88131693 capture/promotion)
+t91-mar-full.conv.log: binpack2nexarch: 496443532 positions read, 496443532 sampled, 349534911 kept (skipped: 143815035 marked, 0 in check, 3093586 capture/promotion)
+overlap passes done

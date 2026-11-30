@@ -1,0 +1,12 @@
+3,808,300 unique fingerprints from 3,956,296 records -> /home/mark/.cache/nexarch-mb-audit/work/mb-fps.npy
+{"label": "selfplay", "records": 83101759, "matched_records": 301298, "sample_fps": 3808300, "sample_fps_matched": 37156, "seconds": 23.5, "npz": "/home/mark/.cache/nexarch-mb-audit/work/ov-selfplay.npz"}
+{"label": "graded-g3", "records": 33516621, "matched_records": 121367, "sample_fps": 3808300, "sample_fps_matched": 20396, "seconds": 10.1, "npz": "/home/mark/.cache/nexarch-mb-audit/work/ov-graded-g3.npz"}
+{"label": "lichess-evals-partial", "records": 34581413, "matched_records": 87154, "sample_fps": 3808300, "sample_fps_matched": 84807, "seconds": 11.5, "npz": "/home/mark/.cache/nexarch-mb-audit/work/ov-lichess-evals-partial.npz"}
+{"label": "fishnet-2024-07-proxy", "records": 342491136, "matched_records": 42510816, "sample_fps": 3808300, "sample_fps_matched": 94114, "seconds": 85.1, "npz": "/home/mark/.cache/nexarch-mb-audit/work/ov-fishnet-2024-07-proxy.npz"}
+{"label": "t80-jan", "records": 236453680, "matched_records": 20631260, "sample_fps": 3808300, "sample_fps_matched": 156027, "seconds": 416.5, "npz": "/home/mark/.cache/nexarch-mb-audit/work/ov-t80-jan.npz"}
+{"label": "t80-feb", "records": 425309969, "matched_records": 36824394, "sample_fps": 3808300, "sample_fps_matched": 182510, "seconds": 463.0, "npz": "/home/mark/.cache/nexarch-mb-audit/work/ov-t80-feb.npz"}
+{"label": "t80-mar", "records": 538931679, "matched_records": 46230509, "sample_fps": 3808300, "sample_fps_matched": 194314, "seconds": 577.0, "npz": "/home/mark/.cache/nexarch-mb-audit/work/ov-t80-mar.npz"}
+t80-feb.conv.log: binpack2nexarch: 3159293215 positions read, 631858643 sampled, 425309969 kept (skipped: 116553719 marked, 20362152 in check, 69632803 capture/promotion)
+t80-jan.conv.log: binpack2nexarch: 3511635808 positions read, 351163581 sampled, 236453680 kept (skipped: 64564110 marked, 11372600 in check, 38773191 capture/promotion)
+t80-mar.conv.log: binpack2nexarch: 4002807615 positions read, 800561523 sampled, 538931679 kept (skipped: 147726636 marked, 25771515 in check, 88131693 capture/promotion)
+overlap passes done

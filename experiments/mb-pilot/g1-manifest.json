@@ -1,0 +1,706 @@
+{
+ "revision": "1e095a758c630bc58d0b6dac4da44fcd38ac89c2",
+ "range_bytes": 16777216,
+ "files": {
+  "wrongIsRight_nodes5000pv2": {
+   "size": 7319926088,
+   "lfs": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+   "ranges": [
+    {
+     "k": 0,
+     "offset": 228747690,
+     "bytes": 16777216,
+     "content_range": "bytes 228747690-245524905/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729913,
+     "part_sha256": "a838202f4448e8603f485d50d553d085fbad9f633eafad99ac7d8506454017a3",
+     "conversion": {
+      "positions_read": 5000884,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5000884 positions read, 5000884 sampled, 3786818 kept (skipped: 0 marked, 560012 in check, 654054 capture/promotion)"
+     }
+    },
+    {
+     "k": 1,
+     "offset": 686243070,
+     "bytes": 16777216,
+     "content_range": "bytes 686243070-703020285/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729315,
+     "part_sha256": "ecf65cf790df7e90fa09bad84f10977e2bba7c89b630967d6a5ff93d54702842",
+     "conversion": {
+      "positions_read": 4973425,
+      "aligned": true,
+      "summary": "binpack2nexarch: 4973425 positions read, 4973425 sampled, 3759658 kept (skipped: 0 marked, 560649 in check, 653118 capture/promotion)"
+     }
+    },
+    {
+     "k": 2,
+     "offset": 1143738451,
+     "bytes": 16777216,
+     "content_range": "bytes 1143738451-1160515666/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729217,
+     "part_sha256": "7121bda336573ee9a068085af3aa8940a6af0370919f5734b0dca773960e8b7b",
+     "conversion": {
+      "positions_read": 4993950,
+      "aligned": true,
+      "summary": "binpack2nexarch: 4993950 positions read, 4993950 sampled, 3781933 kept (skipped: 0 marked, 558193 in check, 653824 capture/promotion)"
+     }
+    },
+    {
+     "k": 3,
+     "offset": 1601233831,
+     "bytes": 16777216,
+     "content_range": "bytes 1601233831-1618011046/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 16,
+     "chunk_bytes": 15768108,
+     "part_sha256": "3e9451e9a5f3f80aef1449a05ca235e2f9ba8b3f7b92e89257d867e8ca8849d8",
+     "conversion": {
+      "positions_read": 5107393,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5107393 positions read, 5107393 sampled, 3868295 kept (skipped: 0 marked, 567872 in check, 671226 capture/promotion)"
+     }
+    },
+    {
+     "k": 4,
+     "offset": 2058729212,
+     "bytes": 16777216,
+     "content_range": "bytes 2058729212-2075506427/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 16,
+     "chunk_bytes": 15767336,
+     "part_sha256": "063702e847fe5ced30c77215e933345b6c219d534d520a1686fc48cfe72ee7f7",
+     "conversion": {
+      "positions_read": 5095746,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5095746 positions read, 5095746 sampled, 3860644 kept (skipped: 0 marked, 566933 in check, 668169 capture/promotion)"
+     }
+    },
+    {
+     "k": 5,
+     "offset": 2516224592,
+     "bytes": 16777216,
+     "content_range": "bytes 2516224592-2533001807/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729433,
+     "part_sha256": "03b9f76b6a25e0de5188c4aa9816ac889a3921fb3b0c874ae8b9963dcf0ca59e",
+     "conversion": {
+      "positions_read": 5049336,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5049336 positions read, 5049336 sampled, 3818756 kept (skipped: 0 marked, 566199 in check, 664381 capture/promotion)"
+     }
+    },
+    {
+     "k": 6,
+     "offset": 2973719973,
+     "bytes": 16777216,
+     "content_range": "bytes 2973719973-2990497188/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729454,
+     "part_sha256": "a7e812ee0372f4bfe04a5881afeb2cac5a536393a9f6c125fda9ac46fc6428fe",
+     "conversion": {
+      "positions_read": 5013288,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5013288 positions read, 5013288 sampled, 3797024 kept (skipped: 0 marked, 558975 in check, 657289 capture/promotion)"
+     }
+    },
+    {
+     "k": 7,
+     "offset": 3431215353,
+     "bytes": 16777216,
+     "content_range": "bytes 3431215353-3447992568/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 16,
+     "chunk_bytes": 16055932,
+     "part_sha256": "b026218227b54f227131bd1c312fc4f4d1cc9108ff5395be3a1a1862e3b9b3a5",
+     "conversion": {
+      "positions_read": 5187768,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5187768 positions read, 5187768 sampled, 3931972 kept (skipped: 0 marked, 577047 in check, 678749 capture/promotion)"
+     }
+    },
+    {
+     "k": 8,
+     "offset": 3888710734,
+     "bytes": 16777216,
+     "content_range": "bytes 3888710734-3905487949/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729456,
+     "part_sha256": "61abf2f643e97fa5665013ab7b90ba7b4853b7ca49e356a13885d697608d2f95",
+     "conversion": {
+      "positions_read": 5049513,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5049513 positions read, 5049513 sampled, 3825380 kept (skipped: 0 marked, 563632 in check, 660501 capture/promotion)"
+     }
+    },
+    {
+     "k": 9,
+     "offset": 4346206114,
+     "bytes": 16777216,
+     "content_range": "bytes 4346206114-4362983329/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 16,
+     "chunk_bytes": 16111982,
+     "part_sha256": "e6951d7a0408ac58e0bb930b9a7f6b66f18aca13d1afbd9ccd6ea17f3f5d601b",
+     "conversion": {
+      "positions_read": 5189743,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5189743 positions read, 5189743 sampled, 3929542 kept (skipped: 0 marked, 579054 in check, 681147 capture/promotion)"
+     }
+    },
+    {
+     "k": 10,
+     "offset": 4803701495,
+     "bytes": 16777216,
+     "content_range": "bytes 4803701495-4820478710/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729173,
+     "part_sha256": "a1b77881371536f626c4c1bda1a70ff5cb1bee3d4ea5fb6743df7abd80ea5d20",
+     "conversion": {
+      "positions_read": 5074076,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5074076 positions read, 5074076 sampled, 3841775 kept (skipped: 0 marked, 566886 in check, 665415 capture/promotion)"
+     }
+    },
+    {
+     "k": 11,
+     "offset": 5261196875,
+     "bytes": 16777216,
+     "content_range": "bytes 5261196875-5277974090/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 16,
+     "chunk_bytes": 15956491,
+     "part_sha256": "aa126a33314afbfae0141fa192180e84c0f7bd95b8cf41b020b649a85e624195",
+     "conversion": {
+      "positions_read": 5099962,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5099962 positions read, 5099962 sampled, 3857248 kept (skipped: 0 marked, 569177 in check, 673537 capture/promotion)"
+     }
+    },
+    {
+     "k": 12,
+     "offset": 5718692256,
+     "bytes": 16777216,
+     "content_range": "bytes 5718692256-5735469471/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 16,
+     "chunk_bytes": 15887092,
+     "part_sha256": "8895160676875ed0c5505b334d68e09d93947c9a5b07110bd6e213f37f1cb29d",
+     "conversion": {
+      "positions_read": 5145207,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5145207 positions read, 5145207 sampled, 3896551 kept (skipped: 0 marked, 575339 in check, 673317 capture/promotion)"
+     }
+    },
+    {
+     "k": 13,
+     "offset": 6176187636,
+     "bytes": 16777216,
+     "content_range": "bytes 6176187636-6192964851/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15304981,
+     "part_sha256": "fe491c3cbd7de5920271c95b8396f850d765c5ca789213afb895a792216cb02c",
+     "conversion": {
+      "positions_read": 4859980,
+      "aligned": true,
+      "summary": "binpack2nexarch: 4859980 positions read, 4859980 sampled, 3674155 kept (skipped: 0 marked, 546363 in check, 639462 capture/promotion)"
+     }
+    },
+    {
+     "k": 14,
+     "offset": 6633683017,
+     "bytes": 16777216,
+     "content_range": "bytes 6633683017-6650460232/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729878,
+     "part_sha256": "3ea24fc70637ee2d11ce358258f0e0401cd836fe98b8c3dede5a40d5f6bcb486",
+     "conversion": {
+      "positions_read": 4969096,
+      "aligned": true,
+      "summary": "binpack2nexarch: 4969096 positions read, 4969096 sampled, 3760227 kept (skipped: 0 marked, 553402 in check, 655467 capture/promotion)"
+     }
+    },
+    {
+     "k": 15,
+     "offset": 7091178397,
+     "bytes": 16777216,
+     "content_range": "bytes 7091178397-7107955612/7319926088",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "lfs_matches": true,
+     "x_linked_size": "7319926088",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729839,
+     "part_sha256": "96175dd32d76f442922419ade0af0add43b28ac88dd97f0af7d5276a8b5c5703",
+     "conversion": {
+      "positions_read": 5076768,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5076768 positions read, 5076768 sampled, 3840181 kept (skipped: 0 marked, 568306 in check, 668281 capture/promotion)"
+     }
+    }
+   ],
+   "combined": "/home/mark/.cache/nexarch-mb-pilot/g1/g1-wrongIsRight_nodes5000pv2.binpack",
+   "combined_sha256": "0180c51d03b66ded50a99674c649fc3bbb25e04adfea377f459465d3a7757efb",
+   "combined_bytes": 252417600,
+   "combined_conversion": {
+    "positions_read": 80886135,
+    "aligned": true,
+    "summary": "binpack2nexarch: 80886135 positions read, 80886135 sampled, 61230159 kept (skipped: 0 marked, 9038039 in check, 10617937 capture/promotion)"
+   }
+  },
+  "nodes5000pv2_UHO": {
+   "size": 40292454358,
+   "lfs": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+   "ranges": [
+    {
+     "k": 0,
+     "offset": 1259139198,
+     "bytes": 16777216,
+     "content_range": "bytes 1259139198-1275916413/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729678,
+     "part_sha256": "ccdec5c9fc47ad0dd1273b21689962d0175b8521731b571d279f9a5a419731d0",
+     "conversion": {
+      "positions_read": 5544764,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5544764 positions read, 5544764 sampled, 4087940 kept (skipped: 0 marked, 515058 in check, 941766 capture/promotion)"
+     }
+    },
+    {
+     "k": 1,
+     "offset": 3777417596,
+     "bytes": 16777216,
+     "content_range": "bytes 3777417596-3794194811/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729497,
+     "part_sha256": "6b5adb29c1465bc886a95ee38d5eb98865d94afab28bb6dcd1b58e5819993742",
+     "conversion": {
+      "positions_read": 5405177,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5405177 positions read, 5405177 sampled, 3981587 kept (skipped: 0 marked, 502049 in check, 921541 capture/promotion)"
+     }
+    },
+    {
+     "k": 2,
+     "offset": 6295695993,
+     "bytes": 16777216,
+     "content_range": "bytes 6295695993-6312473208/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729665,
+     "part_sha256": "a40328fae057a831a32282884f65913efc6c4927f68e714e3b4d858b9f856714",
+     "conversion": {
+      "positions_read": 5506871,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5506871 positions read, 5506871 sampled, 4060682 kept (skipped: 0 marked, 510584 in check, 935605 capture/promotion)"
+     }
+    },
+    {
+     "k": 3,
+     "offset": 8813974390,
+     "bytes": 16777216,
+     "content_range": "bytes 8813974390-8830751605/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729786,
+     "part_sha256": "aba8b3d5df74def363d4bbc1f13bab9411296ee9dfe74cd7e6a8640dae5fe1a0",
+     "conversion": {
+      "positions_read": 5442283,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5442283 positions read, 5442283 sampled, 4008284 kept (skipped: 0 marked, 506261 in check, 927738 capture/promotion)"
+     }
+    },
+    {
+     "k": 4,
+     "offset": 11332252788,
+     "bytes": 16777216,
+     "content_range": "bytes 11332252788-11349030003/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729743,
+     "part_sha256": "73546b04c31c6be90bc2b265a443f3dc4b85e7d1bc13a165f9b6c26fb106b799",
+     "conversion": {
+      "positions_read": 5380723,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5380723 positions read, 5380723 sampled, 3959773 kept (skipped: 0 marked, 498604 in check, 922346 capture/promotion)"
+     }
+    },
+    {
+     "k": 5,
+     "offset": 13850531185,
+     "bytes": 16777216,
+     "content_range": "bytes 13850531185-13867308400/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15730142,
+     "part_sha256": "cb915b85b2f3e3224910f411c48632b1e188b5f6b542a7bedf2bfd5d472eb484",
+     "conversion": {
+      "positions_read": 5444763,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5444763 positions read, 5444763 sampled, 4009292 kept (skipped: 0 marked, 503646 in check, 931825 capture/promotion)"
+     }
+    },
+    {
+     "k": 6,
+     "offset": 16368809582,
+     "bytes": 16777216,
+     "content_range": "bytes 16368809582-16385586797/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15730291,
+     "part_sha256": "046a0cb9ab22b80b7241a4a7fb1f1e6872495c61efc62ab8d2bed41a1ab9e51e",
+     "conversion": {
+      "positions_read": 5382370,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5382370 positions read, 5382370 sampled, 3965007 kept (skipped: 0 marked, 495556 in check, 921807 capture/promotion)"
+     }
+    },
+    {
+     "k": 7,
+     "offset": 18887087980,
+     "bytes": 16777216,
+     "content_range": "bytes 18887087980-18903865195/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729665,
+     "part_sha256": "92cc4a6ba069daa48c12b0762074abca419cd7317e0134a9a20c9e45912e20f4",
+     "conversion": {
+      "positions_read": 5546712,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5546712 positions read, 5546712 sampled, 4088884 kept (skipped: 0 marked, 513754 in check, 944074 capture/promotion)"
+     }
+    },
+    {
+     "k": 8,
+     "offset": 21405366377,
+     "bytes": 16777216,
+     "content_range": "bytes 21405366377-21422143592/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15730390,
+     "part_sha256": "4d362fb46f385ad072e34b81dfffe472d0f2c6a3b6470e85bdd5130e908fd959",
+     "conversion": {
+      "positions_read": 5490012,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5490012 positions read, 5490012 sampled, 4044815 kept (skipped: 0 marked, 509578 in check, 935619 capture/promotion)"
+     }
+    },
+    {
+     "k": 9,
+     "offset": 23923644775,
+     "bytes": 16777216,
+     "content_range": "bytes 23923644775-23940421990/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15730262,
+     "part_sha256": "d3317a2cc2720c1f97ed39d51e2e0e56b8518f664ddc6fe934bac0692670a89f",
+     "conversion": {
+      "positions_read": 5368510,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5368510 positions read, 5368510 sampled, 3953963 kept (skipped: 0 marked, 499127 in check, 915420 capture/promotion)"
+     }
+    },
+    {
+     "k": 10,
+     "offset": 26441923172,
+     "bytes": 16777216,
+     "content_range": "bytes 26441923172-26458700387/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729710,
+     "part_sha256": "b2c07377e0e8cceee4228bcd43630052a1261dba2249b81f82a28cc487f230cb",
+     "conversion": {
+      "positions_read": 5404417,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5404417 positions read, 5404417 sampled, 3978117 kept (skipped: 0 marked, 500229 in check, 926071 capture/promotion)"
+     }
+    },
+    {
+     "k": 11,
+     "offset": 28960201569,
+     "bytes": 16777216,
+     "content_range": "bytes 28960201569-28976978784/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729521,
+     "part_sha256": "626b9992824506a76c29508821327dbae6b2643c84a932599ab1f84fc8439345",
+     "conversion": {
+      "positions_read": 5442206,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5442206 positions read, 5442206 sampled, 4004042 kept (skipped: 0 marked, 505099 in check, 933065 capture/promotion)"
+     }
+    },
+    {
+     "k": 12,
+     "offset": 31478479967,
+     "bytes": 16777216,
+     "content_range": "bytes 31478479967-31495257182/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729890,
+     "part_sha256": "aa611b7865e8bd3452b0295c11c7d2fcb8d25519ccfe05e3c6b8fe7d3bfe5e9f",
+     "conversion": {
+      "positions_read": 5373791,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5373791 positions read, 5373791 sampled, 3956717 kept (skipped: 0 marked, 495761 in check, 921313 capture/promotion)"
+     }
+    },
+    {
+     "k": 13,
+     "offset": 33996758364,
+     "bytes": 16777216,
+     "content_range": "bytes 33996758364-34013535579/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15730053,
+     "part_sha256": "30c5f3c75cd77349863e9e36100d1234657f3219107538e6d68d4ca5eb38dead",
+     "conversion": {
+      "positions_read": 5468730,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5468730 positions read, 5468730 sampled, 4027033 kept (skipped: 0 marked, 511531 in check, 930166 capture/promotion)"
+     }
+    },
+    {
+     "k": 14,
+     "offset": 36515036761,
+     "bytes": 16777216,
+     "content_range": "bytes 36515036761-36531813976/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15730285,
+     "part_sha256": "67d3641e81a2ffa6767181cb82b23f46297a9ede413a0c19d9a91864d17c7473",
+     "conversion": {
+      "positions_read": 5576787,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5576787 positions read, 5576787 sampled, 4107761 kept (skipped: 0 marked, 517858 in check, 951168 capture/promotion)"
+     }
+    },
+    {
+     "k": 15,
+     "offset": 39033315159,
+     "bytes": 16777216,
+     "content_range": "bytes 39033315159-39050092374/40292454358",
+     "content_range_ok": true,
+     "content_length": "16777216",
+     "content_length_ok": true,
+     "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "lfs_matches": true,
+     "x_linked_size": "40292454358",
+     "size_matches": true,
+     "chunks": 15,
+     "chunk_bytes": 15729848,
+     "part_sha256": "99a6f4b2426f3a1b412ba8513bd67487981f8c17a25e78c0657f5c09f6c437fa",
+     "conversion": {
+      "positions_read": 5399412,
+      "aligned": true,
+      "summary": "binpack2nexarch: 5399412 positions read, 5399412 sampled, 3974311 kept (skipped: 0 marked, 502295 in check, 922806 capture/promotion)"
+     }
+    }
+   ],
+   "combined": "/home/mark/.cache/nexarch-mb-pilot/g1/g1-nodes5000pv2_UHO.binpack",
+   "combined_sha256": "24d4ee9f777c7fd52cfbac6cd562532e6ca3c70e806f7ec84c1f0be31470f244",
+   "combined_bytes": 251678426,
+   "combined_conversion": {
+    "positions_read": 87177528,
+    "aligned": true,
+    "summary": "binpack2nexarch: 87177528 positions read, 87177528 sampled, 64208208 kept (skipped: 0 marked, 8086990 in check, 14882330 capture/promotion)"
+   }
+  }
+ }
+}

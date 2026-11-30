@@ -1,0 +1,13 @@
+{
+ "checks": {
+  "positions": 1000,
+  "distinct_positions": 1000,
+  "overlap_with_calibration_set": 0,
+  "wrongIsRight_topup_records_selected": 0
+ },
+ "calibration_set_distinct_positions": 30000
+}
+wrongIsRight_nodes5000pv2 quota [67, 67, 67, 67, 67, 67, 66, 66, 66] population [3047256, 2931239, 444805, 11829800, 9236716, 4797224, 16258638, 4221205, 7233117] excluded top-up 6573222 rejected 0
+nodes5000pv2_UHO quota [45, 45, 45, 45, 44, 44, 44, 44, 44] population [2185109, 6513597, 1404480, 4611806, 6748442, 4909901, 6130376, 2345998, 5150291] excluded top-up 0 rejected 0
+wrongIsRight_nodes5000pv2 overlaps [('topup0', 'r0', 4194304), ('topup1', 'r7', 4194304)] min G1-audit gap 211970474 {'g1_kept': 61230159, 'topup_kept': [3823186, 3797514], 'combined_kept': 68850859, 'first_topup_raw_index': 61230159, 'consistent': True}
+nodes5000pv2_UHO overlaps [] min G1-audit gap 1242361982 

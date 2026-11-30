@@ -1,0 +1,4 @@
+identity data/selfplay-2026-11-22.bin: 2659256288 bytes, inode 14157050, links 2; same inode: /home/mark/.cache/nexarch-kds/nexarch-selfplay-2026-11-22/selfplay-2026-11-22.bin 
+identity data/graded-g3-full.bin: 1072531872 bytes, inode 14175168, links 2; same inode: /home/mark/.cache/nexarch-kds/nexarch-graded-g3/graded-g3-full.bin 
+identity data/aws-raw/selfplay-aws-2026-11-23.bin: 38064832 bytes, inode 14326893, links 2; same inode: /home/mark/.cache/nexarch-kds/nexarch-selfplay-aws-2026-11-23/selfplay-aws-2026-11-23.bin 
+identity data/data-g4a-2026-11-24.bin: 19380480 bytes, inode 14175804, links 2; same inode: /home/mark/.cache/nexarch-kds/nexarch-selfplay-2026-11-24/selfplay-2026-11-24.bin 

@@ -1,0 +1,62 @@
+{
+ "revision": "1e095a758c630bc58d0b6dac4da44fcd38ac89c2",
+ "range_bytes": 16777216,
+ "name": "wrongIsRight_nodes5000pv2",
+ "ranges": [
+  {
+   "num": 2,
+   "offset": 457495380,
+   "bytes": 16777216,
+   "content_range": "bytes 457495380-474272595/7319926088",
+   "content_range_ok": true,
+   "content_length": "16777216",
+   "content_length_ok": true,
+   "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+   "lfs_matches": true,
+   "x_linked_size": "7319926088",
+   "size_matches": true,
+   "chunks": 15,
+   "chunk_bytes": 15729489,
+   "part_sha256": "7b8b2cdf6cb8d755d1741be67537d34c0fb720f714e9db3b94d3c79cc46e3c1e",
+   "conversion": {
+    "positions_read": 5051643,
+    "aligned": true,
+    "summary": "binpack2nexarch: 5051643 positions read, 5051643 sampled, 3823186 kept (skipped: 0 marked, 564064 in check, 664393 capture/promotion)"
+   }
+  },
+  {
+   "num": 30,
+   "offset": 6862430707,
+   "bytes": 16777216,
+   "content_range": "bytes 6862430707-6879207922/7319926088",
+   "content_range_ok": true,
+   "content_length": "16777216",
+   "content_length_ok": true,
+   "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+   "lfs_matches": true,
+   "x_linked_size": "7319926088",
+   "size_matches": true,
+   "chunks": 15,
+   "chunk_bytes": 15729371,
+   "part_sha256": "efe2ddc0454a34c55eca9bbba0b5f6eff462a59b8beb95b85259efeccc329083",
+   "conversion": {
+    "positions_read": 5021199,
+    "aligned": true,
+    "summary": "binpack2nexarch: 5021199 positions read, 5021199 sampled, 3797514 kept (skipped: 0 marked, 563136 in check, 660549 capture/promotion)"
+   }
+  }
+ ],
+ "combined_before": {
+  "bytes": 252417600,
+  "sha256": "0180c51d03b66ded50a99674c649fc3bbb25e04adfea377f459465d3a7757efb"
+ },
+ "combined_after": {
+  "bytes": 283876460,
+  "sha256": "ae8eda1877cbe1eb18027c92d31d29e21b7d8366ee594822f4e4532ab53dcffc",
+  "conversion": {
+   "positions_read": 90958977,
+   "aligned": true,
+   "summary": "binpack2nexarch: 90958977 positions read, 90958977 sampled, 68850859 kept (skipped: 0 marked, 10165239 in check, 11942879 capture/promotion)"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+checking graders:
+  ok    referee          Stockfish 19                     -733 cp    346 ms
+loaded 1,000 positions from ['/home/mark/.cache/nexarch-mb-pilot/g3/spot/spot.bin']
+grading 1,000 positions (shard 0/1), 6 workers, roles: referee[1]
+done: 1,000 positions -> /home/mark/.cache/nexarch-mb-pilot/g3/spot/spot.sf19 in 0.00 h

@@ -1,0 +1,19 @@
+{
+ "manifest": "experiments/mb-pilot/g4/pilot-mixture-manifest.json",
+ "manifest_sha256": "0fb64bda4a0d51ef1bbbda4ff120d3d008aa7a96e8cf575f9c95bb25e19c42cf",
+ "mixture_id": "a7123c41b68fbcf05a5bd0fb51a3f3e43be693917cd490e1662ae6c285af5594",
+ "hashed_files": 191,
+ "earlier_records_cross_checked": 185,
+ "shards": [
+  [
+   "pilot-wrongIsRight-60M.calibrated.bin",
+   60000000,
+   "6533e38d5b32146369fa6bacecd12751b3381851512add3dab4ec6621bf69481"
+  ],
+  [
+   "pilot-nodes5000-40M.calibrated.bin",
+   40000000,
+   "ff657cd54678c1c55558562d702bdcbbfc5324ab75d7a11f2aa180193e1d030a"
+  ]
+ ]
+}

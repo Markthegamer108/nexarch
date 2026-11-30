@@ -1,0 +1,3044 @@
+{
+ "schema": "nexarch-pilot-mixture-manifest/1",
+ "name": "gen5-master-binpacks-pilot-100M",
+ "created_utc": "2026-11-29T20:14:45+00:00",
+ "created_by": "experiments/mb-pilot/g4_manifest.py",
+ "created_by_sha256": "1e381673c5ff48b1ad611998bdc44069692ff6903ba361d02a64a6bd8b73cff9",
+ "scope": "Pins data only. It does not configure, launch or approve any training.",
+ "mixture_id": "a7123c41b68fbcf05a5bd0fb51a3f3e43be693917cd490e1662ae6c285af5594",
+ "mixture_id_definition": "sha256 of 'nexarch-mb-pilot-mixture/1\\n' followed by one line per shard, in manifest order: '<source> <records> <sha256>\\n'",
+ "mixture": {
+  "total_records": 100000000,
+  "total_bytes": 3200000000,
+  "shards_in_order": [
+   "wrongIsRight_nodes5000pv2",
+   "nodes5000pv2_UHO"
+  ],
+  "split": {
+   "wrongIsRight_nodes5000pv2": {
+    "records": 60000000,
+    "fraction": "3/5"
+   },
+   "nodes5000pv2_UHO": {
+    "records": 40000000,
+    "fraction": "2/5"
+   }
+  },
+  "approved_split": "60/40 wrongIsRight/nodes5000 (plan \u00a71)",
+  "order": "each shard as stored (G2 raw-file order); no resampling, reordering or weighting",
+  "positions": "100,000,000 distinct positions; none in both shards, none in the 2,042,685,943-position corpus or the two h1024 extra self-play sets, none in the UHO 8-move book (G2)",
+  "use": "uniform per-position sampling, each position at most once per epoch, no repetition, no upweighting (plan \u00a76)",
+  "dose_context": {
+   "corpus": 2042685943,
+   "pilot": 100000000,
+   "total": 2142685943,
+   "pilot_share": 0.04667,
+   "with_h1024_extra_selfplay": {
+    "total": 2144481109,
+    "pilot_share": 0.046631
+   },
+   "pilot_share_exact": "100000000/2142685943",
+   "source": "experiments/mb-pilot/g2/select.json 'mixture'",
+   "note": "the corpus side is defined by count only; its files are not pinned by this manifest"
+  }
+ },
+ "record_format": {
+  "record_bytes": 32,
+  "fields": [
+   [
+    "occ",
+    "<u8",
+    0
+   ],
+   [
+    "pcs",
+    "u1[16]",
+    8
+   ],
+   [
+    "score",
+    "<i2",
+    24
+   ],
+   [
+    "result",
+    "u1",
+    26
+   ],
+   [
+    "stm",
+    "u1",
+    27
+   ],
+   [
+    "fullmove",
+    "<u2",
+    28
+   ],
+   [
+    "halfmove",
+    "u1",
+    30
+   ],
+   [
+    "spare",
+    "u1",
+    31
+   ]
+  ],
+  "position": "occupancy bitboard + 4-bit piece codes in square order, unused nibbles zero; stm 0 White, 1 Black",
+  "score": "calibrated centipawns, White's view",
+  "result": "game result, White's view: 0 Black win, 1 draw, 2 White win"
+ },
+ "shards": [
+  {
+   "source": "wrongIsRight_nodes5000pv2",
+   "file": "pilot-wrongIsRight-60M.calibrated.bin",
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin",
+   "records": 60000000,
+   "bytes": 1920000000,
+   "sha256": "6533e38d5b32146369fa6bacecd12751b3381851512add3dab4ec6621bf69481",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/g3/g3-calibration.json",
+     "json_path": [
+      "sources",
+      "wrongIsRight_nodes5000pv2",
+      "output_sha256"
+     ]
+    },
+    {
+     "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+     "json_path": [
+      "shards",
+      "wrongIsRight_nodes5000pv2",
+      "sha256"
+     ]
+    }
+   ],
+   "fraction_of_mixture": "3/5",
+   "labels": "calibrated (G3): int16 centipawns from White's view at bytes 24-25",
+   "observed_stat": {
+    "mtime_utc": "2026-11-29T19:35:48.608907+00:00",
+    "inode": 12744388,
+    "mode": "0o644"
+   },
+   "selection": {
+    "rule": "hash priority: the first N surviving positions in 128-bit key order (deterministic; no random seed)",
+    "target": 60000000,
+    "unique_new_available": 62160697
+   },
+   "calibration": {
+    "table": {
+     "path": "experiments/mb-calibration/calibration-wrongIsRight_nodes5000pv2.json",
+     "bytes": 1032,
+     "sha256": "b5b9ba040dfd9737b58a3eac5b6120055dcf45159de91ff4843bffb263bf4cbf",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-calibration/sha256sums.txt",
+       "sha256sums_name": "experiments/mb-calibration/calibration-wrongIsRight_nodes5000pv2.json"
+      },
+      {
+       "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+       "json_path": [
+        "shards",
+        "wrongIsRight_nodes5000pv2",
+        "calibration",
+        "sha256"
+       ]
+      }
+     ],
+     "points": 27,
+     "x_range_cp_stm": [
+      -3419.0,
+      4213.0
+     ],
+     "p_range": [
+      0.0025,
+      0.9673
+     ],
+     "source": "official-stockfish/master-binpacks wrongIsRight_nodes5000pv2, 10,000 positions graded by Stockfish 19 at 20k nodes (1 thread, 16 MB hash)"
+    },
+    "fit_sample": {
+     "path": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.bin",
+     "bytes": 320000,
+     "sha256": "a19f37959dce02df7dfbc508c7f8c6372377ceff9dd5eb38092faef158e1dddb",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-calibration/calibration-wrongIsRight_nodes5000pv2.json",
+       "json_path": [
+        "sample_sha256"
+       ]
+      },
+      {
+       "file": "experiments/mb-calibration/selection.json",
+       "json_path": [
+        "files",
+        "wrongIsRight_nodes5000pv2",
+        "output_sha256"
+       ]
+      },
+      {
+       "file": "experiments/mb-calibration/sha256sums.txt",
+       "sha256sums_name": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.bin"
+      }
+     ],
+     "records": 10000
+    },
+    "fit_sample_source": {
+     "path": "/home/mark/.cache/nexarch-mb-audit/work/mb-wrongIsRight_nodes5000pv2.bin",
+     "bytes": 9843456,
+     "sha256": "f878b2d7fc69a66f8139c8d08dc30e29a2686c46d0a93a3ef0c55bd6aa1b0a26",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-calibration/selection.json",
+       "json_path": [
+        "files",
+        "wrongIsRight_nodes5000pv2",
+        "source_sha256"
+       ]
+      }
+     ],
+     "records": 307608
+    },
+    "grader": {
+     "engine": {
+      "path": "engines/bin/stockfish",
+      "bytes": 103153472,
+      "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-calibration/sha256sums.txt",
+        "sha256sums_name": "engines/bin/stockfish"
+       }
+      ]
+     },
+     "config": {
+      "path": "experiments/mb-calibration/referee-sf19.json",
+      "bytes": 544,
+      "sha256": "f200c221b2fe66399d16842e2cd74efab7cce6407d07594bfc84d2bff89b072b",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-calibration/sha256sums.txt",
+        "sha256sums_name": "experiments/mb-calibration/referee-sf19.json"
+       }
+      ]
+     },
+     "tool": "tools/grade.py",
+     "search": "go nodes 20000, 1 thread, 16 MB hash"
+    },
+    "method": "label -> mean SF19 win probability per label bin (41 bins, PAVA, logit-linear end extension); accepted before G2, applied unchanged in G3",
+    "applied": {
+     "tool": "tools/rescale_scores.py",
+     "command": "tools/rescale_scores.py --calibration experiments/mb-calibration/calibration-wrongIsRight_nodes5000pv2.json /home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin",
+     "marker": {
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin.rescaled",
+      "bytes": 138,
+      "sha256": "0ca42be61b708ee7feeee68b88923ae4150bd1981f71ebc2f9a6217a279c534c",
+      "first_recorded": "G4",
+      "text": "official-stockfish/master-binpacks wrongIsRight_nodes5000pv2, 10,000 positions graded by Stockfish 19 at 20k nodes (1 thread, 16 MB hash)"
+     },
+     "calibrated_range_cp_stm": [
+      -2396,
+      1355
+     ],
+     "g3_checks": {
+      "nonscore_byte_mismatch_records": 0,
+      "formula_mismatch_records": 0,
+      "nonfinite": 0,
+      "below_table": 223,
+      "above_table": 16,
+      "p_clipped_low": 0,
+      "p_clipped_high": 0,
+      "sign_change_raw_ge30": 0,
+      "sign_change_raw_nonzero": 1197046,
+      "result_draw": 36599268
+     },
+     "g3_all_records_valid": true
+    }
+   },
+   "provenance": {
+    "dataset": "official-stockfish/master-binpacks",
+    "revision": "1e095a758c630bc58d0b6dac4da44fcd38ac89c2",
+    "licence": "ODbL-1.0: the shards are a Derivative Database of official-stockfish/master-binpacks (private use; plan section 9 lists the obligations if a net trained on them is released)",
+    "source_file": {
+     "file": "wrongIsRight_nodes5000pv2.binpack",
+     "size": 7319926088,
+     "whole_file_sha256": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+     "whole_file_sha256_basis": "Hugging Face LFS oid; the x-linked-etag of every range response equalled it (the whole file was never downloaded)"
+    },
+    "byte_ranges": [
+     {
+      "kind": "g1",
+      "k": 0,
+      "offset": 228747690,
+      "content_range": "bytes 228747690-245524905/7319926088",
+      "chunks": 15,
+      "positions_read": 5000884,
+      "kept": 3786818,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r00.part",
+      "bytes": 16777216,
+      "sha256": "a838202f4448e8603f485d50d553d085fbad9f633eafad99ac7d8506454017a3",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         0,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 1,
+      "offset": 686243070,
+      "content_range": "bytes 686243070-703020285/7319926088",
+      "chunks": 15,
+      "positions_read": 4973425,
+      "kept": 3759658,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r01.part",
+      "bytes": 16777216,
+      "sha256": "ecf65cf790df7e90fa09bad84f10977e2bba7c89b630967d6a5ff93d54702842",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         1,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 2,
+      "offset": 1143738451,
+      "content_range": "bytes 1143738451-1160515666/7319926088",
+      "chunks": 15,
+      "positions_read": 4993950,
+      "kept": 3781933,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r02.part",
+      "bytes": 16777216,
+      "sha256": "7121bda336573ee9a068085af3aa8940a6af0370919f5734b0dca773960e8b7b",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         2,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 3,
+      "offset": 1601233831,
+      "content_range": "bytes 1601233831-1618011046/7319926088",
+      "chunks": 16,
+      "positions_read": 5107393,
+      "kept": 3868295,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r03.part",
+      "bytes": 16777216,
+      "sha256": "3e9451e9a5f3f80aef1449a05ca235e2f9ba8b3f7b92e89257d867e8ca8849d8",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         3,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 4,
+      "offset": 2058729212,
+      "content_range": "bytes 2058729212-2075506427/7319926088",
+      "chunks": 16,
+      "positions_read": 5095746,
+      "kept": 3860644,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r04.part",
+      "bytes": 16777216,
+      "sha256": "063702e847fe5ced30c77215e933345b6c219d534d520a1686fc48cfe72ee7f7",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         4,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 5,
+      "offset": 2516224592,
+      "content_range": "bytes 2516224592-2533001807/7319926088",
+      "chunks": 15,
+      "positions_read": 5049336,
+      "kept": 3818756,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r05.part",
+      "bytes": 16777216,
+      "sha256": "03b9f76b6a25e0de5188c4aa9816ac889a3921fb3b0c874ae8b9963dcf0ca59e",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         5,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 6,
+      "offset": 2973719973,
+      "content_range": "bytes 2973719973-2990497188/7319926088",
+      "chunks": 15,
+      "positions_read": 5013288,
+      "kept": 3797024,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r06.part",
+      "bytes": 16777216,
+      "sha256": "a7e812ee0372f4bfe04a5881afeb2cac5a536393a9f6c125fda9ac46fc6428fe",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         6,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 7,
+      "offset": 3431215353,
+      "content_range": "bytes 3431215353-3447992568/7319926088",
+      "chunks": 16,
+      "positions_read": 5187768,
+      "kept": 3931972,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r07.part",
+      "bytes": 16777216,
+      "sha256": "b026218227b54f227131bd1c312fc4f4d1cc9108ff5395be3a1a1862e3b9b3a5",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         7,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 8,
+      "offset": 3888710734,
+      "content_range": "bytes 3888710734-3905487949/7319926088",
+      "chunks": 15,
+      "positions_read": 5049513,
+      "kept": 3825380,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r08.part",
+      "bytes": 16777216,
+      "sha256": "61abf2f643e97fa5665013ab7b90ba7b4853b7ca49e356a13885d697608d2f95",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         8,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 9,
+      "offset": 4346206114,
+      "content_range": "bytes 4346206114-4362983329/7319926088",
+      "chunks": 16,
+      "positions_read": 5189743,
+      "kept": 3929542,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r09.part",
+      "bytes": 16777216,
+      "sha256": "e6951d7a0408ac58e0bb930b9a7f6b66f18aca13d1afbd9ccd6ea17f3f5d601b",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         9,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 10,
+      "offset": 4803701495,
+      "content_range": "bytes 4803701495-4820478710/7319926088",
+      "chunks": 15,
+      "positions_read": 5074076,
+      "kept": 3841775,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r10.part",
+      "bytes": 16777216,
+      "sha256": "a1b77881371536f626c4c1bda1a70ff5cb1bee3d4ea5fb6743df7abd80ea5d20",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         10,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 11,
+      "offset": 5261196875,
+      "content_range": "bytes 5261196875-5277974090/7319926088",
+      "chunks": 16,
+      "positions_read": 5099962,
+      "kept": 3857248,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r11.part",
+      "bytes": 16777216,
+      "sha256": "aa126a33314afbfae0141fa192180e84c0f7bd95b8cf41b020b649a85e624195",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         11,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 12,
+      "offset": 5718692256,
+      "content_range": "bytes 5718692256-5735469471/7319926088",
+      "chunks": 16,
+      "positions_read": 5145207,
+      "kept": 3896551,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r12.part",
+      "bytes": 16777216,
+      "sha256": "8895160676875ed0c5505b334d68e09d93947c9a5b07110bd6e213f37f1cb29d",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         12,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 13,
+      "offset": 6176187636,
+      "content_range": "bytes 6176187636-6192964851/7319926088",
+      "chunks": 15,
+      "positions_read": 4859980,
+      "kept": 3674155,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r13.part",
+      "bytes": 16777216,
+      "sha256": "fe491c3cbd7de5920271c95b8396f850d765c5ca789213afb895a792216cb02c",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         13,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 14,
+      "offset": 6633683017,
+      "content_range": "bytes 6633683017-6650460232/7319926088",
+      "chunks": 15,
+      "positions_read": 4969096,
+      "kept": 3760227,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r14.part",
+      "bytes": 16777216,
+      "sha256": "3ea24fc70637ee2d11ce358258f0e0401cd836fe98b8c3dede5a40d5f6bcb486",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         14,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 15,
+      "offset": 7091178397,
+      "content_range": "bytes 7091178397-7107955612/7319926088",
+      "chunks": 15,
+      "positions_read": 5076768,
+      "kept": 3840181,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-r15.part",
+      "bytes": 16777216,
+      "sha256": "96175dd32d76f442922419ade0af0add43b28ac88dd97f0af7d5276a8b5c5703",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "wrongIsRight_nodes5000pv2",
+         "ranges",
+         15,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "topup",
+      "k": 0,
+      "offset": 457495380,
+      "content_range": "bytes 457495380-474272595/7319926088",
+      "chunks": 15,
+      "positions_read": 5051643,
+      "kept": 3823186,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-topup02.part",
+      "bytes": 16777216,
+      "sha256": "7b8b2cdf6cb8d755d1741be67537d34c0fb720f714e9db3b94d3c79cc46e3c1e",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/topup-manifest.json",
+        "json_path": [
+         "ranges",
+         0,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "topup",
+      "k": 1,
+      "offset": 6862430707,
+      "content_range": "bytes 6862430707-6879207922/7319926088",
+      "chunks": 15,
+      "positions_read": 5021199,
+      "kept": 3797514,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/wrongIsRight_nodes5000pv2-topup30.part",
+      "bytes": 16777216,
+      "sha256": "efe2ddc0454a34c55eca9bbba0b5f6eff462a59b8beb95b85259efeccc329083",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/topup-manifest.json",
+        "json_path": [
+         "ranges",
+         1,
+         "part_sha256"
+        ]
+       }
+      ]
+     }
+    ],
+    "range_file": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g1/g1-wrongIsRight_nodes5000pv2.binpack",
+     "bytes": 283876460,
+     "sha256": "ae8eda1877cbe1eb18027c92d31d29e21b7d8366ee594822f4e4532ab53dcffc",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-pilot/topup-manifest.json",
+       "json_path": [
+        "combined_after",
+        "sha256"
+       ]
+      },
+      {
+       "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+       "json_path": [
+        "shards",
+        "wrongIsRight_nodes5000pv2",
+        "range_file",
+        "sha256"
+       ]
+      }
+     ],
+     "conversion": "binpack2nexarch: 90958977 positions read, 90958977 sampled, 68850859 kept (skipped: 0 marked, 10165239 in check, 11942879 capture/promotion)"
+    },
+    "conversion_output": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/pilot/wrongIsRight-raw.bin",
+     "bytes": 2203227488,
+     "sha256": "e158d3a22d966a2f750114ae1e8210e70f9be841edd2c1a140490a050e5606fa",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-pilot/g2/build.json",
+       "json_path": [
+        "inputs",
+        "wrongIsRight_nodes5000pv2",
+        "sha256"
+       ]
+      }
+     ],
+     "records": 68850859
+    },
+    "counts": {
+     "positions_read": 90958977,
+     "kept_after_filter": 68850859,
+     "within_source_duplicates_removed": 4731451,
+     "records_attributed_to_wrongIsRight": 0,
+     "distinct_positions": 64119408,
+     "in_corpus": 1953042,
+     "in_h1024_extra_selfplay_only": 5669,
+     "uho_book": 0,
+     "unique_new": 62160697,
+     "selected": 60000000
+    }
+   },
+   "lineage": {
+    "g2_output": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-wrongIsRight-60M.bin",
+     "bytes": 1920000000,
+     "sha256": "61defe7255745440f93b0eb3dc8770aabfe8075e4411d04f8023e19869c6818b",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-pilot/g2/select.json",
+       "json_path": [
+        "outputs",
+        "wrongIsRight_nodes5000pv2",
+        "sha256"
+       ]
+      }
+     ],
+     "records": 60000000,
+     "note": "raw-score shard; the pinned shard differs from it only in the score bytes 24-25"
+    },
+    "selected_idx": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g2/final/selected-idx-wrongIsRight_nodes5000pv2.npy",
+     "bytes": 240000128,
+     "sha256": "e7b37a67ceacbe7ba9e5bb5bc3c7102357b33c9451714c24730f48239189a860",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+       "json_path": [
+        "shards",
+        "wrongIsRight_nodes5000pv2",
+        "selection",
+        "selected_idx_sha256"
+       ]
+      }
+     ],
+     "note": "index of every shard record in conversion_output (strictly increasing)"
+    },
+    "selected_rows": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g2/final/selected-rows-wrongIsRight_nodes5000pv2.npy",
+     "bytes": 480000128,
+     "sha256": "8ed829e0c7fe3b43df1301d9ecf65473ca68e300dfecf61c5c90feaf1ae68824",
+     "first_recorded": "G4",
+     "note": "row of every shard record in the G2 dedup index"
+    },
+    "paired_scores": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g3/scores-wrongIsRight_nodes5000pv2.npz",
+     "bytes": 240000536,
+     "sha256": "776b86aef37c8f42359d4f65a93aa19e87da91c0b9a1a12fb2953f916c463996",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-pilot/g3/g3-calibration.json",
+       "json_path": [
+        "sources",
+        "wrongIsRight_nodes5000pv2",
+        "paired_scores_sha256"
+       ]
+      }
+     ],
+     "note": "raw_white and calibrated_white, aligned record by record with the shard"
+    }
+   }
+  },
+  {
+   "source": "nodes5000pv2_UHO",
+   "file": "pilot-nodes5000-40M.calibrated.bin",
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin",
+   "records": 40000000,
+   "bytes": 1280000000,
+   "sha256": "ff657cd54678c1c55558562d702bdcbbfc5324ab75d7a11f2aa180193e1d030a",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/g3/g3-calibration.json",
+     "json_path": [
+      "sources",
+      "nodes5000pv2_UHO",
+      "output_sha256"
+     ]
+    },
+    {
+     "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+     "json_path": [
+      "shards",
+      "nodes5000pv2_UHO",
+      "sha256"
+     ]
+    }
+   ],
+   "fraction_of_mixture": "2/5",
+   "labels": "calibrated (G3): int16 centipawns from White's view at bytes 24-25",
+   "observed_stat": {
+    "mtime_utc": "2026-11-29T19:36:21.491676+00:00",
+    "inode": 12744391,
+    "mode": "0o644"
+   },
+   "selection": {
+    "rule": "hash priority: the first N surviving positions in 128-bit key order (deterministic; no random seed)",
+    "target": 40000000,
+    "unique_new_available": 60341369
+   },
+   "calibration": {
+    "table": {
+     "path": "experiments/mb-calibration/calibration-nodes5000pv2_UHO.json",
+     "bytes": 1061,
+     "sha256": "9b8707e7413be20a286a098496cc340f81ab4e8682518c7b95415691918e98af",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-calibration/sha256sums.txt",
+       "sha256sums_name": "experiments/mb-calibration/calibration-nodes5000pv2_UHO.json"
+      },
+      {
+       "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+       "json_path": [
+        "shards",
+        "nodes5000pv2_UHO",
+        "calibration",
+        "sha256"
+       ]
+      }
+     ],
+     "points": 30,
+     "x_range_cp_stm": [
+      -4745.0,
+      4768.0
+     ],
+     "p_range": [
+      0.0516,
+      0.9108
+     ],
+     "source": "official-stockfish/master-binpacks nodes5000pv2_UHO, 10,000 positions graded by Stockfish 19 at 20k nodes (1 thread, 16 MB hash)"
+    },
+    "fit_sample": {
+     "path": "experiments/mb-calibration/calib-nodes5000pv2_UHO.bin",
+     "bytes": 320000,
+     "sha256": "6abc8e833e0a66afe6de1d04d3ecfa157a05a4f35ffc7781b425af1138aa14bc",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-calibration/calibration-nodes5000pv2_UHO.json",
+       "json_path": [
+        "sample_sha256"
+       ]
+      },
+      {
+       "file": "experiments/mb-calibration/selection.json",
+       "json_path": [
+        "files",
+        "nodes5000pv2_UHO",
+        "output_sha256"
+       ]
+      },
+      {
+       "file": "experiments/mb-calibration/sha256sums.txt",
+       "sha256sums_name": "experiments/mb-calibration/calib-nodes5000pv2_UHO.bin"
+      }
+     ],
+     "records": 10000
+    },
+    "fit_sample_source": {
+     "path": "/home/mark/.cache/nexarch-mb-audit/work/mb-nodes5000pv2_UHO.bin",
+     "bytes": 9681280,
+     "sha256": "3bfab560ef15aa01ef6cf1bce4976dbd04bce08df4096e2bbba05037174e441a",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-calibration/selection.json",
+       "json_path": [
+        "files",
+        "nodes5000pv2_UHO",
+        "source_sha256"
+       ]
+      }
+     ],
+     "records": 302540
+    },
+    "grader": {
+     "engine": {
+      "path": "engines/bin/stockfish",
+      "bytes": 103153472,
+      "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-calibration/sha256sums.txt",
+        "sha256sums_name": "engines/bin/stockfish"
+       }
+      ]
+     },
+     "config": {
+      "path": "experiments/mb-calibration/referee-sf19.json",
+      "bytes": 544,
+      "sha256": "f200c221b2fe66399d16842e2cd74efab7cce6407d07594bfc84d2bff89b072b",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-calibration/sha256sums.txt",
+        "sha256sums_name": "experiments/mb-calibration/referee-sf19.json"
+       }
+      ]
+     },
+     "tool": "tools/grade.py",
+     "search": "go nodes 20000, 1 thread, 16 MB hash"
+    },
+    "method": "label -> mean SF19 win probability per label bin (41 bins, PAVA, logit-linear end extension); accepted before G2, applied unchanged in G3",
+    "applied": {
+     "tool": "tools/rescale_scores.py",
+     "command": "tools/rescale_scores.py --calibration experiments/mb-calibration/calibration-nodes5000pv2_UHO.json /home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin",
+     "marker": {
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin.rescaled",
+      "bytes": 129,
+      "sha256": "161c06d9ca427715cb54c053b05547c2d11d7974f76ea47cf69c5e2bded1e6d4",
+      "first_recorded": "G4",
+      "text": "official-stockfish/master-binpacks nodes5000pv2_UHO, 10,000 positions graded by Stockfish 19 at 20k nodes (1 thread, 16 MB hash)"
+     },
+     "calibrated_range_cp_stm": [
+      -1165,
+      929
+     ],
+     "g3_checks": {
+      "nonscore_byte_mismatch_records": 0,
+      "formula_mismatch_records": 0,
+      "nonfinite": 0,
+      "below_table": 124,
+      "above_table": 43,
+      "p_clipped_low": 0,
+      "p_clipped_high": 0,
+      "sign_change_raw_ge30": 0,
+      "sign_change_raw_nonzero": 828690,
+      "result_draw": 17948616
+     },
+     "g3_all_records_valid": true
+    }
+   },
+   "provenance": {
+    "dataset": "official-stockfish/master-binpacks",
+    "revision": "1e095a758c630bc58d0b6dac4da44fcd38ac89c2",
+    "licence": "ODbL-1.0: the shards are a Derivative Database of official-stockfish/master-binpacks (private use; plan section 9 lists the obligations if a net trained on them is released)",
+    "source_file": {
+     "file": "nodes5000pv2_UHO.binpack",
+     "size": 40292454358,
+     "whole_file_sha256": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+     "whole_file_sha256_basis": "Hugging Face LFS oid; the x-linked-etag of every range response equalled it (the whole file was never downloaded)"
+    },
+    "byte_ranges": [
+     {
+      "kind": "g1",
+      "k": 0,
+      "offset": 1259139198,
+      "content_range": "bytes 1259139198-1275916413/40292454358",
+      "chunks": 15,
+      "positions_read": 5544764,
+      "kept": 4087940,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r00.part",
+      "bytes": 16777216,
+      "sha256": "ccdec5c9fc47ad0dd1273b21689962d0175b8521731b571d279f9a5a419731d0",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         0,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 1,
+      "offset": 3777417596,
+      "content_range": "bytes 3777417596-3794194811/40292454358",
+      "chunks": 15,
+      "positions_read": 5405177,
+      "kept": 3981587,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r01.part",
+      "bytes": 16777216,
+      "sha256": "6b5adb29c1465bc886a95ee38d5eb98865d94afab28bb6dcd1b58e5819993742",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         1,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 2,
+      "offset": 6295695993,
+      "content_range": "bytes 6295695993-6312473208/40292454358",
+      "chunks": 15,
+      "positions_read": 5506871,
+      "kept": 4060682,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r02.part",
+      "bytes": 16777216,
+      "sha256": "a40328fae057a831a32282884f65913efc6c4927f68e714e3b4d858b9f856714",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         2,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 3,
+      "offset": 8813974390,
+      "content_range": "bytes 8813974390-8830751605/40292454358",
+      "chunks": 15,
+      "positions_read": 5442283,
+      "kept": 4008284,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r03.part",
+      "bytes": 16777216,
+      "sha256": "aba8b3d5df74def363d4bbc1f13bab9411296ee9dfe74cd7e6a8640dae5fe1a0",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         3,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 4,
+      "offset": 11332252788,
+      "content_range": "bytes 11332252788-11349030003/40292454358",
+      "chunks": 15,
+      "positions_read": 5380723,
+      "kept": 3959773,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r04.part",
+      "bytes": 16777216,
+      "sha256": "73546b04c31c6be90bc2b265a443f3dc4b85e7d1bc13a165f9b6c26fb106b799",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         4,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 5,
+      "offset": 13850531185,
+      "content_range": "bytes 13850531185-13867308400/40292454358",
+      "chunks": 15,
+      "positions_read": 5444763,
+      "kept": 4009292,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r05.part",
+      "bytes": 16777216,
+      "sha256": "cb915b85b2f3e3224910f411c48632b1e188b5f6b542a7bedf2bfd5d472eb484",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         5,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 6,
+      "offset": 16368809582,
+      "content_range": "bytes 16368809582-16385586797/40292454358",
+      "chunks": 15,
+      "positions_read": 5382370,
+      "kept": 3965007,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r06.part",
+      "bytes": 16777216,
+      "sha256": "046a0cb9ab22b80b7241a4a7fb1f1e6872495c61efc62ab8d2bed41a1ab9e51e",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         6,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 7,
+      "offset": 18887087980,
+      "content_range": "bytes 18887087980-18903865195/40292454358",
+      "chunks": 15,
+      "positions_read": 5546712,
+      "kept": 4088884,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r07.part",
+      "bytes": 16777216,
+      "sha256": "92cc4a6ba069daa48c12b0762074abca419cd7317e0134a9a20c9e45912e20f4",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         7,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 8,
+      "offset": 21405366377,
+      "content_range": "bytes 21405366377-21422143592/40292454358",
+      "chunks": 15,
+      "positions_read": 5490012,
+      "kept": 4044815,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r08.part",
+      "bytes": 16777216,
+      "sha256": "4d362fb46f385ad072e34b81dfffe472d0f2c6a3b6470e85bdd5130e908fd959",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         8,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 9,
+      "offset": 23923644775,
+      "content_range": "bytes 23923644775-23940421990/40292454358",
+      "chunks": 15,
+      "positions_read": 5368510,
+      "kept": 3953963,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r09.part",
+      "bytes": 16777216,
+      "sha256": "d3317a2cc2720c1f97ed39d51e2e0e56b8518f664ddc6fe934bac0692670a89f",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         9,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 10,
+      "offset": 26441923172,
+      "content_range": "bytes 26441923172-26458700387/40292454358",
+      "chunks": 15,
+      "positions_read": 5404417,
+      "kept": 3978117,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r10.part",
+      "bytes": 16777216,
+      "sha256": "b2c07377e0e8cceee4228bcd43630052a1261dba2249b81f82a28cc487f230cb",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         10,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 11,
+      "offset": 28960201569,
+      "content_range": "bytes 28960201569-28976978784/40292454358",
+      "chunks": 15,
+      "positions_read": 5442206,
+      "kept": 4004042,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r11.part",
+      "bytes": 16777216,
+      "sha256": "626b9992824506a76c29508821327dbae6b2643c84a932599ab1f84fc8439345",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         11,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 12,
+      "offset": 31478479967,
+      "content_range": "bytes 31478479967-31495257182/40292454358",
+      "chunks": 15,
+      "positions_read": 5373791,
+      "kept": 3956717,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r12.part",
+      "bytes": 16777216,
+      "sha256": "aa611b7865e8bd3452b0295c11c7d2fcb8d25519ccfe05e3c6b8fe7d3bfe5e9f",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         12,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 13,
+      "offset": 33996758364,
+      "content_range": "bytes 33996758364-34013535579/40292454358",
+      "chunks": 15,
+      "positions_read": 5468730,
+      "kept": 4027033,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r13.part",
+      "bytes": 16777216,
+      "sha256": "30c5f3c75cd77349863e9e36100d1234657f3219107538e6d68d4ca5eb38dead",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         13,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 14,
+      "offset": 36515036761,
+      "content_range": "bytes 36515036761-36531813976/40292454358",
+      "chunks": 15,
+      "positions_read": 5576787,
+      "kept": 4107761,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r14.part",
+      "bytes": 16777216,
+      "sha256": "67d3641e81a2ffa6767181cb82b23f46297a9ede413a0c19d9a91864d17c7473",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         14,
+         "part_sha256"
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "g1",
+      "k": 15,
+      "offset": 39033315159,
+      "content_range": "bytes 39033315159-39050092374/40292454358",
+      "chunks": 15,
+      "positions_read": 5399412,
+      "kept": 3974311,
+      "path": "/home/mark/.cache/nexarch-mb-pilot/g1/nodes5000pv2_UHO-r15.part",
+      "bytes": 16777216,
+      "sha256": "99a6f4b2426f3a1b412ba8513bd67487981f8c17a25e78c0657f5c09f6c437fa",
+      "recorded_in": [
+       {
+        "file": "experiments/mb-pilot/g1-manifest.json",
+        "json_path": [
+         "files",
+         "nodes5000pv2_UHO",
+         "ranges",
+         15,
+         "part_sha256"
+        ]
+       }
+      ]
+     }
+    ],
+    "range_file": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g1/g1-nodes5000pv2_UHO.binpack",
+     "bytes": 251678426,
+     "sha256": "24d4ee9f777c7fd52cfbac6cd562532e6ca3c70e806f7ec84c1f0be31470f244",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-pilot/g1-manifest.json",
+       "json_path": [
+        "files",
+        "nodes5000pv2_UHO",
+        "combined_sha256"
+       ]
+      },
+      {
+       "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+       "json_path": [
+        "shards",
+        "nodes5000pv2_UHO",
+        "range_file",
+        "sha256"
+       ]
+      }
+     ],
+     "conversion": "binpack2nexarch: 87177528 positions read, 87177528 sampled, 64208208 kept (skipped: 0 marked, 8086990 in check, 14882330 capture/promotion)"
+    },
+    "conversion_output": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/pilot/nodes5000-raw.bin",
+     "bytes": 2054662656,
+     "sha256": "e68cf5a19719b534f04db3731ce998a2eacd0ded5faf7ac8e22be824c42a4f81",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-pilot/g2/build.json",
+       "json_path": [
+        "inputs",
+        "nodes5000pv2_UHO",
+        "sha256"
+       ]
+      }
+     ],
+     "records": 64208208
+    },
+    "counts": {
+     "positions_read": 87177528,
+     "kept_after_filter": 64208208,
+     "within_source_duplicates_removed": 879988,
+     "records_attributed_to_wrongIsRight": 2265281,
+     "distinct_positions": 61062939,
+     "in_corpus": 719361,
+     "in_h1024_extra_selfplay_only": 2209,
+     "uho_book": 0,
+     "unique_new": 60341369,
+     "selected": 40000000
+    }
+   },
+   "lineage": {
+    "g2_output": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g2/final/pilot-nodes5000-40M.bin",
+     "bytes": 1280000000,
+     "sha256": "198feea8f59019ca70a62fe0378e9c493fb3e544109f7d4350dae0858f7143d6",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-pilot/g2/select.json",
+       "json_path": [
+        "outputs",
+        "nodes5000pv2_UHO",
+        "sha256"
+       ]
+      }
+     ],
+     "records": 40000000,
+     "note": "raw-score shard; the pinned shard differs from it only in the score bytes 24-25"
+    },
+    "selected_idx": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g2/final/selected-idx-nodes5000pv2_UHO.npy",
+     "bytes": 160000128,
+     "sha256": "fb797e1ff6e0ff225936d7970b0da2a1d99f2847ee507788bac40aca14f0d304",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+       "json_path": [
+        "shards",
+        "nodes5000pv2_UHO",
+        "selection",
+        "selected_idx_sha256"
+       ]
+      }
+     ],
+     "note": "index of every shard record in conversion_output (strictly increasing)"
+    },
+    "selected_rows": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g2/final/selected-rows-nodes5000pv2_UHO.npy",
+     "bytes": 320000128,
+     "sha256": "295d883c14fdea17c9bc1079d6b3ea0d61fac82d17642fe43bcf0d72b2c5c8fb",
+     "first_recorded": "G4",
+     "note": "row of every shard record in the G2 dedup index"
+    },
+    "paired_scores": {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g3/scores-nodes5000pv2_UHO.npz",
+     "bytes": 160000536,
+     "sha256": "5c46cc78e2dbd7ea09c846e70a6a5a062b9aaada14f6d0e0ab46cb4daabbb48e",
+     "recorded_in": [
+      {
+       "file": "experiments/mb-pilot/g3/g3-calibration.json",
+       "json_path": [
+        "sources",
+        "nodes5000pv2_UHO",
+        "paired_scores_sha256"
+       ]
+      }
+     ],
+     "note": "raw_white and calibrated_white, aligned record by record with the shard"
+    }
+   }
+  }
+ ],
+ "shared_lineage": {
+  "dedup_index": {
+   "h1": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/h1.bin",
+    "bytes": 1001458776,
+    "sha256": "47e16d1c95961263697411b9ef54c432a95b92ff112fe3cc6df5455db344ebc6",
+    "recorded_in": [
+     {
+      "file": "experiments/mb-pilot/g2/build.json",
+      "json_path": [
+       "U_sha256",
+       "h1"
+      ]
+     }
+    ]
+   },
+   "h2": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/h2.bin",
+    "bytes": 1001458776,
+    "sha256": "6450df6455297e67d4d0055bf5e17acea1865a1aeaf7d7204d9879266e0a403e",
+    "recorded_in": [
+     {
+      "file": "experiments/mb-pilot/g2/build.json",
+      "json_path": [
+       "U_sha256",
+       "h2"
+      ]
+     }
+    ]
+   },
+   "w0": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/w0.bin",
+    "bytes": 1001458776,
+    "sha256": "45b3c795c60018440973b0135dd14a2ea35663bb01f1d56de1318840e887146e",
+    "recorded_in": [
+     {
+      "file": "experiments/mb-pilot/g2/build.json",
+      "json_path": [
+       "U_sha256",
+       "w0"
+      ]
+     }
+    ]
+   },
+   "w1": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/w1.bin",
+    "bytes": 1001458776,
+    "sha256": "e704a69a59678de9660875c111b73e27f78e5d4c55f61afbff996859483d93a2",
+    "recorded_in": [
+     {
+      "file": "experiments/mb-pilot/g2/build.json",
+      "json_path": [
+       "U_sha256",
+       "w1"
+      ]
+     }
+    ]
+   },
+   "w2": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/w2.bin",
+    "bytes": 1001458776,
+    "sha256": "820918dc471474c9eb2e653ac388ef7795f7537abf009b24411d6cdd124e78c9",
+    "recorded_in": [
+     {
+      "file": "experiments/mb-pilot/g2/build.json",
+      "json_path": [
+       "U_sha256",
+       "w2"
+      ]
+     }
+    ]
+   },
+   "stm": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/stm.bin",
+    "bytes": 125182347,
+    "sha256": "d952542c55e9077096d0f2bfbf93e75bf2ab988fb11d8a18b9ba247f321d0cd6",
+    "recorded_in": [
+     {
+      "file": "experiments/mb-pilot/g2/build.json",
+      "json_path": [
+       "U_sha256",
+       "stm"
+      ]
+     }
+    ]
+   },
+   "rep_src": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/rep_src.bin",
+    "bytes": 125182347,
+    "sha256": "c98b18afa9ec9506b38fab61abb1b54762bc1b1f7966e254c701a38cd95ae2b8",
+    "recorded_in": [
+     {
+      "file": "experiments/mb-pilot/g2/build.json",
+      "json_path": [
+       "U_sha256",
+       "rep_src"
+      ]
+     }
+    ]
+   },
+   "rep_idx": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/rep_idx.bin",
+    "bytes": 500729388,
+    "sha256": "d4546f761fbda8802e16aa69b530b65ad851754804dc9e1d156f178e381032b4",
+    "recorded_in": [
+     {
+      "file": "experiments/mb-pilot/g2/build.json",
+      "json_path": [
+       "U_sha256",
+       "rep_idx"
+      ]
+     }
+    ]
+   },
+   "a": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/a.bin",
+    "bytes": 500729388,
+    "sha256": "b30531c29643fbb5174dd65ac9e946cfb60f7a9b0f14e1b3bf94429ef89a75cc",
+    "recorded_in": [
+     {
+      "file": "experiments/mb-pilot/g2/build.json",
+      "json_path": [
+       "U_sha256",
+       "a"
+      ]
+     }
+    ]
+   },
+   "b": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/b.bin",
+    "bytes": 500729388,
+    "sha256": "976d31b2e09e06900d5c2bb335a3917ae185d3dfed745ab8526f33a335ddeaf1",
+    "recorded_in": [
+     {
+      "file": "experiments/mb-pilot/g2/build.json",
+      "json_path": [
+       "U_sha256",
+       "b"
+      ]
+     }
+    ]
+   }
+  },
+  "dedup_index_meta": {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g2/U/meta.json",
+   "bytes": 190,
+   "sha256": "55912562ba35ee4b8d6805dbabbf55148ada42495c8a51ababe598ba54e42810",
+   "first_recorded": "G4",
+   "groups": 125182347
+  },
+  "corpus_hit_bits": {
+   "t80-jan": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/corpus/t80-jan.hit.bits",
+    "bytes": 15647794,
+    "sha256": "2b4603478e2ab9f152db89386966d8d5c05572956e72349e3a414f279bce621b",
+    "first_recorded": "G4",
+    "corpus_records": 236453680,
+    "rows_hit": 588756
+   },
+   "t80-feb": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/corpus/t80-feb.hit.bits",
+    "bytes": 15647794,
+    "sha256": "e887c7eba5e3936b868acbf6933ba5b9bc79be550839403ac6eb8e271dbb184c",
+    "first_recorded": "G4",
+    "corpus_records": 425309969,
+    "rows_hit": 865078
+   },
+   "t80-mar": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/corpus/t80-mar.hit.bits",
+    "bytes": 15647794,
+    "sha256": "7e7ec0ea6288925f74b9e970e8b64b0b48a03efff5cb4094c93b1560b70211cd",
+    "first_recorded": "G4",
+    "corpus_records": 538931679,
+    "rows_hit": 1003044
+   },
+   "selfplay-1122": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/corpus/selfplay-1122.hit.bits",
+    "bytes": 15647794,
+    "sha256": "997176dcce925cd568dbf668b58abd2b5ebaa4a1fc7519d0ce00ba8d554b21b8",
+    "first_recorded": "G4",
+    "corpus_records": 83101759,
+    "rows_hit": 445281
+   },
+   "graded-g3": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/corpus/graded-g3.hit.bits",
+    "bytes": 15647794,
+    "sha256": "efa899787bd284754429a8a4952ede924a8d32ac2c20d29c60e0c298a6eae84b",
+    "first_recorded": "G4",
+    "corpus_records": 33516621,
+    "rows_hit": 209519
+   },
+   "fishnet": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/corpus/fishnet.hit.bits",
+    "bytes": 15647794,
+    "sha256": "6e600478755e33b9094224a41e45d263cf6d05c2b4195409ae65f2025e266221",
+    "first_recorded": "G4",
+    "corpus_records": 435613130,
+    "rows_hit": 351090
+   },
+   "lichess": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/corpus/lichess.hit.bits",
+    "bytes": 15647794,
+    "sha256": "b82389cf9e61b587c470e5c61babe45f89cf7f52bae67b5ab37be5a6b9a8f8a4",
+    "first_recorded": "G4",
+    "corpus_records": 289759105,
+    "rows_hit": 921439
+   },
+   "selfplay-aws": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/corpus/selfplay-aws.hit.bits",
+    "bytes": 15647794,
+    "sha256": "2ab97a0ab28459d85605717c10b883adb2077669d1374892f69d593ccfebc12c",
+    "first_recorded": "G4",
+    "corpus_records": 1189526,
+    "rows_hit": 14765
+   },
+   "selfplay-1124": {
+    "path": "/home/mark/.cache/nexarch-mb-pilot/g2/corpus/selfplay-1124.hit.bits",
+    "bytes": 15647794,
+    "sha256": "d81984743438fc9a63960ecb0679a12337c05b165541b282b489244bd93a7a0a",
+    "first_recorded": "G4",
+    "corpus_records": 605640,
+    "rows_hit": 12681
+   }
+  },
+  "uho_book": {
+   "path": "openings/uho-8mvs.epd",
+   "bytes": 582229,
+   "sha256": "e4ccf9297520743bb44705908b510ae45f817a146418c7773aaf44bed2cf8428",
+   "first_recorded": "G4",
+   "git_blob_HEAD": "08c3377c32f80cbc9b23a701b424d4105e8a4904",
+   "positions": 8533,
+   "matched_in_pilot": 0
+  }
+ },
+ "converter": {
+  "source_commit": "e668d44 2026-11-24 13:12:01 +0100",
+  "binary_built": "1.8 s after the source's last modification; usage and summary strings match the source",
+  "nnue_pytorch_headers_commit": "aa7f4818b42fdc0230f0f85e54046fb34085f348 (tools/binpack/build.sh)",
+  "arguments": "IN.binpack OUT.bin (defaults: every=1, offset=0, max=0, filter=1)",
+  "filter": "skips VALUE_NONE scores ('marked'), positions in check, and positions whose move is a capture, promotion or en passant",
+  "score": "cp = round(binpack score x 100 / 208), White's view, clamped to +/-32000",
+  "binary": {
+   "path": "/home/mark/.cache/nexarch-binpack/build/binpack2nexarch",
+   "bytes": 78392,
+   "sha256": "e429f81bb8135d4cc8308f75995b8f5b8e202c547e1e411497ae283a8bf08ae3",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+     "json_path": [
+      "converter",
+      "binary_sha256"
+     ]
+    }
+   ]
+  },
+  "source_file": "tools/binpack/binpack2nexarch.cpp"
+ },
+ "tools": {
+  "tools/rescale_scores.py": {
+   "path": "tools/rescale_scores.py",
+   "bytes": 1647,
+   "sha256": "eb969a6441ab60738b76532a9a468baef9db95805a4e3e42596257784ce6dc92",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+     "json_path": [
+      "tools",
+      "tools/rescale_scores.py",
+      "sha256"
+     ]
+    }
+   ],
+   "git_blob_HEAD": "ab8a16d914acc583181c220624f46b7f933c0d83"
+  },
+  "tools/grade.py": {
+   "path": "tools/grade.py",
+   "bytes": 13018,
+   "sha256": "84c114de3b56822b423ab6963b49424e8f0ab81798ad07cc5e9dd0db0b957f38",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+     "json_path": [
+      "tools",
+      "tools/grade.py",
+      "sha256"
+     ]
+    }
+   ],
+   "git_blob_HEAD": "0325424b03574a4f21dcf54e1a3f3e247701c544"
+  },
+  "tools/relabel_ensemble.py": {
+   "path": "tools/relabel_ensemble.py",
+   "bytes": 10732,
+   "sha256": "8c92508495f22f20098946a839fd5cdf60d93ef05099d30017ecdd208e56e0f0",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+     "json_path": [
+      "tools",
+      "tools/relabel_ensemble.py",
+      "sha256"
+     ]
+    }
+   ],
+   "git_blob_HEAD": "7b7980801f03cdcaab0b45cb1ec744f8b7af146c"
+  },
+  "tools/binpack/binpack2nexarch.cpp": {
+   "path": "tools/binpack/binpack2nexarch.cpp",
+   "bytes": 3962,
+   "sha256": "0e3354ff0c19ec4d3d9e2029543f41a094efed6d57b8decceae61d742390d729",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+     "json_path": [
+      "tools",
+      "tools/binpack/binpack2nexarch.cpp",
+      "sha256"
+     ]
+    }
+   ],
+   "git_blob_HEAD": "ed5d09360bae08bc761403aea7f2277c3de61ec9"
+  },
+  "tools/binpack/build.sh": {
+   "path": "tools/binpack/build.sh",
+   "bytes": 559,
+   "sha256": "8c4ea3626d339f9d061f4c7b9f3a62c3ef39cce3a91dddc8d2ba1ffc80fe6f1d",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/g3/pilot-manifest.json",
+     "json_path": [
+      "tools",
+      "tools/binpack/build.sh",
+      "sha256"
+     ]
+    }
+   ],
+   "git_blob_HEAD": "04d9828c94f7d1f8714c260f425625673eeaae95"
+  }
+ },
+ "gate_evidence": {
+  "G2": {
+   "verify": "experiments/mb-pilot/g2/verify.json",
+   "all_checks_pass": true,
+   "selection": "experiments/mb-pilot/g2/select.json",
+   "shortfall": {}
+  },
+  "G3": {
+   "calibration": "experiments/mb-pilot/g3/g3-calibration.json",
+   "anomalies": "experiments/mb-pilot/g3/g3-anomalies.json",
+   "provenance_manifest": "experiments/mb-pilot/g3/pilot-manifest.json",
+   "all_rehash_checks_pass": true,
+   "spot_check": "experiments/mb-pilot/g3/spot/g3-spot-check.json",
+   "spot_check_gate": {
+    "criterion": "population-weighted residual MAE <= 60.0 cp",
+    "population_mae": 45.5112,
+    "population_mae_95": [
+     42.6991,
+     48.4806
+    ],
+    "sample_mae": 54.381,
+    "sample_mae_95": [
+     51.2098,
+     57.6153
+    ],
+    "pass_population": true,
+    "pass_sample": true,
+    "per_source_population_pass": {
+     "wrongIsRight_nodes5000pv2": true,
+     "nodes5000pv2_UHO": true
+    }
+   }
+  }
+ },
+ "evidence": [
+  {
+   "path": "experiments/mb-pilot/G1-REPORT.md",
+   "bytes": 5084,
+   "sha256": "7da71bbc23c0c66105406fa10995a1d604c634003b2e0398fb7d8e16cd21b4ad",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/G1-REPORT.md"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/G2-REPORT.md",
+   "bytes": 11995,
+   "sha256": "80060b669213f37e9d30ccc76f1ccd75a8dd1406a36fc5f2e4d5483cc2e1a552",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/G2-REPORT.md"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/G3-REPORT.md",
+   "bytes": 25085,
+   "sha256": "56b12d42d2c7f00f6fe78d9a586ffb378a94a0c3ba23593ef54d87de9050c094",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/G3-REPORT.md"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/acquire_g1.py",
+   "bytes": 4963,
+   "sha256": "311d1122e13b2b5bdccabb0a74ae45e8eed5a1f7d5773a54f838cce13d177f9e",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/acquire_g1.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/acquire_topup.py",
+   "bytes": 4716,
+   "sha256": "a68cb18d1ec1f8ffdc449395da09e0ffd2aac2e056c928775445d255ffc4c3e6",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/acquire_topup.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/dedup-design.json",
+   "bytes": 874,
+   "sha256": "4b2a81d9899b5bb468d778fcb13f83e1a2fd5427e6d84255f59a8af8c9a502e6",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/dedup-design.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/dedup_design.py",
+   "bytes": 3522,
+   "sha256": "9da5d559b0b95ec9d4f037f9aa02243ae77d7de0d61ed9c3d57b8ed112a6ac55",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/dedup_design.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/fetch_corpus.sh",
+   "bytes": 1864,
+   "sha256": "1bc38fd7cf3de05bca687453b3d358f1610884f4f30fecf2374e63586a38f5a3",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/fetch_corpus.sh"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g1-manifest.json",
+   "bytes": 26735,
+   "sha256": "210226e4a5ec5d04870688a8d07fb59524530565e18f23195cbc6690d387df19",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g1-manifest.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2_build.py",
+   "bytes": 11923,
+   "sha256": "9c2e6bdac279cb930194e0199569e1592006a2e583b032877501b1d7c7f298a9",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2_build.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2_common.py",
+   "bytes": 5223,
+   "sha256": "84b593e8259ce9094bef9c06196d94b4fbb56c64f4ca7171ce9ec87708c7e229",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2_common.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2_corpus.py",
+   "bytes": 6656,
+   "sha256": "eef1c9334db969552453faabe42ceee15e7d5050451633d157ce462d3574bd4f",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2_corpus.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2_corpus_passes.sh",
+   "bytes": 3391,
+   "sha256": "02173d58014b5fb64541e3b55cb0e1d909b545c31ce6011f4da516cc30a57ea5",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2_corpus_passes.sh"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2_select.py",
+   "bytes": 6167,
+   "sha256": "2f3886daa5c46c4e777d08ad6ded7d7631a24cf67988a34d428721e510c5174c",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2_select.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2_verify.py",
+   "bytes": 9243,
+   "sha256": "aa964206a739f071b6695f27c0d66a82ca75f3f51869612b6071f6a484a078e7",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2_verify.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3_anomalies.py",
+   "bytes": 5543,
+   "sha256": "8acf5ab34e340f49e232d2a42e80ba7a2add49aa4715213b0b0e814dc161f905",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3_anomalies.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3_calibrate.py",
+   "bytes": 10041,
+   "sha256": "56ea18456fc13e839d6ca77d9bdf259e065cb627d563e4dbbce8984b4419a187",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3_calibrate.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3_manifest.py",
+   "bytes": 9976,
+   "sha256": "fe8b7eec45754c61453cbbefa629e5e6bf90650918e50111a3a16ec4e6b507ea",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3_manifest.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3_spot_analyze.py",
+   "bytes": 14379,
+   "sha256": "8761b839fcfab4d61388eaee1d62d4b38abcc3d2fb10a5fd8cf6fa029ffb39cd",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3_spot_analyze.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3_spot_select.py",
+   "bytes": 12146,
+   "sha256": "d7c98244f696f230f75bff3b91ba4c9cf91b6dfb87f601588eb0e684b7936fe0",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3_spot_select.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/range-integrity.json",
+   "bytes": 4003,
+   "sha256": "82d2976f736d51a7128a487a6067554f5d854197d5d628ed60a409cf7ec33119",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/range-integrity.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/range_integrity_test.py",
+   "bytes": 6044,
+   "sha256": "ebbc89e2126b68be58214297ad4830dd769f3d0676a8d28c2bfc5af591abc01b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/range_integrity_test.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/topup-manifest.json",
+   "bytes": 2125,
+   "sha256": "1a1a68d69f637df03963b2fbaa36c11897fea1387aae394540a4d900363dc8f9",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/topup-manifest.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/build.json",
+   "bytes": 2880,
+   "sha256": "3a6b921f62b0c05c561a6c27731fbdbc48063922a21acb40843a255a803ce85e",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/build.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/select.json",
+   "bytes": 4345,
+   "sha256": "53d65664cc8b253aaa93143b29d8aa8e7b89539ebdbeda45ba81c59a326e9790",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/select.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/verify.json",
+   "bytes": 3275,
+   "sha256": "83c04b3648d7d1ab2fce8bd1444fb1063ef3a7e1cafbfc3fc412728a2307d319",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/verify.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/corpus-A.out",
+   "bytes": 763,
+   "sha256": "03256b7f43cf7d2659d5f490d3d90f68c37971b78660a9ac1647e87eb0e23f08",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/corpus-A.out"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/corpus-Bf.out",
+   "bytes": 139,
+   "sha256": "dcea3c6eda278f0581e9c8202faa39db9656d6f138c5a6fe6197f2748b4451ac",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/corpus-Bf.out"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/corpus-Bl.out",
+   "bytes": 137,
+   "sha256": "0bcc4ea522a45af8b240cafee478ca05da327ade813e4f787ce746ae6df9eaa5",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/corpus-Bl.out"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/fetch.log",
+   "bytes": 48727,
+   "sha256": "e0ef48abd4e6b5197285c344a3e485847c6c1cf8c8f722d3d6554145aa04588c",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/fetch.log"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/fishnet.json",
+   "bytes": 952,
+   "sha256": "0c62a0a52ecf0461f7904993a9397bb262c0dd773b87402dfb29265b0f00bd97",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/fishnet.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/graded-g3.json",
+   "bytes": 895,
+   "sha256": "3b12bced3b92915891dc6571b5485c699afe9cb93d069f0a2c49d0abe668527e",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/graded-g3.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/identity.txt",
+   "bytes": 704,
+   "sha256": "419e96b222cb1996e63470222f47c960ac7727a4be41f594ac89996e0aed62b3",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/identity.txt"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/lichess.json",
+   "bytes": 6739,
+   "sha256": "6122e394da87485a9924619e624cc8e92f082ac0e511900c1d280d384ceb4325",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/lichess.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/memlog-A.txt",
+   "bytes": 3428,
+   "sha256": "9881bd0ef2943c00ad4c15109393cb53b3cf1f8eaf68fc36f89b218b5503d784",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/memlog-A.txt"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/memlog-Bf.txt",
+   "bytes": 1075,
+   "sha256": "67575b6b52b767f7c71169a6e5b19bdc74ba4e395cbcb2809d042b9f37532444",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/memlog-Bf.txt"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/memlog-Bl.txt",
+   "bytes": 750,
+   "sha256": "1b9be2cfd44bd6ced9adddc4821098a2621b55d7071335308510727fd93adf13",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/memlog-Bl.txt"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/selfplay-1122.json",
+   "bytes": 912,
+   "sha256": "859d001bcfa113b0865eb99feb092f12b949f8ff5497be58ac102aa9f59eea0f",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/selfplay-1122.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/selfplay-1124.json",
+   "bytes": 893,
+   "sha256": "0ef3798db61603579177ce6c769fe6948d85e200f8af022d7088ad7952eca598",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/selfplay-1124.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/selfplay-aws.json",
+   "bytes": 911,
+   "sha256": "6564d6ca52474469a05488ec4670118ddec1be1609c0b7cafcad7616398af270",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/selfplay-aws.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/t80-feb.conv.log",
+   "bytes": 2188,
+   "sha256": "68bc3772e316c82f3248e9da56136915cf43a10a3ee7b87d1fbac7d46800fef9",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/t80-feb.conv.log"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/t80-feb.json",
+   "bytes": 889,
+   "sha256": "ae84faaac1a9f0f9c1a967940cee8bb73a233923e48cb2af8a13c3c6d7108ed2",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/t80-feb.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/t80-jan.conv.log",
+   "bytes": 1264,
+   "sha256": "a72ddd94e6a8e61f7fe4a8ea49c846ba3b60560cb2c931d5ff9bc8334d7d8fd9",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/t80-jan.conv.log"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/t80-jan.json",
+   "bytes": 888,
+   "sha256": "8501307da49db84a332a71888c2cec75b057a7e635f803089c60f72325b53940",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/t80-jan.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/t80-mar.conv.log",
+   "bytes": 2727,
+   "sha256": "5dfb668df5bd7528b4b1d79f2034a0f882e8cbd54bee2b521b62ea1b41b480b0",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/t80-mar.conv.log"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/corpus/t80-mar.json",
+   "bytes": 890,
+   "sha256": "2d16d358f34b72e1294f62023b42257f1f7f73f40ae6caad93e6402403882733",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/corpus/t80-mar.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/test/build-base.json",
+   "bytes": 2795,
+   "sha256": "fab83e5b887e22d6d4850949f7606d3792d6d7f25d2ce929e0b5bb0d9c620f1b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/test/build-base.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/test/build-injected.json",
+   "bytes": 2793,
+   "sha256": "16ab7ee440333165afa4311248c66dad24013b2957752b2334dfa78d2f9e7c46",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/test/build-injected.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/test/corpus-test-A.json",
+   "bytes": 908,
+   "sha256": "97b9ad843ea976b206a89ed71fac90a393e77405969137e03283ffc494bb36d9",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/test/corpus-test-A.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/test/corpus-test-B.json",
+   "bytes": 906,
+   "sha256": "94e2dd7a3ea4b878513e3ac6c862816c27b3aa025fc267ddd53a0518c9b3856f",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/test/corpus-test-B.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g2/test/corpus-test-T.json",
+   "bytes": 847,
+   "sha256": "f43fd53b06cf4aa3e305341d803b7aedd2782f16af120cea1dca52cfa1be2b2d",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g2/test/corpus-test-T.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/anomalies.out",
+   "bytes": 2883,
+   "sha256": "3d652f64ed04ce4570611de2b743ca1a22266fd1ccb95df12d4e6fa311e6ca6d",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/anomalies.out"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/calibrate.out",
+   "bytes": 651,
+   "sha256": "57fc95e99af9874dc039130c453d2a665c76222fb1dca6ea7ef14f0bee519531",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/calibrate.out"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/g3-anomalies.json",
+   "bytes": 4039,
+   "sha256": "8d6cd9d2c516cc5d83bac7030f6c47970c67d79bb21a5d6bbf8b5da1ba99a087",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/g3-anomalies.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/g3-calibration.json",
+   "bytes": 8727,
+   "sha256": "1607094c094b65cfec653e3a004807fb7f69302158d0834acea10cab48e28650",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/g3-calibration.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/pilot-manifest.json",
+   "bytes": 29204,
+   "sha256": "c285e412b2226b3c36065c9e659cc0607192e4ec1f91716fcc78d3d6e793562b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/pilot-manifest.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin.rescaled",
+   "bytes": 129,
+   "sha256": "161c06d9ca427715cb54c053b05547c2d11d7974f76ea47cf69c5e2bded1e6d4",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin.rescaled"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin.rescaled",
+   "bytes": 138,
+   "sha256": "0ca42be61b708ee7feeee68b88923ae4150bd1981f71ebc2f9a6217a279c534c",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin.rescaled"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot-select.out",
+   "bytes": 890,
+   "sha256": "484cba1c5903e050b253a6c22bc0d8934c39761d936fd18afc3530ff0bb64fca",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot-select.out"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/analyze.out",
+   "bytes": 1890,
+   "sha256": "ebaf97a6c95e309a6f90b13b91c124099047d0b29388dadcfb2fa6c03bcc1059",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/analyze.out"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/g3-spot-check.json",
+   "bytes": 36734,
+   "sha256": "31522e3696bd3fe3174a1291f195990c95db637b7eb4d73a73ae02e2a441a8ff",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/g3-spot-check.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/grade-spot-rerun.log",
+   "bytes": 338,
+   "sha256": "00877b78a1aaa86184cb9fae7428953665250ca6bc6ca52a3ccde96251ca255b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/grade-spot-rerun.log"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/grade-spot-rerun.time",
+   "bytes": 65,
+   "sha256": "877ed35c19cd1616b38e01a60b221dc96781a9e5bd9db47d4e3e13e28ba47293",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/grade-spot-rerun.time"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/grade-spot.log",
+   "bytes": 332,
+   "sha256": "4b17c5283b9594de2d75989e633266e2e353534cb22307a57208a92c125656f3",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/grade-spot.log"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/grade-spot.time",
+   "bytes": 65,
+   "sha256": "4c53525e295e8fdc5912266ee54b823153a0bd53201bb25dcdd6b00c7d78f5cb",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/grade-spot.time"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot-check.csv",
+   "bytes": 223088,
+   "sha256": "ea71246480a6c4e355eb5e1a4995db988ab20737921b61512d30c5053c3b86d8",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot-check.csv"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot-check.npz",
+   "bytes": 408812,
+   "sha256": "49f715be62c8c19d2931e590eddd432360899c8ee3d7fd93c310087c1c4eb5b8",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot-check.npz"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot-index.npz",
+   "bytes": 84994,
+   "sha256": "2a99ed26c40f9f7dffd16790eec5ee34fcf2db0fb9d5ee3334201227d4f9dff6",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot-index.npz"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot-rerun.sf19",
+   "bytes": 32000,
+   "sha256": "9b68ab4d920e55751af2cf6edc9cfdf8904a3f95797b26fc691f219659136a50",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot-rerun.sf19"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot-rerun.sf19.meta.npz",
+   "bytes": 26885,
+   "sha256": "b536f8a2e4e1f834bb7a50f4d8de17e8a4888be92f37b92485ffbd7f6540b5aa",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot-rerun.sf19.meta.npz"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot-rerun.sf19.roles.json",
+   "bytes": 59,
+   "sha256": "9c9da4b7f136b3e498aab7ead58757f7a44813d122693fee6f923bf2d407760b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot-rerun.sf19.roles.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot-selection.json",
+   "bytes": 4571,
+   "sha256": "74e3d3140cb75c96ff134558da28cb5536604c19e12e34a94851dccc4e316b35",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot-selection.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot.bin",
+   "bytes": 32000,
+   "sha256": "ea940ae314a52ae09bef7963cc08d85f7a1378a808aa6c2d9a637a4c5e55ff44",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot.bin"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot.sf19",
+   "bytes": 32000,
+   "sha256": "9b68ab4d920e55751af2cf6edc9cfdf8904a3f95797b26fc691f219659136a50",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot.sf19"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot.sf19.meta.npz",
+   "bytes": 26885,
+   "sha256": "b536f8a2e4e1f834bb7a50f4d8de17e8a4888be92f37b92485ffbd7f6540b5aa",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot.sf19.meta.npz"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-pilot/g3/spot/spot.sf19.roles.json",
+   "bytes": 59,
+   "sha256": "9c9da4b7f136b3e498aab7ead58757f7a44813d122693fee6f923bf2d407760b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-pilot/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-pilot/g3/spot/spot.sf19.roles.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/README.md",
+   "bytes": 9233,
+   "sha256": "9389743f8abf33a3842013240939b3ff3a95379b03faa5840a2c30ddd8889590",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/README.md"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/analyze.out",
+   "bytes": 2940,
+   "sha256": "cfd8f0116b3ea7652c5fd2c2764b40f75dbd158151cd4533978a7fe4b65e2c06",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/analyze.out"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/analyze_calibration.py",
+   "bytes": 14831,
+   "sha256": "8934d211abba49b90a2b6d1eae7f17b10e08b50d84b98180c80ed48f13be0ec1",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/analyze_calibration.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.bin",
+   "bytes": 320000,
+   "sha256": "7da8045bacc94d670d32d6e9911afdb52eceeb56a2fee761ec4144b522e836f4",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.bin"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.idx.npy",
+   "bytes": 80128,
+   "sha256": "d9b444f3c4cf6353896733b273ae69bc525ee036ff9b51ab149c6ff10a863379",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.idx.npy"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.sf19",
+   "bytes": 320000,
+   "sha256": "cde171fcf40771bb63ff5e7fddd029366c5f4c13239b01f2438221169a0e43c5",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.sf19"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.sf19.meta.npz",
+   "bytes": 235000,
+   "sha256": "05b98bf68000a06a0adefaec91b5e971a4dd94a720f2373cf9c516d6572365e0",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.sf19.meta.npz"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.sf19.roles.json",
+   "bytes": 59,
+   "sha256": "9c9da4b7f136b3e498aab7ead58757f7a44813d122693fee6f923bf2d407760b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.sf19.roles.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-nodes5000pv2_UHO.bin",
+   "bytes": 320000,
+   "sha256": "6abc8e833e0a66afe6de1d04d3ecfa157a05a4f35ffc7781b425af1138aa14bc",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-nodes5000pv2_UHO.bin"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-nodes5000pv2_UHO.idx.npy",
+   "bytes": 80128,
+   "sha256": "33c261c8140bb5c68bc52768935650bfa4eb04f6ce44b196d3e26b6c3107adac",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-nodes5000pv2_UHO.idx.npy"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-nodes5000pv2_UHO.sf19",
+   "bytes": 320000,
+   "sha256": "abe18f857d0eb58d6582abefef5da207019aff0e7901438f542b313161ce29c6",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-nodes5000pv2_UHO.sf19"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-nodes5000pv2_UHO.sf19.meta.npz",
+   "bytes": 233592,
+   "sha256": "cb41da23a090e1867d5e5b0db553c340d0ac9cea8e50933b97db5c22ac6d67cd",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-nodes5000pv2_UHO.sf19.meta.npz"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-nodes5000pv2_UHO.sf19.roles.json",
+   "bytes": 59,
+   "sha256": "9c9da4b7f136b3e498aab7ead58757f7a44813d122693fee6f923bf2d407760b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-nodes5000pv2_UHO.sf19.roles.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.bin",
+   "bytes": 320000,
+   "sha256": "a19f37959dce02df7dfbc508c7f8c6372377ceff9dd5eb38092faef158e1dddb",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.bin"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.idx.npy",
+   "bytes": 80128,
+   "sha256": "b1d3faa6cdd5609c248ec5f090c59ffb5c2e1ad88cf55ef36973603da6e6828e",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.idx.npy"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.sf19",
+   "bytes": 320000,
+   "sha256": "7ede28433a64bb45e8121de8e1cf51888218836a25c7c08fc614f27af40fa089",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.sf19"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.sf19.meta.npz",
+   "bytes": 215909,
+   "sha256": "2e7bb49995e1fb9b566679a3c73bfb4b138f7f276827606dbb91ccd371470807",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.sf19.meta.npz"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.sf19.roles.json",
+   "bytes": 59,
+   "sha256": "9c9da4b7f136b3e498aab7ead58757f7a44813d122693fee6f923bf2d407760b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.sf19.roles.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calibration-data_pv-2_diff-100_nodes-5000.json",
+   "bytes": 1164,
+   "sha256": "d2822188f1ce641696440df24b5a0c3c86092c2db258a2b2c026e28f6fe3e0e7",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calibration-data_pv-2_diff-100_nodes-5000.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calibration-nodes5000pv2_UHO.json",
+   "bytes": 1061,
+   "sha256": "9b8707e7413be20a286a098496cc340f81ab4e8682518c7b95415691918e98af",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calibration-nodes5000pv2_UHO.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/calibration-wrongIsRight_nodes5000pv2.json",
+   "bytes": 1032,
+   "sha256": "b5b9ba040dfd9737b58a3eac5b6120055dcf45159de91ff4843bffb263bf4cbf",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/calibration-wrongIsRight_nodes5000pv2.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/grade-data_pv-2_diff-100_nodes-5000.log",
+   "bytes": 365,
+   "sha256": "86c2c00b663381fd40c3ee1f30d380c1143ac63729a1c1f9a9ffed843859d4d3",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/grade-data_pv-2_diff-100_nodes-5000.log"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/grade-nodes5000pv2_UHO.log",
+   "bytes": 339,
+   "sha256": "2dd3f9ed8921fedc29b5ddbb485cb431b816435ad8d536f30b650f387ab8863b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/grade-nodes5000pv2_UHO.log"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/grade-wrongIsRight_nodes5000pv2.log",
+   "bytes": 357,
+   "sha256": "c4e4626b3edf370ec150133a7b37b13c8f40cf54d4d70050566a339618cf505b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/grade-wrongIsRight_nodes5000pv2.log"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/grade.sh",
+   "bytes": 696,
+   "sha256": "ef4cc3277958c1728490751f943c853d9a89e0d790540624b680c6fa6b754cef",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/grade.sh"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/referee-sf19.json",
+   "bytes": 544,
+   "sha256": "f200c221b2fe66399d16842e2cd74efab7cce6407d07594bfc84d2bff89b072b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/referee-sf19.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/results.json",
+   "bytes": 23790,
+   "sha256": "7b7debde643c8c77b1528c8dbfd11eb10de4f057093bc829e2d3f5c61d964f9b",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/results.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/select_samples.py",
+   "bytes": 2187,
+   "sha256": "4feae70ca4c62f3c105891b99ac958463a8a7f06dda261c0a901d30928ba65e4",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/select_samples.py"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/selection.json",
+   "bytes": 1330,
+   "sha256": "7682e5238d34348dd6e14479cb8a37e721944c48a65d7288aee87834a694c200",
+   "recorded_in": [
+    {
+     "file": "experiments/mb-calibration/sha256sums.txt",
+     "sha256sums_name": "experiments/mb-calibration/selection.json"
+    }
+   ]
+  },
+  {
+   "path": "experiments/mb-calibration/sha256sums.txt",
+   "bytes": 3726,
+   "sha256": "6d2c4bce6716228eae5d7313032553f4a4f248f5cebf10de9317344c1b23e3d3",
+   "first_recorded": "G4"
+  }
+ ],
+ "unpinned_documents": [
+  {
+   "document": "experiments/GEN5-MB-PILOT-PLAN.md",
+   "note": "living plan; referenced by path only"
+  },
+  {
+   "document": "experiments/GEN5-MB-PREACQUISITION-AUDIT.md",
+   "note": "source-selection audit; referenced by path only"
+  },
+  {
+   "document": "experiments/GEN5-NEXT-DATA-SOURCES.md",
+   "note": "source ranking; referenced by path only"
+  }
+ ],
+ "counts_of_references": {
+  "hashed_files": 191,
+  "earlier_records_cross_checked": 185
+ }
+}

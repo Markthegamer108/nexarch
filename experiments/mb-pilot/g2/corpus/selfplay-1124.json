@@ -1,0 +1,40 @@
+{
+ "label": "selfplay-2026-11-24",
+ "expect": 605640,
+ "count_ok": true,
+ "stats": {
+  "records": 605640,
+  "padding_not_zero": 0,
+  "over_32_pieces": 0,
+  "stm_not_0_or_1": 0,
+  "h1_candidates": 13668,
+  "key_matches": 13668,
+  "matched_records": 13668,
+  "collision_records": 0,
+  "m2_occupancy_candidates": 1465,
+  "m2_matched_pairs": 146
+ },
+ "rows_hit": 12681,
+ "sample_hits": 130,
+ "members": [
+  {
+   "name": "data/data-g4a-2026-11-24.bin",
+   "records": 605640,
+   "bytes": 19380480,
+   "sha256": "ad03e335fc155aecb543db2cfa1f315bd27f2ab9a2f6501dee04528e6ad8a142",
+   "zip_size": null,
+   "zip_crc32": null,
+   "crc_verified": false,
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 0.4,
+ "records_per_s": 1462696,
+ "memory": {
+  "vm_hwm_bytes": 3687993344,
+  "peak_rss_sampled_bytes": 3630587904,
+  "peak_anon_sampled_bytes": 163123200,
+  "ru_maxrss_bytes": 3687993344
+ },
+ "groups": 125182347
+}

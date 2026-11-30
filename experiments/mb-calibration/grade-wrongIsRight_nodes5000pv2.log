@@ -1,0 +1,5 @@
+checking graders:
+  ok    referee          Stockfish 19                     -733 cp    302 ms
+loaded 10,000 positions from ['experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.bin']
+grading 10,000 positions (shard 0/1), 6 workers, roles: referee[1]
+done: 10,000 positions -> experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.sf19 in 0.01 h

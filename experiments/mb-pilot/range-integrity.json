@@ -1,0 +1,129 @@
+{
+ "local": {
+  "0": {
+   "offset": 0,
+   "length": 16777216,
+   "chunks": 15,
+   "chunk_bytes": 15731177,
+   "bytes_match_original": true,
+   "conversion": {
+    "positions_read": 5579563,
+    "records": 3944726,
+    "aligned": true,
+    "summary": "binpack2nexarch: 5579563 positions read, 5579563 sampled, 3944726 kept (skipped: 1600737 marked, 0 in check, 34100 capture/promotion)"
+   }
+  },
+  "1": {
+   "offset": 1,
+   "length": 16777216,
+   "chunks": 14,
+   "chunk_bytes": 14682566,
+   "bytes_match_original": true,
+   "conversion": {
+    "positions_read": 5207494,
+    "records": 3681917,
+    "aligned": true,
+    "summary": "binpack2nexarch: 5207494 positions read, 5207494 sampled, 3681917 kept (skipped: 1493622 marked, 0 in check, 31955 capture/promotion)"
+   }
+  },
+  "12345": {
+   "offset": 12345,
+   "length": 16777216,
+   "chunks": 15,
+   "chunk_bytes": 15731284,
+   "bytes_match_original": true,
+   "conversion": {
+    "positions_read": 5578841,
+    "records": 3943917,
+    "aligned": true,
+    "summary": "binpack2nexarch: 5578841 positions read, 5578841 sampled, 3943917 kept (skipped: 1600673 marked, 0 in check, 34251 capture/promotion)"
+   }
+  },
+  "1000000": {
+   "offset": 1000000,
+   "length": 16777216,
+   "chunks": 15,
+   "chunk_bytes": 15731284,
+   "bytes_match_original": true,
+   "conversion": {
+    "positions_read": 5578841,
+    "records": 3943917,
+    "aligned": true,
+    "summary": "binpack2nexarch: 5578841 positions read, 5578841 sampled, 3943917 kept (skipped: 1600673 marked, 0 in check, 34251 capture/promotion)"
+   }
+  },
+  "706155476": {
+   "offset": 706155476,
+   "length": 16777216,
+   "chunks": 15,
+   "chunk_bytes": 15731131,
+   "bytes_match_original": true,
+   "conversion": {
+    "positions_read": 5573422,
+    "records": 3934212,
+    "aligned": true,
+    "summary": "binpack2nexarch: 5573422 positions read, 5573422 sampled, 3934212 kept (skipped: 1605185 marked, 0 in check, 34025 capture/promotion)"
+   }
+  },
+  "1395533737": {
+   "offset": 1395533737,
+   "length": 16777216,
+   "chunks": 16,
+   "chunk_bytes": 16458502,
+   "bytes_match_original": true,
+   "conversion": {
+    "positions_read": 5726925,
+    "records": 4013485,
+    "aligned": true,
+    "summary": "binpack2nexarch: 5726925 positions read, 5726925 sampled, 4013485 kept (skipped: 1677300 marked, 0 in check, 36140 capture/promotion)"
+   }
+  },
+  "1412245417": {
+   "offset": 1412245417,
+   "length": 65536,
+   "chunks": 0,
+   "chunk_bytes": 0,
+   "note": "no complete chunk in the window; acquisition must retry with a larger window"
+  }
+ },
+ "http": {
+  "wrongIsRight_nodes5000pv2": {
+   "offset": 1000000,
+   "length": 16777216,
+   "content_range": "bytes 1000000-17777215/7319926088",
+   "content_length": "16777216",
+   "x_linked_etag": "54cbbfaf528df4c0198f4788823512c0c2dbba2913075c4022992c74247a9e8e",
+   "x_linked_size": "7319926088",
+   "etag": "02840f06e5df18b0423b3b52de5d9e2eb71e1a8cf675f0fe7ffb21085d058c17",
+   "lfs_matches": true,
+   "size_matches": true,
+   "chunks": 15,
+   "chunk_bytes": 15729786,
+   "conversion": {
+    "positions_read": 5077444,
+    "records": 3845293,
+    "aligned": true,
+    "summary": "binpack2nexarch: 5077444 positions read, 5077444 sampled, 3845293 kept (skipped: 0 marked, 565898 in check, 666253 capture/promotion)"
+   }
+  },
+  "nodes5000pv2_UHO": {
+   "offset": 1000000,
+   "length": 16777216,
+   "content_range": "bytes 1000000-17777215/40292454358",
+   "content_length": "16777216",
+   "x_linked_etag": "7a80e6d233d4df954e162e0d992b768bf1799154289f08299735ddd1ba2bdc34",
+   "x_linked_size": "40292454358",
+   "etag": "3a0269dcdb0348f979eecc6ca080cd54765292060e243cc96fcf698279e86b79",
+   "lfs_matches": true,
+   "size_matches": true,
+   "chunks": 15,
+   "chunk_bytes": 15729529,
+   "conversion": {
+    "positions_read": 5590755,
+    "records": 4120797,
+    "aligned": true,
+    "summary": "binpack2nexarch: 5590755 positions read, 5590755 sampled, 4120797 kept (skipped: 0 marked, 517598 in check, 952360 capture/promotion)"
+   }
+  }
+ }
+}
