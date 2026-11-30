@@ -1,0 +1,35 @@
+{
+ "label": "calibration",
+ "sources": [
+  {
+   "path": "/home/mark/projects/nexarch/experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.bin",
+   "positions": 10000,
+   "bytes": 320000,
+   "sha256": "7da8045bacc94d670d32d6e9911afdb52eceeb56a2fee761ec4144b522e836f4",
+   "malformed": 0,
+   "overlapping_training_rows": 0,
+   "overlapping_holdout_positions": 0
+  },
+  {
+   "path": "/home/mark/projects/nexarch/experiments/mb-calibration/calib-nodes5000pv2_UHO.bin",
+   "positions": 10000,
+   "bytes": 320000,
+   "sha256": "6abc8e833e0a66afe6de1d04d3ecfa157a05a4f35ffc7781b425af1138aa14bc",
+   "malformed": 0,
+   "overlapping_training_rows": 1291,
+   "overlapping_holdout_positions": 1291
+  },
+  {
+   "path": "/home/mark/projects/nexarch/experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.bin",
+   "positions": 10000,
+   "bytes": 320000,
+   "sha256": "a19f37959dce02df7dfbc508c7f8c6372377ceff9dd5eb38092faef158e1dddb",
+   "malformed": 0,
+   "overlapping_training_rows": 0,
+   "overlapping_holdout_positions": 0
+  }
+ ],
+ "positions": 30000,
+ "pool_positions_hit": 1291,
+ "seconds": 0.0
+}

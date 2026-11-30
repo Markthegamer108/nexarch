@@ -1,0 +1,16 @@
+{
+ "label": "t80-jan",
+ "sources": [
+  {
+   "path": "stdin",
+   "positions": 236453680,
+   "bytes": 7566517760,
+   "sha256": "1b494f32497eed8e9fd3875883593e33728d8ecf6fe48fa9445fed6872ce6215",
+   "malformed": 0,
+   "overlapping_training_rows": 440
+  }
+ ],
+ "positions": 236453680,
+ "pool_positions_hit": 196,
+ "seconds": 471.4
+}

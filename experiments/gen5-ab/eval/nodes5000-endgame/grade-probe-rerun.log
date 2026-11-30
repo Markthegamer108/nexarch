@@ -1,0 +1,5 @@
+checking graders:
+  ok    referee          Stockfish 19                     -733 cp    483 ms
+loaded 1,000 positions from ['experiments/gen5-ab/eval/nodes5000-endgame/probe.bin']
+grading 1,000 positions (shard 0/1), 6 workers, roles: referee[1]
+done: 1,000 positions -> experiments/gen5-ab/eval/nodes5000-endgame/probe-rerun.sf19 in 0.00 h

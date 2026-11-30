@@ -1,0 +1,398 @@
+{
+ "pool": {
+  "source": {
+   "path": "/home/mark/.cache/nexarch-mb-audit/work/mb-nodes5000pv2_UHO.bin",
+   "sha256": "3bfab560ef15aa01ef6cf1bce4976dbd04bce08df4096e2bbba05037174e441a",
+   "records": 302540
+  },
+  "calibration_table": {
+   "path": "experiments/mb-calibration/calibration-nodes5000pv2_UHO.json",
+   "sha256": "9b8707e7413be20a286a098496cc340f81ab4e8682518c7b95415691918e98af"
+  },
+  "filters": {
+   "malformed": "tools/audit_holdout.malformed",
+   "endgame": "pieces <= 10 (kings included)",
+   "band": "|calibrated label, side to move| > 300 cp",
+   "distinct": "placement + side to move, direct or colour-mirrored; first occurrence kept"
+  },
+  "counts": {
+   "source": 302540,
+   "malformed": 0,
+   "endgame_le10": 113264,
+   "calibrated_abs_gt300": 37615,
+   "distinct": 37613
+  },
+  "pool_sha256": "4eb714d226e5130f1c0fc611ccb9b68a25924ab8ef6bde3d7d2a7c205b540b8e"
+ },
+ "exclusions": {
+  "calibration": {
+   "pool_positions_hit": 1291,
+   "positions": 30000,
+   "sources": [
+    {
+     "path": "/home/mark/projects/nexarch/experiments/mb-calibration/calib-data_pv-2_diff-100_nodes-5000.bin",
+     "positions": 10000,
+     "bytes": 320000,
+     "sha256": "7da8045bacc94d670d32d6e9911afdb52eceeb56a2fee761ec4144b522e836f4",
+     "malformed": 0,
+     "overlapping_training_rows": 0,
+     "overlapping_holdout_positions": 0
+    },
+    {
+     "path": "/home/mark/projects/nexarch/experiments/mb-calibration/calib-nodes5000pv2_UHO.bin",
+     "positions": 10000,
+     "bytes": 320000,
+     "sha256": "6abc8e833e0a66afe6de1d04d3ecfa157a05a4f35ffc7781b425af1138aa14bc",
+     "malformed": 0,
+     "overlapping_training_rows": 1291,
+     "overlapping_holdout_positions": 1291
+    },
+    {
+     "path": "/home/mark/projects/nexarch/experiments/mb-calibration/calib-wrongIsRight_nodes5000pv2.bin",
+     "positions": 10000,
+     "bytes": 320000,
+     "sha256": "a19f37959dce02df7dfbc508c7f8c6372377ceff9dd5eb38092faef158e1dddb",
+     "malformed": 0,
+     "overlapping_training_rows": 0,
+     "overlapping_holdout_positions": 0
+    }
+   ],
+   "seconds": 0.0
+  },
+  "pilot": {
+   "pool_positions_hit": 703,
+   "positions": 100000000,
+   "sources": [
+    {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin",
+     "positions": 40000000,
+     "bytes": 1280000000,
+     "sha256": "ff657cd54678c1c55558562d702bdcbbfc5324ab75d7a11f2aa180193e1d030a",
+     "malformed": 0,
+     "overlapping_training_rows": 263,
+     "overlapping_holdout_positions": 258
+    },
+    {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin",
+     "positions": 60000000,
+     "bytes": 1920000000,
+     "sha256": "6533e38d5b32146369fa6bacecd12751b3381851512add3dab4ec6621bf69481",
+     "malformed": 0,
+     "overlapping_training_rows": 522,
+     "overlapping_holdout_positions": 475
+    }
+   ],
+   "seconds": 47.2
+  },
+  "t80-jan": {
+   "pool_positions_hit": 196,
+   "positions": 236453680,
+   "sources": [
+    {
+     "path": "stdin",
+     "positions": 236453680,
+     "bytes": 7566517760,
+     "sha256": "1b494f32497eed8e9fd3875883593e33728d8ecf6fe48fa9445fed6872ce6215",
+     "malformed": 0,
+     "overlapping_training_rows": 440
+    }
+   ],
+   "seconds": 471.4
+  },
+  "t80-feb": {
+   "pool_positions_hit": 296,
+   "positions": 425309969,
+   "sources": [
+    {
+     "path": "stdin",
+     "positions": 425309969,
+     "bytes": 13609919008,
+     "sha256": "c24963b3f31ea36f65bcaab3b9fb7d984943560d78caa5f0673e7af29148b9f3",
+     "malformed": 0,
+     "overlapping_training_rows": 781
+    }
+   ],
+   "seconds": 566.2
+  },
+  "t80-mar": {
+   "pool_positions_hit": 367,
+   "positions": 538931679,
+   "sources": [
+    {
+     "path": "stdin",
+     "positions": 538931679,
+     "bytes": 17245813728,
+     "sha256": "baf9526369319621c02c179e9b6392c8a7ceeb3d6d59995c651779f1a119d608",
+     "malformed": 0,
+     "overlapping_training_rows": 1027
+    }
+   ],
+   "seconds": 686.0
+  },
+  "graded-g3": {
+   "pool_positions_hit": 122,
+   "positions": 33516621,
+   "sources": [
+    {
+     "path": "/home/mark/projects/nexarch/data/graded-g3-full.bin",
+     "positions": 33516621,
+     "bytes": 1072531872,
+     "sha256": "043bd78d303c48c7c6336d11dd1dffff63c239a37c796c0d4388d456dbd3a550",
+     "malformed": 0,
+     "overlapping_training_rows": 229,
+     "overlapping_holdout_positions": 122
+    }
+   ],
+   "seconds": 16.2
+  },
+  "selfplay-1122": {
+   "pool_positions_hit": 322,
+   "positions": 83101759,
+   "sources": [
+    {
+     "path": "/home/mark/projects/nexarch/data/selfplay-2026-11-22.bin",
+     "positions": 83101759,
+     "bytes": 2659256288,
+     "sha256": "5106a17f15eae6763cfb3fe472731d71a1db63305711abdd19640ac56395e4f6",
+     "malformed": 0,
+     "overlapping_training_rows": 727,
+     "overlapping_holdout_positions": 322
+    }
+   ],
+   "seconds": 41.0
+  },
+  "lichess": {
+   "pool_positions_hit": 634,
+   "positions": 289759105,
+   "sources": [
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0000.bin",
+     "positions": 10545345,
+     "bytes": 337451040,
+     "sha256": "f5406f36c59d6de255aae15eab98df52e1d87fb101f93ef620ea1084d224169c",
+     "malformed": 0,
+     "overlapping_training_rows": 121,
+     "overlapping_holdout_positions": 105
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0001.bin",
+     "positions": 11779856,
+     "bytes": 376955392,
+     "sha256": "3e1d2eb63ef2a6c36734489ca8a8124749449eb4cc8186405d08828c9483d4e4",
+     "malformed": 0,
+     "overlapping_training_rows": 65,
+     "overlapping_holdout_positions": 65
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0002.bin",
+     "positions": 12256212,
+     "bytes": 392198784,
+     "sha256": "1fb1557faa56cce2b561b705ab67d413faad52cff0e6bdfe81410c21987620eb",
+     "malformed": 0,
+     "overlapping_training_rows": 44,
+     "overlapping_holdout_positions": 44
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0003.bin",
+     "positions": 12558613,
+     "bytes": 401875616,
+     "sha256": "95c9fbcbc999bb75761d8ee5dd86fa16308cbba666a09f7a8f9495fd1e9e88cc",
+     "malformed": 0,
+     "overlapping_training_rows": 52,
+     "overlapping_holdout_positions": 52
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0004.bin",
+     "positions": 12832596,
+     "bytes": 410643072,
+     "sha256": "ea36ee4796a0db69f235eb949f73ec9bae01a846cd30d55606d2a148deae3e39",
+     "malformed": 0,
+     "overlapping_training_rows": 50,
+     "overlapping_holdout_positions": 49
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0005.bin",
+     "positions": 13011071,
+     "bytes": 416354272,
+     "sha256": "e711392218d27ad22513f7d6cf3292e551e040cbd08a20098460f99be6886378",
+     "malformed": 0,
+     "overlapping_training_rows": 44,
+     "overlapping_holdout_positions": 44
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0006.bin",
+     "positions": 13259910,
+     "bytes": 424317120,
+     "sha256": "a6f88dab9f72d8b4247089e1e51e02135d2bfd832037a4a303fdedb2e35545e6",
+     "malformed": 0,
+     "overlapping_training_rows": 37,
+     "overlapping_holdout_positions": 37
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0007.bin",
+     "positions": 14523255,
+     "bytes": 464744160,
+     "sha256": "df8baa6d9a31ec2e9729d2717eedad282ea41f4600d65341b4283a6813305fc8",
+     "malformed": 0,
+     "overlapping_training_rows": 45,
+     "overlapping_holdout_positions": 45
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0008.bin",
+     "positions": 17359773,
+     "bytes": 555512736,
+     "sha256": "7235836e0044f02174c5c177fd8834cbef665a36e5ad9cfb6f7919f55b1e0487",
+     "malformed": 0,
+     "overlapping_training_rows": 45,
+     "overlapping_holdout_positions": 45
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0009.bin",
+     "positions": 14969509,
+     "bytes": 479024288,
+     "sha256": "c5e3af9b87a71c905f865a4c8370abc09b9725aa10d4cfefccaaa00775a90cdd",
+     "malformed": 0,
+     "overlapping_training_rows": 51,
+     "overlapping_holdout_positions": 51
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0010.bin",
+     "positions": 14986008,
+     "bytes": 479552256,
+     "sha256": "45fb0d9a7acbfeca6e943bad4ddc5486e07a8c2f8f383008bcdf492b42d8fa9a",
+     "malformed": 0,
+     "overlapping_training_rows": 34,
+     "overlapping_holdout_positions": 34
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0011.bin",
+     "positions": 14903601,
+     "bytes": 476915232,
+     "sha256": "4d5d4d449e00c9934e0b8d1886fd8100f2f15b4ea5a60b8484c636ca4da1e6b9",
+     "malformed": 0,
+     "overlapping_training_rows": 35,
+     "overlapping_holdout_positions": 35
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0012.bin",
+     "positions": 14861765,
+     "bytes": 475576480,
+     "sha256": "18b6b728854605d6ea3f90bea72463e402869814f8e5de7742e2d894cc8425f8",
+     "malformed": 0,
+     "overlapping_training_rows": 33,
+     "overlapping_holdout_positions": 32
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0013.bin",
+     "positions": 14929587,
+     "bytes": 477746784,
+     "sha256": "6b7b0f05c610e7b680402a81ea818c39d653856f4fb5149652438e4e8063308b",
+     "malformed": 0,
+     "overlapping_training_rows": 37,
+     "overlapping_holdout_positions": 37
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0014.bin",
+     "positions": 14978512,
+     "bytes": 479312384,
+     "sha256": "2a5e59e74125b1f30dea908b958f725b27de8500520e119e1ff3dfc5cac9f877",
+     "malformed": 0,
+     "overlapping_training_rows": 33,
+     "overlapping_holdout_positions": 32
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0015.bin",
+     "positions": 15469564,
+     "bytes": 495026048,
+     "sha256": "f129c8d305155abe1898c4bb196d07e6e4dcd0ed0a96ec100f8658780af4b460",
+     "malformed": 0,
+     "overlapping_training_rows": 28,
+     "overlapping_holdout_positions": 28
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0016.bin",
+     "positions": 15691040,
+     "bytes": 502113280,
+     "sha256": "e33ebd1ea8d2d6c887a6a83a118568ed623882849fd5a18dee1be76e1e55981e",
+     "malformed": 0,
+     "overlapping_training_rows": 30,
+     "overlapping_holdout_positions": 30
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0017.bin",
+     "positions": 16528432,
+     "bytes": 528909824,
+     "sha256": "9ab8bc3f827ac90938b733f99b03480f1c6ced8bad11f61b55fb9bc8b37bab4e",
+     "malformed": 0,
+     "overlapping_training_rows": 17,
+     "overlapping_holdout_positions": 17
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0018.bin",
+     "positions": 17067269,
+     "bytes": 546152608,
+     "sha256": "ed70f5ab3229bfcccbea9a6e9d9b4a301869fa4571be8193bd81ebdade1b7c7c",
+     "malformed": 0,
+     "overlapping_training_rows": 19,
+     "overlapping_holdout_positions": 19
+    },
+    {
+     "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0019.bin",
+     "positions": 17247187,
+     "bytes": 551909984,
+     "sha256": "855be912ff209ecc063aca68d5a7f548bd8453636722669d97612005b1322f28",
+     "malformed": 0,
+     "overlapping_training_rows": 25,
+     "overlapping_holdout_positions": 25
+    }
+   ],
+   "seconds": 138.1
+  },
+  "fishnet": {
+   "pool_positions_hit": 279,
+   "positions": 435613130,
+   "sources": [
+    {
+     "path": "/home/mark/.cache/nexarch-mb-pilot/corpus/nexarch-fishnet-2025-01.zip!fishnet-2025-01.bin",
+     "positions": 435613130,
+     "bytes": 13939620160,
+     "sha256": "795cddb7869cc66fe58c8ecc111629eceb9b56e2a0235e57fa269b5e7302905e",
+     "malformed": 0,
+     "overlapping_training_rows": 1141
+    }
+   ],
+   "seconds": 237.3
+  },
+  "eval": {
+   "pool_positions_hit": 0,
+   "positions": 201441,
+   "sources": [
+    {
+     "path": "/home/mark/projects/nexarch/experiments/gen5-ab/eval/eval-g5-ab.bin",
+     "positions": 201441,
+     "bytes": 6446112,
+     "sha256": "b8441f464f1ee88f6e1b9366d7f5083a949bda56bbb1b5bdbf9966466e43ff88",
+     "malformed": 0,
+     "overlapping_training_rows": 0,
+     "overlapping_holdout_positions": 0
+    }
+   ],
+   "seconds": 0.1
+  }
+ },
+ "remaining": {
+  "after_calibration": 36322,
+  "after_pilot": 35639,
+  "after_corpus": 34634,
+  "after_eval": 34634
+ },
+ "corpus_positions_streamed": 2042685943,
+ "sample": {
+  "size": 1000,
+  "seed": 20261201,
+  "method": "numpy default_rng(seed).choice(eligible, size, replace=False), then source order",
+  "eligible": 34634
+ },
+ "probe_sha256": "972a99fc4822f3aee78e8eafbfdf6f36aade0a87aed0209f092f61b49419cfcf",
+ "probe_index_sha256": "a421e234cea1aa713bebdc3433124b65c10b9b6225a78876177e525f171ba721"
+}

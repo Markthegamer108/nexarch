@@ -1,0 +1,16 @@
+{
+ "label": "fishnet",
+ "sources": [
+  {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/corpus/nexarch-fishnet-2025-01.zip!fishnet-2025-01.bin",
+   "positions": 435613130,
+   "bytes": 13939620160,
+   "sha256": "795cddb7869cc66fe58c8ecc111629eceb9b56e2a0235e57fa269b5e7302905e",
+   "malformed": 0,
+   "overlapping_training_rows": 1141
+  }
+ ],
+ "positions": 435613130,
+ "pool_positions_hit": 279,
+ "seconds": 237.3
+}

@@ -1,0 +1,16 @@
+{
+ "label": "t80-mar",
+ "sources": [
+  {
+   "path": "stdin",
+   "positions": 538931679,
+   "bytes": 17245813728,
+   "sha256": "baf9526369319621c02c179e9b6392c8a7ceeb3d6d59995c651779f1a119d608",
+   "malformed": 0,
+   "overlapping_training_rows": 1027
+  }
+ ],
+ "positions": 538931679,
+ "pool_positions_hit": 367,
+ "seconds": 686.0
+}

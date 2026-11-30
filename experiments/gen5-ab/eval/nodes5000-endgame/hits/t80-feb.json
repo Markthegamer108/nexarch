@@ -1,0 +1,16 @@
+{
+ "label": "t80-feb",
+ "sources": [
+  {
+   "path": "stdin",
+   "positions": 425309969,
+   "bytes": 13609919008,
+   "sha256": "c24963b3f31ea36f65bcaab3b9fb7d984943560d78caa5f0673e7af29148b9f3",
+   "malformed": 0,
+   "overlapping_training_rows": 781
+  }
+ ],
+ "positions": 425309969,
+ "pool_positions_hit": 296,
+ "seconds": 566.2
+}

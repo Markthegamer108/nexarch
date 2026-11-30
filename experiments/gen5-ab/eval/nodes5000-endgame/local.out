@@ -1,0 +1,7 @@
+calibration: 30,000 positions, 1,291 pool positions hit, 0.0s
+pilot: 100,000,000 positions, 703 pool positions hit, 47.2s
+eval: 201,441 positions, 0 pool positions hit, 0.1s
+graded-g3: 33,516,621 positions, 122 pool positions hit, 16.2s
+selfplay-1122: 83,101,759 positions, 322 pool positions hit, 41.0s
+lichess: 289,759,105 positions, 634 pool positions hit, 138.1s
+fishnet: 435,613,130 positions, 279 pool positions hit, 237.3s

@@ -11,7 +11,7 @@ SOURCE = ROOT / "data" / "data-g4a-2026-11-24.bin"
 RECORD = 32
 
 
-def run_trainer(data, out, resume=None, stop_after=0, cwd=None):
+def run_trainer(data, out, resume=None, stop_after=0, cwd=None, extra=()):
     cmd = [
         sys.executable, str(ROOT / "trainer" / "train.py"),
         "--data", str(data),
@@ -29,6 +29,7 @@ def run_trainer(data, out, resume=None, stop_after=0, cwd=None):
         cmd += ["--resume", str(resume)]
     if stop_after:
         cmd += ["--stop-after", str(stop_after)]
+    cmd += [str(x) for x in extra]
     env = dict(os.environ, OMP_NUM_THREADS="2", MKL_NUM_THREADS="2")
     return subprocess.run(cmd, cwd=str(cwd or ROOT), env=env, capture_output=True, text=True)
 
@@ -98,6 +99,39 @@ class CheckpointRecoveryTest(unittest.TestCase):
             )
             self.assertEqual(r.returncode, 0, r.stderr[-2000:])
             self.assertIn("all match", r.stdout)
+
+    def test_total_steps_resume_matches_uninterrupted_run(self):
+        import json
+        import torch
+        fixed = ("--total-steps", 400, "--snapshot-steps", "150,300")
+        r = run_trainer(self.data, self.tmp / "fixed-full.nnue", extra=fixed)
+        self.assertEqual(r.returncode, 0, r.stderr[-4000:])
+        self.assertIn("fixed plan: 400 steps over 2 epoch(s)", r.stdout)
+        self.assertIn("training stopped after 400 steps", r.stdout)
+
+        r = run_trainer(self.data, self.tmp / "fixed-part.nnue", stop_after=200, extra=fixed)
+        self.assertEqual(r.returncode, 0, r.stderr[-4000:])
+        self.assertIn("training stopped after 200 steps", r.stdout)
+        plan = torch.load(self.tmp / "fixed-part.train.pt", map_location="cpu", weights_only=False)["plan"]
+        self.assertEqual((plan["total_steps"], plan["fixed_steps"]), (400, 400))
+
+        r = run_trainer(self.data, self.tmp / "fixed-other.nnue", resume=self.tmp / "fixed-part.pt",
+                        extra=("--total-steps", 500))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("was saved with --total-steps 400", r.stderr)
+
+        r = run_trainer(self.data, self.tmp / "fixed-resumed.nnue", resume=self.tmp / "fixed-part.pt", extra=fixed)
+        self.assertEqual(r.returncode, 0, r.stderr[-4000:])
+        self.assertIn("at step 200 epoch 1 chunk", r.stdout)
+        self.assertIn("training stopped after 400 steps", r.stdout)
+        for a, b in (("fixed-full.pt", "fixed-resumed.pt"), ("fixed-full.s150.pt", "fixed-part.s150.pt"),
+                     ("fixed-full.s300.pt", "fixed-resumed.s300.pt")):
+            sa, sb = self.load_state(self.tmp / a), self.load_state(self.tmp / b)
+            self.assertEqual(set(sa), set(sb))
+            for key in sa:
+                self.assertTrue(torch.equal(sa[key], sb[key]), f"{a} vs {b}: {key} differs")
+        for name in ("fixed-full", "fixed-resumed"):
+            self.assertEqual(json.loads((self.tmp / f"{name}.state.json").read_text())["step"], 400)
 
     def test_freezing_keeps_weights(self):
         import torch

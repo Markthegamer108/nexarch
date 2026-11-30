@@ -1,0 +1,26 @@
+{
+ "label": "pilot",
+ "sources": [
+  {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-nodes5000-40M.calibrated.bin",
+   "positions": 40000000,
+   "bytes": 1280000000,
+   "sha256": "ff657cd54678c1c55558562d702bdcbbfc5324ab75d7a11f2aa180193e1d030a",
+   "malformed": 0,
+   "overlapping_training_rows": 263,
+   "overlapping_holdout_positions": 258
+  },
+  {
+   "path": "/home/mark/.cache/nexarch-mb-pilot/g3/pilot-wrongIsRight-60M.calibrated.bin",
+   "positions": 60000000,
+   "bytes": 1920000000,
+   "sha256": "6533e38d5b32146369fa6bacecd12751b3381851512add3dab4ec6621bf69481",
+   "malformed": 0,
+   "overlapping_training_rows": 522,
+   "overlapping_holdout_positions": 475
+  }
+ ],
+ "positions": 100000000,
+ "pool_positions_hit": 703,
+ "seconds": 47.2
+}

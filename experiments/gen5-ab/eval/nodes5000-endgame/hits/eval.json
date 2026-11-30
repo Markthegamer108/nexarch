@@ -1,0 +1,17 @@
+{
+ "label": "eval",
+ "sources": [
+  {
+   "path": "/home/mark/projects/nexarch/experiments/gen5-ab/eval/eval-g5-ab.bin",
+   "positions": 201441,
+   "bytes": 6446112,
+   "sha256": "b8441f464f1ee88f6e1b9366d7f5083a949bda56bbb1b5bdbf9966466e43ff88",
+   "malformed": 0,
+   "overlapping_training_rows": 0,
+   "overlapping_holdout_positions": 0
+  }
+ ],
+ "positions": 201441,
+ "pool_positions_hit": 0,
+ "seconds": 0.1
+}

@@ -1,0 +1,126 @@
+{
+ "name": "gen5-ab-nodes5000-endgame-probe",
+ "purpose": "frozen test set for the A/B: nodes5000 endgames (<= 10 pieces) with |calibrated label| > 300 cp, unseen by both arms, graded by SF19 at 20k nodes",
+ "created_utc": "2026-11-30T17:43:07+00:00",
+ "created_by": {
+  "script": "experiments/gen5-ab/eval/endgame_probe.py",
+  "sha256": "40d0f71d417a02a507e12e61426f42813611d667c096b22e24d0d77391604f53"
+ },
+ "source": {
+  "path": "/home/mark/.cache/nexarch-mb-audit/work/mb-nodes5000pv2_UHO.bin",
+  "sha256": "3bfab560ef15aa01ef6cf1bce4976dbd04bce08df4096e2bbba05037174e441a",
+  "records": 302540
+ },
+ "calibration_table": {
+  "path": "experiments/mb-calibration/calibration-nodes5000pv2_UHO.json",
+  "sha256": "9b8707e7413be20a286a098496cc340f81ab4e8682518c7b95415691918e98af"
+ },
+ "filters": {
+  "malformed": "tools/audit_holdout.malformed",
+  "endgame": "pieces <= 10 (kings included)",
+  "band": "|calibrated label, side to move| > 300 cp",
+  "distinct": "placement + side to move, direct or colour-mirrored; first occurrence kept"
+ },
+ "counts": {
+  "source": 302540,
+  "malformed": 0,
+  "endgame_le10": 113264,
+  "calibrated_abs_gt300": 37615,
+  "distinct": 37613,
+  "after_calibration": 36322,
+  "after_pilot": 35639,
+  "after_corpus": 34634,
+  "after_eval": 34634,
+  "eligible": 34634,
+  "sampled": 1000
+ },
+ "exclusion_hits": {
+  "calibration": 1291,
+  "pilot": 703,
+  "t80-jan": 196,
+  "t80-feb": 296,
+  "t80-mar": 367,
+  "graded-g3": 122,
+  "selfplay-1122": 322,
+  "lichess": 634,
+  "fishnet": 279,
+  "eval": 0
+ },
+ "sample": {
+  "size": 1000,
+  "seed": 20261201,
+  "method": "numpy default_rng(seed).choice(eligible, size, replace=False), then source order",
+  "eligible": 34634
+ },
+ "grading": {
+  "tool": "tools/grade.py",
+  "config": "experiments/mb-calibration/referee-sf19.json",
+  "config_sha256": "f200c221b2fe66399d16842e2cd74efab7cce6407d07594bfc84d2bff89b072b",
+  "engine": "engines/bin/stockfish",
+  "engine_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "command": "tools/grade.py --config experiments/mb-calibration/referee-sf19.json --data probe.bin --out probe.sf19 --nodes 20000 --workers 6 --seconds 3600 (and again into probe-rerun.sf19)",
+  "runs_identical": true,
+  "positions_graded": 1000,
+  "sf19_mates": 3
+ },
+ "fen": {
+  "from": "tools/relabel_ensemble.to_fen (the grader's own; castling inferred, no en passant)",
+  "valid": 1000
+ },
+ "composition": {
+  "pieces": {
+   "4": 1,
+   "5": 58,
+   "6": 188,
+   "7": 205,
+   "8": 223,
+   "9": 157,
+   "10": 168
+  },
+  "calibrated_positive": 482,
+  "calibrated_negative": 518,
+  "sf19_abs_gt300": 979
+ },
+ "labels_vs_sf19": {
+  "calibrated": {
+   "n": 997,
+   "sf19_mates": 3,
+   "mae": 88.69,
+   "median_abs": 73.0,
+   "bias_sf19_minus_label": -3.84,
+   "pearson": 0.9833,
+   "ols_slope_sf19_on_label": 1.0177,
+   "share_abs_diff_gt100": 0.3541,
+   "share_abs_diff_gt300": 0.011,
+   "sign_agreement": 1.0
+  },
+  "raw": {
+   "n": 997,
+   "sf19_mates": 3,
+   "mae": 134.4,
+   "median_abs": 94.0,
+   "bias_sf19_minus_label": 19.23,
+   "pearson": 0.9615,
+   "ols_slope_sf19_on_label": 0.8177,
+   "share_abs_diff_gt100": 0.4594,
+   "share_abs_diff_gt300": 0.0923,
+   "sign_agreement": 1.0
+  }
+ },
+ "files": {
+  "probe.bin": "972a99fc4822f3aee78e8eafbfdf6f36aade0a87aed0209f092f61b49419cfcf",
+  "probe-index.npy": "a421e234cea1aa713bebdc3433124b65c10b9b6225a78876177e525f171ba721",
+  "selection.json": "ec99952af2a9541833b535d3084c1c0b3afdf7fbe1d1bc110c853b1dcde8cd0d",
+  "probe.csv": "5ebefc682ef8cfc7e21c5a51741d3115f4822ad4483a621e4bd1a8a285d77628",
+  "probe.npz": "fce23fae89843902ead174b60755d0f94656a0aa0f646f28e8383680d6368d63",
+  "pool.json": "a70fe5c2362b73f3f3cb8b4265b4ab3ecc211d1507233f2991c192865177bd19",
+  "probe.sf19": "e83561403a98c00dba1196a62a584eaca6d92dca4a2235982d6c2af931a88e53",
+  "probe.sf19.meta.npz": "aac901b9f219149016cfc7168a975b39f1490b810e14b056b0ca060bc76bdd02",
+  "probe.sf19.roles.json": "9c9da4b7f136b3e498aab7ead58757f7a44813d122693fee6f923bf2d407760b",
+  "probe-rerun.sf19": "e83561403a98c00dba1196a62a584eaca6d92dca4a2235982d6c2af931a88e53",
+  "probe-rerun.sf19.meta.npz": "aac901b9f219149016cfc7168a975b39f1490b810e14b056b0ca060bc76bdd02",
+  "probe-rerun.sf19.roles.json": "9c9da4b7f136b3e498aab7ead58757f7a44813d122693fee6f923bf2d407760b",
+  "grade-probe.log": "fa10f35f037094895ddf93d4087f03586ae06099aa9c8a6692ec043b7596f1b1",
+  "grade-probe-rerun.log": "7f070b06b9e8ad065dc5b20fd624f5be579b31ea9ccf6cac3bcc5074052639ec"
+ }
+}

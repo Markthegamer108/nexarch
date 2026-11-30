@@ -1,0 +1,188 @@
+{
+ "label": "lichess",
+ "sources": [
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0000.bin",
+   "positions": 10545345,
+   "bytes": 337451040,
+   "sha256": "f5406f36c59d6de255aae15eab98df52e1d87fb101f93ef620ea1084d224169c",
+   "malformed": 0,
+   "overlapping_training_rows": 121,
+   "overlapping_holdout_positions": 105
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0001.bin",
+   "positions": 11779856,
+   "bytes": 376955392,
+   "sha256": "3e1d2eb63ef2a6c36734489ca8a8124749449eb4cc8186405d08828c9483d4e4",
+   "malformed": 0,
+   "overlapping_training_rows": 65,
+   "overlapping_holdout_positions": 65
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0002.bin",
+   "positions": 12256212,
+   "bytes": 392198784,
+   "sha256": "1fb1557faa56cce2b561b705ab67d413faad52cff0e6bdfe81410c21987620eb",
+   "malformed": 0,
+   "overlapping_training_rows": 44,
+   "overlapping_holdout_positions": 44
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0003.bin",
+   "positions": 12558613,
+   "bytes": 401875616,
+   "sha256": "95c9fbcbc999bb75761d8ee5dd86fa16308cbba666a09f7a8f9495fd1e9e88cc",
+   "malformed": 0,
+   "overlapping_training_rows": 52,
+   "overlapping_holdout_positions": 52
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0004.bin",
+   "positions": 12832596,
+   "bytes": 410643072,
+   "sha256": "ea36ee4796a0db69f235eb949f73ec9bae01a846cd30d55606d2a148deae3e39",
+   "malformed": 0,
+   "overlapping_training_rows": 50,
+   "overlapping_holdout_positions": 49
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0005.bin",
+   "positions": 13011071,
+   "bytes": 416354272,
+   "sha256": "e711392218d27ad22513f7d6cf3292e551e040cbd08a20098460f99be6886378",
+   "malformed": 0,
+   "overlapping_training_rows": 44,
+   "overlapping_holdout_positions": 44
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0006.bin",
+   "positions": 13259910,
+   "bytes": 424317120,
+   "sha256": "a6f88dab9f72d8b4247089e1e51e02135d2bfd832037a4a303fdedb2e35545e6",
+   "malformed": 0,
+   "overlapping_training_rows": 37,
+   "overlapping_holdout_positions": 37
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0007.bin",
+   "positions": 14523255,
+   "bytes": 464744160,
+   "sha256": "df8baa6d9a31ec2e9729d2717eedad282ea41f4600d65341b4283a6813305fc8",
+   "malformed": 0,
+   "overlapping_training_rows": 45,
+   "overlapping_holdout_positions": 45
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0008.bin",
+   "positions": 17359773,
+   "bytes": 555512736,
+   "sha256": "7235836e0044f02174c5c177fd8834cbef665a36e5ad9cfb6f7919f55b1e0487",
+   "malformed": 0,
+   "overlapping_training_rows": 45,
+   "overlapping_holdout_positions": 45
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0009.bin",
+   "positions": 14969509,
+   "bytes": 479024288,
+   "sha256": "c5e3af9b87a71c905f865a4c8370abc09b9725aa10d4cfefccaaa00775a90cdd",
+   "malformed": 0,
+   "overlapping_training_rows": 51,
+   "overlapping_holdout_positions": 51
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0010.bin",
+   "positions": 14986008,
+   "bytes": 479552256,
+   "sha256": "45fb0d9a7acbfeca6e943bad4ddc5486e07a8c2f8f383008bcdf492b42d8fa9a",
+   "malformed": 0,
+   "overlapping_training_rows": 34,
+   "overlapping_holdout_positions": 34
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0011.bin",
+   "positions": 14903601,
+   "bytes": 476915232,
+   "sha256": "4d5d4d449e00c9934e0b8d1886fd8100f2f15b4ea5a60b8484c636ca4da1e6b9",
+   "malformed": 0,
+   "overlapping_training_rows": 35,
+   "overlapping_holdout_positions": 35
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0012.bin",
+   "positions": 14861765,
+   "bytes": 475576480,
+   "sha256": "18b6b728854605d6ea3f90bea72463e402869814f8e5de7742e2d894cc8425f8",
+   "malformed": 0,
+   "overlapping_training_rows": 33,
+   "overlapping_holdout_positions": 32
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0013.bin",
+   "positions": 14929587,
+   "bytes": 477746784,
+   "sha256": "6b7b0f05c610e7b680402a81ea818c39d653856f4fb5149652438e4e8063308b",
+   "malformed": 0,
+   "overlapping_training_rows": 37,
+   "overlapping_holdout_positions": 37
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0014.bin",
+   "positions": 14978512,
+   "bytes": 479312384,
+   "sha256": "2a5e59e74125b1f30dea908b958f725b27de8500520e119e1ff3dfc5cac9f877",
+   "malformed": 0,
+   "overlapping_training_rows": 33,
+   "overlapping_holdout_positions": 32
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0015.bin",
+   "positions": 15469564,
+   "bytes": 495026048,
+   "sha256": "f129c8d305155abe1898c4bb196d07e6e4dcd0ed0a96ec100f8658780af4b460",
+   "malformed": 0,
+   "overlapping_training_rows": 28,
+   "overlapping_holdout_positions": 28
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0016.bin",
+   "positions": 15691040,
+   "bytes": 502113280,
+   "sha256": "e33ebd1ea8d2d6c887a6a83a118568ed623882849fd5a18dee1be76e1e55981e",
+   "malformed": 0,
+   "overlapping_training_rows": 30,
+   "overlapping_holdout_positions": 30
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0017.bin",
+   "positions": 16528432,
+   "bytes": 528909824,
+   "sha256": "9ab8bc3f827ac90938b733f99b03480f1c6ced8bad11f61b55fb9bc8b37bab4e",
+   "malformed": 0,
+   "overlapping_training_rows": 17,
+   "overlapping_holdout_positions": 17
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0018.bin",
+   "positions": 17067269,
+   "bytes": 546152608,
+   "sha256": "ed70f5ab3229bfcccbea9a6e9d9b4a301869fa4571be8193bd81ebdade1b7c7c",
+   "malformed": 0,
+   "overlapping_training_rows": 19,
+   "overlapping_holdout_positions": 19
+  },
+  {
+   "path": "/home/mark/projects/nexarch/data/lichess/lichess-data_0019.bin",
+   "positions": 17247187,
+   "bytes": 551909984,
+   "sha256": "855be912ff209ecc063aca68d5a7f548bd8453636722669d97612005b1322f28",
+   "malformed": 0,
+   "overlapping_training_rows": 25,
+   "overlapping_holdout_positions": 25
+  }
+ ],
+ "positions": 289759105,
+ "pool_positions_hit": 634,
+ "seconds": 138.1
+}

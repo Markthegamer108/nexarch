@@ -1,0 +1,17 @@
+{
+ "label": "selfplay-1122",
+ "sources": [
+  {
+   "path": "/home/mark/projects/nexarch/data/selfplay-2026-11-22.bin",
+   "positions": 83101759,
+   "bytes": 2659256288,
+   "sha256": "5106a17f15eae6763cfb3fe472731d71a1db63305711abdd19640ac56395e4f6",
+   "malformed": 0,
+   "overlapping_training_rows": 727,
+   "overlapping_holdout_positions": 322
+  }
+ ],
+ "positions": 83101759,
+ "pool_positions_hit": 322,
+ "seconds": 41.0
+}

@@ -1,0 +1,17 @@
+{
+ "label": "graded-g3",
+ "sources": [
+  {
+   "path": "/home/mark/projects/nexarch/data/graded-g3-full.bin",
+   "positions": 33516621,
+   "bytes": 1072531872,
+   "sha256": "043bd78d303c48c7c6336d11dd1dffff63c239a37c796c0d4388d456dbd3a550",
+   "malformed": 0,
+   "overlapping_training_rows": 229,
+   "overlapping_holdout_positions": 122
+  }
+ ],
+ "positions": 33516621,
+ "pool_positions_hit": 122,
+ "seconds": 16.2
+}

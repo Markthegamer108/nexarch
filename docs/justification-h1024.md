@@ -109,3 +109,42 @@ the result a releasable Gen 5.
 - CPU: confirmation (400+400+150 games at 100-200 ms, 4 threads) about 3-4 h on a
   CPU kernel; panel about 1 h.
 - Storage: no new local downloads. The run mounts existing Kaggle datasets.
+
+## 9. Addendum 2026-11-30: h1024 runs as arm A of the Gen 5 A/B
+
+The project owner decided to run h1024 as arm A of the Gen 5 A/B (`experiments/gen5-ab/`). Arm B is
+identical except that it adds the 100M-position master-binpacks pilot (`experiments/GEN5-MB-PILOT-PLAN.md`).
+
+- **Precedence:** where this section conflicts with §3, §6.5 or §8, this section applies. Everything else
+  stands.
+- **Authorization:** launching still needs explicit authorization.
+
+| Item | As written above | For the A/B |
+|---|---|---|
+| Length | 8-epoch cap, 600-min budget, ~4 epochs expected | Exactly 750,000 steps at batch 8,192 (6.144B samples). That is ≈ 3.01 epochs of the 26 files for arm A and ≈ 2.87 epochs of 2,142,685,943 positions for arm B. The cosine spans exactly 750,000 steps (`--total-steps`), with the same 200-step warmup and 2% floor |
+| Candidates | A: LR 2e-4; B: LR 4e-4 if A fails | LR 2e-4 only, no 4e-4 fallback. The second GPU runs the pilot arm instead |
+| Hardware | One T4; B after A | One Kaggle session with two T4s, both arms started together: A on GPU 0, B on GPU 1 |
+| Data | The 26 files | Unchanged for arm A: the 26 files pinned in `data/eval/holdout-audit.json`. The extra self-play sets (AWS 2026-11-23 and 2026-11-24) are not mounted |
+| Snapshots | — | At 187,500 / 375,000 / 562,500 steps (25/50/75%), plus the final net. They feed the frozen validation curves and are not candidates |
+| Selection | Gauntlet, then `pick_best` between the LR candidates | Nothing to select: each arm has one candidate, its 750,000-step net |
+| Generalization set | The 201,517-position unseen set | `experiments/gen5-ab/eval/eval-g5-ab.bin`, which is the same set minus the 76 positions that also occur in the pilot: 201,441 positions, sha256 `b8441f46…`. Gen 4 must be re-scored on it, because 0.006507 was measured on the 201,517-position set |
+| §6.5 (≥ 1.5 epochs) | — | An arm is complete only at step 750,000, as recorded in the kernel's `result.json`. If the step-8,000 projection exceeds 10.5 h, the kernel stops both arms (exit 3). Each keeps its last checkpoint and can be resumed with the same `--total-steps` |
+| Quota | ≥ 675 min | ≥ 720 min (the 12 h session cap), checked by the launcher before push |
+| Launcher | `kaggle/launch-train-g5-h1024.sh` | `kaggle/launch-train-g5-ab.sh`, a dry run by default, which runs `kaggle/train-g5-ab.sh`. The old launcher is not used for this run |
+| Code | — | Pinned on branch `g5-ab` from release `0bc1f5d` (`experiments/gen5-ab/BRANCH-PLAN.md`). The launcher refuses `--push` unless `engine/` equals `0bc1f5d` |
+
+**Unchanged:**
+- the start, `nexarch-g4.pt` (sha256 `ee322678…`);
+- the architecture, optimizer, WDL 0.4, batch 8,192 and `nnuecheck 100`;
+- §3's primary and secondary tests, and §5–§6's criteria, for arm A against Gen 4. The unseen loss is read on
+  `eval-g5-ab`.
+
+Arm B is compared with arm A by the pilot plan's pre-registered match (its §7):
+- 10+0.1, UHO openings, paired;
+- SPRT H0 0 / H1 +10, α 0.05, β 0.20, capped at 12,000 games;
+- the release binary.
+
+**Resource estimate (replaces the GPU line in §8):**
+- about 30 ms per step per T4 at batch 8,192, estimated from Gen 4's concurrent 2×T4 run (57–60 ms per
+  16,384-sample step);
+- so about 6.3 h of training and a 6.5–8.5 h session.

@@ -5,6 +5,14 @@
 **Working tree:** clean, one commit ahead of `origin/main`  
 **Verdict:** **NO-GO** — h1024 is not authorized to launch. One blocker remains (GPU quota); all code defects are resolved.
 
+> **Launch configuration superseded (2026-11-30).** h1024 now runs as arm A of the Gen 5 A/B; see
+> `docs/justification-h1024.md` §9 and `experiments/gen5-ab/`.
+> - §5–§6 describe `kaggle/launch-train-g5-h1024.sh`: a 600-min budget, a 675-min quota and 2e-4/4e-4
+>   candidates. That launcher is not used for the A/B.
+> - `kaggle/launch-train-g5-ab.sh` and its push checks replace those sections: clean pinned code, engine
+>   equal to `0bc1f5d`, the pilot dataset ready and ≥ 720 min of quota.
+> - The status stays NO-GO until the A/B launch is explicitly authorized.
+
 ---
 
 ## 1. Scope and method

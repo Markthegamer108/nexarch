@@ -1,0 +1,25 @@
+{
+ "source": {
+  "path": "/home/mark/.cache/nexarch-mb-audit/work/mb-nodes5000pv2_UHO.bin",
+  "sha256": "3bfab560ef15aa01ef6cf1bce4976dbd04bce08df4096e2bbba05037174e441a",
+  "records": 302540
+ },
+ "calibration_table": {
+  "path": "experiments/mb-calibration/calibration-nodes5000pv2_UHO.json",
+  "sha256": "9b8707e7413be20a286a098496cc340f81ab4e8682518c7b95415691918e98af"
+ },
+ "filters": {
+  "malformed": "tools/audit_holdout.malformed",
+  "endgame": "pieces <= 10 (kings included)",
+  "band": "|calibrated label, side to move| > 300 cp",
+  "distinct": "placement + side to move, direct or colour-mirrored; first occurrence kept"
+ },
+ "counts": {
+  "source": 302540,
+  "malformed": 0,
+  "endgame_le10": 113264,
+  "calibrated_abs_gt300": 37615,
+  "distinct": 37613
+ },
+ "pool_sha256": "4eb714d226e5130f1c0fc611ccb9b68a25924ab8ef6bde3d7d2a7c205b540b8e"
+}

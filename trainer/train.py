@@ -228,6 +228,9 @@ def main_stream(args, dev):
                     np.random.set_state(extra["rng"]["numpy"])
                     torch.set_rng_state(extra["rng"]["torch"].cpu())
             plan = extra.get("plan")
+            if (plan or {}).get("fixed_steps", 0) != args.total_steps:
+                raise SystemExit(f"{side} was saved with --total-steps {(plan or {}).get('fixed_steps', 0)}; "
+                                 "resume it with the same value")
             print(f"resumed from {args.resume} at step {done:,} epoch {resume_epoch} chunk {resume_chunk} "
                   f"with optimizer state", flush=True)
         else:
@@ -248,6 +251,17 @@ def main_stream(args, dev):
     first = pool.submit(load, probe_chunks[probe_at]) if probe_chunks else None
 
     step_limit = None
+    if args.total_steps:
+        need, epochs = 0, 0
+        while need < args.total_steps:
+            epochs += 1
+            got = steps_in(chunks_at(epochs))
+            if not got:
+                raise SystemExit("no training positions for --total-steps")
+            need += got
+        args.epochs = epochs
+        step_limit = args.total_steps
+        print(f"fixed plan: {args.total_steps:,} steps over {epochs} epoch(s)", flush=True)
     if args.time_budget:
         model.train()
         cu, ct, cy = first.result()
@@ -303,7 +317,8 @@ def main_stream(args, dev):
             "progress": {"epoch": int(next_epoch), "step": int(step), "chunk": int(chunk), "intra": int(intra),
                          "train_loss": float(loss_value), "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
             "plan": {"total_steps": int(total_steps), "warmup": int(warmup), "epochs": int(args.epochs),
-                     "batch": int(args.batch), "lr": float(args.lr), "hidden": int(args.hidden)},
+                     "batch": int(args.batch), "lr": float(args.lr), "hidden": int(args.hidden),
+                     **({"fixed_steps": int(args.total_steps)} if args.total_steps else {})},
             "rng": {"numpy": np.random.get_state(), "torch": torch.get_rng_state()},
         })
         json.dump({"epoch": int(epoch_label), "step": int(step), "train_loss": float(loss_value),
@@ -354,6 +369,9 @@ def main_stream(args, dev):
                 running += loss.item()
                 steps += 1
                 done += 1
+                if done in args.snapshot_steps:
+                    save_atomic(f"{args.out.rsplit('.', 1)[0]}.s{done}.pt", model.state_dict())
+                    print(f"snapshot step {done:,}", flush=True)
                 if args.save_steps and done % args.save_steps == 0:
                     checkpoint(done, epoch, running / max(1, steps), c, i + 1, epoch)
                     print(f"checkpoint step {done:,} at {time.time() - start:.0f}s", flush=True)
@@ -375,6 +393,8 @@ def main_stream(args, dev):
             print(f"training stopped after {done:,} steps", flush=True)
             break
     pool.shutdown()
+    if args.total_steps and done < args.total_steps and not args.stop_after:
+        raise SystemExit(f"training ended after {done:,} of the {args.total_steps:,} planned steps")
     q = quantize(model)
     with torch.no_grad():
         for fen in CHECK_FENS:
@@ -382,6 +402,13 @@ def main_stream(args, dev):
             pad = lambda f: torch.tensor([f + [PAD] * (32 - len(f))], device=dev)
             raw = float(model(pad(u), pad(t))[0]) * SCALE
             print(f"check: quantized {quantized_eval(q, fen):6d}  float {raw:8.1f}  {fen}", flush=True)
+
+def step_list(text):
+    steps = sorted({int(s) for s in text.split(",") if s.strip()})
+    if any(s <= 0 for s in steps):
+        raise ValueError(text)
+    return steps
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -403,7 +430,21 @@ def main():
                    help="stop after N total steps without changing the LR plan (used by the recovery test)")
     p.add_argument("--stream", type=int, default=0, metavar="N",
                    help="train from disk in shuffled chunks of about N positions (for data that does not fit in memory)")
+    p.add_argument("--total-steps", type=int, default=0, metavar="N",
+                   help="train exactly N steps: the LR schedule spans N steps and training stops at N, whatever the "
+                        "data size or --epochs (--stream only; not with --time-budget)")
+    p.add_argument("--snapshot-steps", type=step_list, default="", metavar="A,B,...",
+                   help="also keep the weights at these steps as OUT.sSTEP.pt, separate from the rolling checkpoint "
+                        "(--stream only)")
     args = p.parse_args()
+    if args.total_steps < 0:
+        p.error("--total-steps must not be negative")
+    if args.total_steps and args.time_budget:
+        p.error("--total-steps and --time-budget cannot be combined")
+    if (args.total_steps or args.snapshot_steps) and not args.stream:
+        p.error("--total-steps and --snapshot-steps need --stream")
+    if args.total_steps and args.snapshot_steps and args.snapshot_steps[-1] > args.total_steps:
+        p.error("--snapshot-steps must not exceed --total-steps")
 
     torch.manual_seed(0)
     dev = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else
