@@ -36,6 +36,7 @@ contains() {
 }
 
 DATASETS=(
+    markthegamer108/nexarch-ab-B-pt
     markthegamer108/nexarch-graded-g3
     markthegamer108/nexarch-t80-2024-01-jan
     markthegamer108/nexarch-t80-2024-02-feb
@@ -80,7 +81,7 @@ say "Config: hidden=$HIDDEN epochs=$EPOCHS budget=${BUDGET}min lr=$LR batch=$BAT
 push_kernel "$NAME" 40 .venv/bin/python kaggle/job.py --name "$NAME" --gpu \
     --source markthegamer108/nexarch-confirm-g4 \
     "${DS_ARGS[@]}" \
-    --cmd "G5_HIDDEN=$HIDDEN G5_EPOCHS=$EPOCHS G5_BUDGET=$BUDGET G5_LR=$LR G5_BATCH=$BATCH G5_STREAM=$STREAM G5_OUT_NAME=g5-weekly bash kaggle/train-g5-master.sh {out} {cpus}" \
+    --cmd "RESUME=\$(find /kaggle/input -name ab-B.pt -print -quit); [ -n \"\$RESUME\" ] || { echo 'ERROR: ab-B.pt warm start not mounted'; exit 1; }; G5_RESUME=\$RESUME G5_HIDDEN=$HIDDEN G5_EPOCHS=$EPOCHS G5_BUDGET=$BUDGET G5_LR=$LR G5_BATCH=$BATCH G5_STREAM=$STREAM G5_OUT_NAME=g5-weekly bash kaggle/train-g5-master.sh {out} {cpus}" \
     --push || { say "Failed to launch $NAME"; exit 1; }
 
 bash kaggle/ensure-kernel.sh "$NAME"
