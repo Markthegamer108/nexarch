@@ -16,6 +16,7 @@ mkdir -p kaggle-out data/binpacks
 . kaggle/lib.sh
 TOOL=$HOME/.cache/nexarch-binpack/build/binpack2nexarch
 SRC=$HOME/.cache/nexarch-binpack/sf/$NAME.binpack
+mkdir -p "$(dirname "$SRC")"
 OUT=data/binpacks/$NAME.bin
 MAN=data/binpacks/$NAME.manifest.json
 URL=https://huggingface.co/datasets/official-stockfish/master-binpacks/resolve/main/$NAME.binpack
@@ -89,18 +90,18 @@ print(json.dumps(manifest))
 PY
 [ -s "$MAN" ] || { say "MANIFEST FAILED"; exit 1; }
 SHA=$( .venv/bin/python -c "import json; print(json.load(open('$MAN'))['sha256'])" )
-.venv/bin/hf upload mark43233/nexarch-binpacks "$OUT" "binpacks/$NAME.bin" --repo-type dataset >> "$LOG" 2>&1 \
+.venv/bin/hf upload markthegamer108/nexarch-binpacks "$OUT" "binpacks/$NAME.bin" --repo-type dataset >> "$LOG" 2>&1 \
   || { say "HF UPLOAD FAILED"; exit 1; }
-.venv/bin/hf upload mark43233/nexarch-binpacks "$MAN" "binpacks/$NAME.manifest.json" --repo-type dataset >> "$LOG" 2>&1 \
+.venv/bin/hf upload markthegamer108/nexarch-binpacks "$MAN" "binpacks/$NAME.manifest.json" --repo-type dataset >> "$LOG" 2>&1 \
   || say "manifest upload failed (continuing)"
 REMOTE=$( .venv/bin/python - <<PY
 from huggingface_hub import HfApi
-info = HfApi().dataset_info('mark43233/nexarch-binpacks', files_metadata=True)
+info = HfApi().dataset_info('markthegamer108/nexarch-binpacks', files_metadata=True)
 print(next((s.size for s in info.siblings if s.rfilename == 'binpacks/$NAME.bin'), 0))
 PY
 )
 [ "$REMOTE" = "$BYTES" ] || { say "VERIFY FAILED: remote $REMOTE != local $BYTES"; exit 1; }
-say "verified: https://huggingface.co/datasets/mark43233/nexarch-binpacks/binpacks/$NAME.bin, $N positions, sha256 $SHA"
+say "verified: https://huggingface.co/datasets/markthegamer108/nexarch-binpacks/binpacks/$NAME.bin, $N positions, sha256 $SHA"
 if [ "${KEEP:-0}" != 1 ]; then
   rm -f "$OUT" "$SRC"
   say "cleaned local copies of $NAME"
