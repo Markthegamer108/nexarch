@@ -7,6 +7,7 @@ engine/*.obj
 __pycache__/
 *.pyc
 .venv/
+.venv
 
 data/
 *.bin

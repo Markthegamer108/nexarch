@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."
 NAME=${1:?binpack name without .binpack}
 FILTER=${2:-0}
 MAXP=${3:-0}
+EVERY=${EVERY:-1}
 LOG=kaggle-out/convert-binpack-$NAME.log
 exec 9>"kaggle-out/.convert-binpack-$NAME.lock"
 flock -n 9 || { echo "$NAME is already being converted" >> "$LOG"; exit 1; }
@@ -35,8 +36,8 @@ if [ "$MAXP" -le 0 ]; then
   MAXP=$(( (FREE - 20 * 1024 * 1024 * 1024) / 32 ))
 fi
 [ "$MAXP" -gt 0 ] || { say "not enough disk for another binpack"; exit 1; }
-say "converting up to $MAXP positions, filter=$FILTER"
-"$TOOL" "$SRC" "$OUT" max="$MAXP" filter="$FILTER" >> "$LOG" 2>&1 || { say "CONVERSION FAILED"; exit 1; }
+say "converting up to $MAXP positions, filter=$FILTER every=$EVERY"
+"$TOOL" "$SRC" "$OUT" max="$MAXP" filter="$FILTER" every="$EVERY" >> "$LOG" 2>&1 || { say "CONVERSION FAILED"; exit 1; }
 BYTES=$(stat -c %s "$OUT")
 N=$(( BYTES / 32 ))
 if [ $((BYTES % 32)) -ne 0 ]; then
@@ -74,6 +75,7 @@ manifest = {
     'bytes': p.stat().st_size,
     'sha256': h.hexdigest(),
     'filter': int('$FILTER'),
+    'every': int('$EVERY'),
     'max': int('$MAXP'),
     'capped': (p.stat().st_size // 32) >= int('$MAXP'),
     'converter': 'tools/binpack/binpack2nexarch.cpp',
