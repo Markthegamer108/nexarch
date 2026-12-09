@@ -1,6 +1,6 @@
 # Roadmap
 
-Nexarch is MIT licensed. Everything in this repository that was written for Nexarch is
+Trident is MIT licensed. Everything in this repository that was written for Trident is
 copyright (c) 2026 Mark Ivanovskyy and released under the MIT license in [LICENSE](LICENSE).
 Third-party engines, datasets, opening books and tools keep their own licenses; see
 [CREDITS.md](CREDITS.md).
@@ -50,7 +50,7 @@ Both builds speak UCI, so they work in Cute Chess and other standard chess GUIs.
 - A chess-themed installer for Windows, macOS and Linux with an optional desktop
   shortcut, an uninstall entry in the system's normal place, and a clear license page.
 - The installer offers anonymous game collection, **off by default**. When enabled it
-  sends only games played against Nexarch, with no account name, email or hardware ID.
+  sends only games played against Trident, with no account name, email or hardware ID.
   The setting can be changed later and the collected data is described in the GUI.
 - A credits screen in the GUI and a credits section on GitHub, covering every engine,
   network, dataset, book, library and free compute provider.
@@ -61,7 +61,7 @@ A public Kaggle notebook that anyone can open and run:
 
 1. installs the engine and the GUI dependencies;
 2. downloads the released network;
-3. explains how to play against Nexarch in the notebook and in a normal GUI;
+3. explains how to play against Trident in the notebook and in a normal GUI;
 4. shows how to run a short match and read the result;
 5. links to the CPU and GPU builds, the installer and the credits.
 

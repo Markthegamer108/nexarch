@@ -1,0 +1,85 @@
+# Audit queue: search fixes (fixed-node screens)
+
+Source binary: `engine/nexarch-audit1` (sha256 `339f24ce…`), Gen 4 net. Base side always runs the
+same binary with default options, so each screen isolates one change.
+
+## Why fixed nodes
+
+Any change that shrinks the tree looks worse at fixed depth. Fixed nodes gives every variant the
+same amount of search and lets a more selective tree convert into depth. This is the protocol the
+independent audit recommended; it supersedes the earlier fixed-depth screens.
+
+## Screens
+
+300 fixed pairs, 100,000 nodes/move, UHO-8mvs, concurrency 6, fresh seed per screen.
+
+### ce-off result
+
+300 fixed-node pairs at 100k nodes/move: **+16.2 Elo (95% +0.1..+32.4)**, pentanomial
+`[4,65,141,79,11]`. Candidate mean depth **15.59 vs 14.41 (+1.19 ply)** at equal nodes, and
+slightly faster per move (97.1 vs 99.0 ms). The earlier −50 Elo at fixed depth was an artifact of
+that protocol: at equal nominal depth, removing check extensions searches shallower in forcing
+lines, but at equal nodes it converts the 50% smaller tree into more than a ply.
+
+The CI just excludes zero and the effect is below the +20 bar, but the mechanism is strong, the
+depth gain is large, and Stockfish master has no check extension. This is the first candidate sent
+to a 10+0.1 confirmation: exact-LLR SPRT [0,10], up to 1,500 pairs, seed 20261228.
+
+| screen | candidate option | bench nodes at depth 12 | vs base | status |
+|---|---|---:|---:|---|
+| ce-mode1 | `CheckExtensionMode=1` (SEE-safe checks only) | 536,368 | −34% | **+6.9** (−10.1..+24.0), 300 pairs |
+| ttpv-minus | `TtPvSign=-1` | 1,298,558 | +59% | **+5.8** (−10.3..+21.9), 300 pairs |
+| ce-off | `CheckExtension=false` | 410,341 | −50% | **+16.2** (+0.1..+32.4), 300 pairs; confirming at 10+0.1 |
+| low-material | `LowMaterialGuard=true` (audit2) | 845,461 | +3.8% | queued |
+
+### ce-mode1 result
+
+300 fixed-node pairs at 100k nodes/move: **+6.9 Elo (95% −10.1..+24.0)**, pentanomial
+`[9,69,134,77,11]`. Candidate mean depth 14.46 vs base 14.27 (+0.19 ply) at equal nodes
+(70.1k vs 70.0k reported). The point estimate is positive and the mechanism is sound (unsafe
+checks no longer extend), but the CI includes zero and the effect is below the +20 bar. Not
+promoted on its own; it is the first component of a combined candidate.
+
+Defaults reproduce the old tree exactly (814,426), so the ProbCut extension-flag fix is inert in
+mode 0.
+
+## After Gen 5 was promoted
+
+Search results measured on Gen 4 need confirming on Gen 5, because pruning and extension decisions depend
+on the evaluation they work with.
+
+- `sprt-bundle-on-g5/`: `CheckExtension=false` + `TtPvSign=-1` vs defaults, both on `trident-g5.nnue`,
+  10+0.1, exact-LLR SPRT [0, 10], seed 20261237, binary `engine/nexarch-audit2` (sha256 `f855dfcb…`). The
+  Gen 4 run (`confirm-bundle/`) was paused at 128 pairs at +15.9 Elo (−9.8..+41.8) and is superseded.
+  **Result: H1 accepted after 184 pairs, +33.1 Elo (+14.0..+52.5)**, LLR 3.008, pentanomial
+  `[0,32,92,53,7]` (no pair lost twice), zero time forfeits, depth 16.90 vs 16.68 at equal time. Early
+  stopping inflates the point estimate; +15..+30 is the likely true gain. **Promoted**: both are the defaults
+  now (`search.h`/`uci.cpp`). `bench 12` with Gen 5: 643,392 nodes (was 868,620; setting
+  `CheckExtension=true TtPvSign=1` reproduces 868,620 exactly).
+- **Tuning build**: the 19 hand-set search constants now live in `TuneParams` (`search.h`), with the tested
+  values as defaults; a `-DTRIDENT_TUNE` build exposes them as `T_*` UCI options for SPSA. The release build
+  shows none of them, and its defaults reproduce the tested trees exactly.
+- **Correction history by non-pawn pieces** (audit item C4): each colour's non-pawn pieces (king included)
+  get their own Zobrist key (`Position::nonpawn_key`), and two extra correction tables per side to move
+  learn the same search-vs-static residual as the pawn table. `CorrectionMode=1` averages them with the
+  pawn table (pawn weight 2). Mode 0 is unchanged: `bench 12` gives Gen 5's 868,620 nodes; mode 1 gives
+  726,793 (−16%). Perft suite passes. Screen: `screen-corrhist-g5/`, fixed 100k nodes, 300 pairs, seed
+  20261238, binary `engine/trident-corr-pinned`: **−0.6 Elo (−16.8..+15.7)**, pentanomial `[9,68,146,69,8]`,
+  depth 14.72 vs 14.57 at equal nodes. Neutral; it stays off by default (a weight for later tuning).
+
+## Decision rule
+
+- A screen must be clearly positive (> +20 Elo point estimate) to earn a 10+0.1 confirmation.
+- Confirmations use the exact-LLR SPRT with [0, 10] bounds, paired UHO games, concurrency 4, and
+  must have zero time forfeits. A +8 Elo effect needs thousands of pairs, so only large screen
+  effects are worth confirming.
+- Do not promote on a point estimate inside the noise band; the audit showed the old fixed-length
+  tests were badly underpowered.
+
+## Notes
+
+- `LowMaterialGuard` (skip LMP/futility/history pruning when the mover has only pawns and king) is
+  implemented in the source but not in `nexarch-audit1`; it gets its own build and screen.
+- `ProbCut` now sets `frame(ply+1).extend_check`; without it, mode 1 could read a stale flag.
+- The host mixes P-cores and E-cores; fixed-node screening is deterministic, so contention changes
+  wall time only. Timed confirmations keep the existing concurrency-4 protocol used by the anchor.

@@ -21,14 +21,15 @@ bool TT::probe(u64 key, TTData& out) const {
     out.move = e.move;
     out.score = e.score;
     out.eval = e.eval;
-    out.depth = e.depth;
+    out.depth = e.depth_pv & 0x7F;
     out.bound = e.gen_bound & 3;
+    out.ttPv = e.depth_pv >> 7;
     return true;
   }
   return false;
 }
 
-void TT::store(u64 key, Move move, int score, int eval, int depth, int bound) {
+void TT::store(u64 key, Move move, int score, int eval, int depth, int bound, bool ttPv) {
   Cluster& cluster = clusters_[index(key)];
   const u16 key16 = u16(key);
   Entry* target = &cluster.entries[0];
@@ -41,13 +42,13 @@ void TT::store(u64 key, Move move, int score, int eval, int depth, int bound) {
   }
   if (target->key16 == key16) {
     if (move == NO_MOVE) move = target->move;
-    if (bound != BOUND_EXACT && depth + 3 < target->depth && (target->gen_bound & 0xFC) == generation_) return;
+    if (bound != BOUND_EXACT && depth + 3 < (target->depth_pv & 0x7F) && (target->gen_bound & 0xFC) == generation_) return;
   }
   target->key16 = key16;
   target->move = move;
   target->score = i16(score);
   target->eval = i16(eval);
-  target->depth = u8(std::clamp(depth, 0, 255));
+  target->depth_pv = u8(std::clamp(depth, 0, 127) | (ttPv ? 0x80 : 0));
   target->gen_bound = u8(generation_ | bound);
 }
 

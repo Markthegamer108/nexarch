@@ -1,0 +1,256 @@
+{
+ "set": "ondist-g4games",
+ "nets": [
+  {
+   "name": "g4",
+   "features": "NXNN v1",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.524,
+   "mse_at_best_k": 0.033778,
+   "mse_at_k1": 0.050796,
+   "spearman_vs_sf_cp": 0.8922,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.038314,
+     "best_k": 3.624
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.041106,
+     "best_k": 2.7
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.019577,
+     "best_k": 1.828
+    }
+   }
+  },
+  {
+   "name": "g4-biasfix",
+   "features": "NXNN v1",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.513,
+   "mse_at_best_k": 0.033989,
+   "mse_at_k1": 0.050871,
+   "spearman_vs_sf_cp": 0.8922,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.038623,
+     "best_k": 3.571
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.041375,
+     "best_k": 2.695
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.01964,
+     "best_k": 1.826
+    }
+   },
+   "mse_minus_ref": 0.0002108,
+   "mse_minus_ref_95": [
+    0.0001497,
+    0.000272
+   ]
+  },
+  {
+   "name": "g4-tempo10",
+   "features": "NXNN v1",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.486,
+   "mse_at_best_k": 0.034463,
+   "mse_at_k1": 0.051016,
+   "spearman_vs_sf_cp": 0.8922,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.039431,
+     "best_k": 3.481
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.041932,
+     "best_k": 2.677
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.019795,
+     "best_k": 1.818
+    }
+   },
+   "mse_minus_ref": 0.0006853,
+   "mse_minus_ref_95": [
+    0.0005678,
+    0.0008028
+   ]
+  },
+  {
+   "name": "g4-tempo20",
+   "features": "NXNN v1",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.444,
+   "mse_at_best_k": 0.035193,
+   "mse_at_k1": 0.051231,
+   "spearman_vs_sf_cp": 0.8922,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.040698,
+     "best_k": 3.351
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.042777,
+     "best_k": 2.645
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.020039,
+     "best_k": 1.804
+    }
+   },
+   "mse_minus_ref": 0.0014149,
+   "mse_minus_ref_95": [
+    0.0012416,
+    0.0015881
+   ]
+  },
+  {
+   "name": "g5a-h2048",
+   "features": "NXNN v1",
+   "hidden": 2048,
+   "positions": 25000,
+   "best_k": 2.451,
+   "mse_at_best_k": 0.028538,
+   "mse_at_k1": 0.045164,
+   "spearman_vs_sf_cp": 0.9165,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.033495,
+     "best_k": 3.259
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.033968,
+     "best_k": 2.604
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.017121,
+     "best_k": 1.799
+    }
+   },
+   "mse_minus_ref": -0.0052394,
+   "mse_minus_ref_95": [
+    -0.0056545,
+    -0.0048244
+   ]
+  },
+  {
+   "name": "v2-h1024",
+   "features": "NXNN v2, 16 input buckets mirrored, 8 output buckets",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.448,
+   "mse_at_best_k": 0.028356,
+   "mse_at_k1": 0.044686,
+   "spearman_vs_sf_cp": 0.9146,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.034987,
+     "best_k": 3.265
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.034298,
+     "best_k": 2.533
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.015183,
+     "best_k": 1.876
+    }
+   },
+   "mse_minus_ref": -0.0054217,
+   "mse_minus_ref_95": [
+    -0.0058811,
+    -0.0049622
+   ]
+  },
+  {
+   "name": "v2-h1024-scaled",
+   "features": "NXNN v2, 16 input buckets mirrored, 8 output buckets",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.567,
+   "mse_at_best_k": 0.028164,
+   "mse_at_k1": 0.04599,
+   "spearman_vs_sf_cp": 0.9146,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.034158,
+     "best_k": 3.486
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.034243,
+     "best_k": 2.638
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.01513,
+     "best_k": 1.962
+    }
+   },
+   "mse_minus_ref": -0.0056139,
+   "mse_minus_ref_95": [
+    -0.0060736,
+    -0.0051543
+   ]
+  },
+  {
+   "name": "v2-h4096",
+   "features": "NXNN v2, 16 input buckets mirrored, 8 output buckets",
+   "hidden": 4096,
+   "positions": 25000,
+   "best_k": 2.451,
+   "mse_at_best_k": 0.025943,
+   "mse_at_k1": 0.042663,
+   "spearman_vs_sf_cp": 0.9225,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.0309,
+     "best_k": 3.155
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.03174,
+     "best_k": 2.506
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.013941,
+     "best_k": 1.912
+    }
+   },
+   "mse_minus_ref": -0.0078347,
+   "mse_minus_ref_95": [
+    -0.0083645,
+    -0.0073048
+   ]
+  }
+ ]
+}

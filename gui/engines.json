@@ -1,22 +1,30 @@
 [
   {
-    "name": "Nexarch CPU",
-    "command": "../engine/nexarch",
+    "name": "Trident CPU",
+    "command": "../engine/trident",
     "workingDirectory": "..",
     "protocol": "uci",
     "options": [
-      {"name": "EvalFile", "value": "nets/nexarch-g4.nnue"},
+      {"name": "EvalFile", "value": "nets/trident-g5.nnue"},
+      {"name": "GambitBook", "value": "books/gambits-cc0.book"},
+      {"name": "Gambits", "value": true},
+      {"name": "GambitAggression", "value": 70},
+      {"name": "GambitVariety", "value": 60},
       {"name": "Threads", "value": 1},
       {"name": "Hash", "value": 64}
     ]
   },
   {
-    "name": "Nexarch GPU",
-    "command": "../engine/nexarch-gpu",
+    "name": "Trident GPU",
+    "command": "../engine/trident-gpu",
     "workingDirectory": "..",
     "protocol": "uci",
     "options": [
-      {"name": "EvalFile", "value": "nets/nexarch-g4.nnue"},
+      {"name": "EvalFile", "value": "nets/trident-g5.nnue"},
+      {"name": "GambitBook", "value": "books/gambits-cc0.book"},
+      {"name": "Gambits", "value": true},
+      {"name": "GambitAggression", "value": 70},
+      {"name": "GambitVariety", "value": 60},
       {"name": "UseGPU", "value": true},
       {"name": "Threads", "value": 1},
       {"name": "Hash", "value": 64}

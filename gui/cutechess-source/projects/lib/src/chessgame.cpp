@@ -341,6 +341,18 @@ void ChessGame::onResignation(const Chess::Result& result)
 	stop();
 }
 
+void ChessGame::onServerResult(const Chess::Result& result)
+{
+	// Online games are authoritative on the server: a flag fall, a draw or an
+	// abandonment can end the game while nothing is happening locally.
+	if (m_finished || result.isNone())
+		return;
+
+	m_result = result;
+
+	stop();
+}
+
 void ChessGame::onResultClaim(const Chess::Result& result)
 {
 	if (m_finished)

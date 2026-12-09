@@ -1,0 +1,24 @@
+# Trident Lichess bot on the OCI micro (1 GB RAM, 2 vCPU): one game at a time, day and night.
+#   logs:  journalctl --user -u trident-bot -f        games: ~/trident/bot/games/
+[Unit]
+Description=Trident - Lichess bot (OCI)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=/home/ubuntu/trident/bot
+ExecStart=/home/ubuntu/trident/bot/.venv/bin/python -u -m trident_bot run
+Restart=always
+RestartSec=30
+# 2 = bad token / not a BOT / no engine: restarting would not help
+RestartPreventExitStatus=2
+TimeoutStopSec=30
+Environment=PYTHONUNBUFFERED=1
+# Shares the box with docker/node: keep the bot polite and bounded.
+MemoryHigh=300M
+MemoryMax=450M
+Nice=5
+
+[Install]
+WantedBy=default.target

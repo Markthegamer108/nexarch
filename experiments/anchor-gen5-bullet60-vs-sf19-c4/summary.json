@@ -1,0 +1,50 @@
+{
+  "pairs": 40,
+  "games": 80,
+  "pentanomial": [
+    6,
+    30,
+    4,
+    0,
+    0
+  ],
+  "elo": -202.63049362317523,
+  "elo_95": [
+    -241.95943280202758,
+    -167.4937828642755
+  ],
+  "llr_method": "approx",
+  "llr": -10.033471037253415,
+  "llr_approx": -10.033471037253415,
+  "llr_exact": 0.0,
+  "llr_bounds": [
+    -2.9444389791664403,
+    2.9444389791664403
+  ],
+  "decision": "fixed-length run (no SPRT stopping)",
+  "terminations": {
+    "adjudication: draw": 18,
+    "insufficient_material": 3,
+    "threefold_repetition": 17,
+    "adjudication: both engines agree white wins": 36,
+    "adjudication: both engines agree black wins": 6
+  },
+  "per_engine": {
+    "cand": {
+      "moves": 4316,
+      "mean_ms_per_move": 940.254170528267,
+      "mean_depth": 19.908248378127897,
+      "mean_nodes": 1183861.2562557925
+    },
+    "base": {
+      "moves": 4329,
+      "mean_ms_per_move": 843.8001848001848,
+      "mean_depth": 25.526218526218525,
+      "mean_nodes": 674360.1118041119
+    }
+  },
+  "time_forfeits": {
+    "base": 0,
+    "cand": 0
+  }
+}

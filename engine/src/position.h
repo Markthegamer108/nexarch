@@ -31,8 +31,11 @@ struct Position {
   u64 all;
   u8 board[64];
   int stm, castling, ep, halfmove, fullmove;
+  int castle_rook[4];  // rook squares for castling bits 1,2,4,8 (K,Q,k,q)
+  bool chess960;
   u64 key;
   u64 pawn_key;
+  u64 nonpawn_key[2];  // each colour's pieces other than pawns (king included), for correction history
   DirtyPieces dirty;
 
   static Position startpos();
@@ -60,6 +63,8 @@ struct Position {
 };
 
 void init_zobrist();
+void set_chess960(bool on);
+bool chess960_enabled();
 std::string square_name(int sq);
 std::string move_to_uci(Move m);
 Move parse_uci_move(const Position& pos, const std::string& text);

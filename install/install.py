@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Nexarch installer: engine, network, GUI, shortcut and uninstall entry."""
+"""Trident installer: engine, network, GUI, shortcut and uninstall entry."""
 import argparse
 import json
 import os
@@ -12,7 +12,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-APP = "Nexarch"
+APP = "Trident"
 TELEMETRY_URL = "http://158.180.55.245:8090/collect"
 BANNER = r"""
       /\        N E X A R C H
@@ -48,7 +48,7 @@ def default_prefix():
         return Path(base) / APP
     if sys.platform == "darwin":
         return home / "Applications" / APP
-    return home / ".local" / "share" / "nexarch"
+    return home / ".local" / "share" / "trident"
 
 
 def find_engine(root, name):
@@ -67,9 +67,11 @@ def cpu_supports_avx2():
 
 
 def choose_cpu_engine(root):
-    avx2 = find_engine(root, "nexarch-cpu-avx2") or find_engine(root, "nexarch-cpu")
-    base = find_engine(root, "nexarch-cpu") or find_engine(root, "nexarch")
-    if avx2 and (avx2.name.endswith("avx2") and cpu_supports_avx2()):
+    # Trident binaries first; the old nexarch-* names are still accepted for older builds.
+    avx2 = find_engine(root, "trident-cpu-avx2") or find_engine(root, "nexarch-cpu-avx2")
+    base = (find_engine(root, "trident-cpu") or find_engine(root, "trident")
+            or find_engine(root, "nexarch-cpu") or find_engine(root, "nexarch"))
+    if avx2 and cpu_supports_avx2():
         return avx2
     return base or avx2
 
@@ -105,27 +107,35 @@ def install_engines(root, prefix, net):
     entries = []
     cpu_name = (engine_dir / cpu.name).name
     entries.append({
-        "name": "Nexarch CPU",
+        "name": "Trident CPU",
         "command": str(engine_dir / cpu_name),
         "workingDirectory": str(prefix),
         "protocol": "uci",
         "options": [
             {"name": "EvalFile", "value": str(prefix / "nets" / net.name)},
+            {"name": "GambitBook", "value": str(prefix / "books" / "gambits-cc0.book")},
+            {"name": "Gambits", "value": True},
+            {"name": "GambitAggression", "value": 70},
+            {"name": "GambitVariety", "value": 60},
             {"name": "Threads", "value": 1},
             {"name": "Hash", "value": 64},
         ],
     })
-    gpu = find_engine(root, "nexarch-gpu")
+    gpu = find_engine(root, "trident-gpu") or find_engine(root, "nexarch-gpu")
     if gpu:
         gpu_name = gpu.name + (".exe" if os.name == "nt" and not gpu.name.endswith(".exe") else "")
         shutil.copy2(gpu, engine_dir / gpu_name)
         entries.append({
-            "name": "Nexarch GPU (experimental)",
+            "name": "Trident GPU (experimental)",
             "command": str(engine_dir / gpu_name),
             "workingDirectory": str(prefix),
             "protocol": "uci",
             "options": [
                 {"name": "EvalFile", "value": str(prefix / "nets" / net.name)},
+                {"name": "GambitBook", "value": str(prefix / "books" / "gambits-cc0.book")},
+                {"name": "Gambits", "value": True},
+                {"name": "GambitAggression", "value": 70},
+                {"name": "GambitVariety", "value": 60},
                 {"name": "UseGPU", "value": True},
                 {"name": "Threads", "value": 1},
                 {"name": "Hash", "value": 64},
@@ -138,10 +148,17 @@ def install_files(root, prefix, net):
     prefix.mkdir(parents=True, exist_ok=True)
     (prefix / "nets").mkdir(parents=True, exist_ok=True)
     shutil.copy2(net, prefix / "nets" / net.name)
+    book = root / "books" / "gambits-cc0.book"
+    if book.is_file():
+        (prefix / "books").mkdir(parents=True, exist_ok=True)
+        for suffix in (".book", ".names", ".epd"):
+            src = root / "books" / ("gambits-cc0" + suffix)
+            if src.is_file():
+                shutil.copy2(src, prefix / "books" / src.name)
     entries = install_engines(root, prefix, net)
     arena = root / "gui" / "arena"
     if not arena.is_dir():
-        raise SystemExit("The Cute Chess - Nexarch Remake build is missing from gui/arena.")
+        raise SystemExit("The Cute Chess - Trident Remake build is missing from gui/arena.")
     copy_tree(arena, prefix / "gui" / "arena")
     for name in ("COPYING", "AUTHORS", "README.md"):
         src = root / "gui" / "cutechess" / name
@@ -208,17 +225,17 @@ def install_cutechess(prefix):
     (config / "engines.json").write_text(json.dumps(entries, indent=1) + "\n")
     gui = prefix / "gui"
     if os.name == "nt":
-        launcher = gui / "nexarch-cutechess.bat"
+        launcher = gui / "trident-cutechess.bat"
         rel = os.path.relpath(src, gui)
         write_text(launcher, "@echo off\r\n"
                              "set APPDATA=%~dp0..\\config\r\n"
                              f'start "" "%~dp0{rel}" %*\r\n')
     elif sys.platform == "darwin":
-        launcher = gui / "nexarch-cutechess.command"
+        launcher = gui / "trident-cutechess.command"
         write_text(launcher, "#!/bin/sh\n"
                              f'open "{src}"\n', mode=0o755)
     else:
-        launcher = gui / "nexarch-cutechess"
+        launcher = gui / "trident-cutechess"
         rel = os.path.relpath(src, gui)
         extra = ""
         if (gui / "arena" / "lib").is_dir():
@@ -241,8 +258,8 @@ def install_desktop_entry(prefix, web_launcher, cc_launcher, shortcut):
     icon = prefix / "gui" / "assets" / "cutechess" / "cutechess_32x32.png"
     if not icon.exists():
         icon = prefix / "gui" / "pieces" / "nlt45.svg"
-    entries = [("nexarch.desktop", "Cute Chess - Nexarch Remake",
-                "Play chess against the Nexarch engine", primary)]
+    entries = [("trident.desktop", "Cute Chess - Trident Remake",
+                "Play chess against the Trident engine", primary)]
     for name, title, comment, exec_path in entries:
         write_text(applications / name, f"""[Desktop Entry]
 Type=Application
@@ -254,12 +271,12 @@ Icon="{icon}"
 Terminal=false
 Categories=Game;BoardGame;
 """)
-    uninstall = applications / "nexarch-uninstall.desktop"
+    uninstall = applications / "trident-uninstall.desktop"
     write_text(uninstall, f"""[Desktop Entry]
 Type=Application
 Version=1.0
-Name=Uninstall Nexarch
-Comment=Remove Nexarch from this computer
+Name=Uninstall Trident
+Comment=Remove Trident from this computer
 Exec=python3 "{prefix / 'install' / 'uninstall.py'}" --prefix "{prefix}"
 Icon="{icon}"
 Terminal=true
@@ -284,7 +301,7 @@ def install_windows_shortcuts(prefix, web_launcher, cc_launcher, shortcut):
         desktop = Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Desktop"
         start = Path(os.environ.get("APPDATA", str(Path.home()))) / "Microsoft" / "Windows" / "Start Menu" / "Programs"
         icon = prefix / "gui" / "assets" / "cutechess" / "cutechess_win.ico"
-        targets = [("Cute Chess - Nexarch Remake.lnk", cc_launcher or web_launcher)]
+        targets = [("Cute Chess - Trident Remake.lnk", cc_launcher or web_launcher)]
         for folder in (desktop, start):
             if not folder.is_dir():
                 continue
@@ -298,9 +315,9 @@ def install_windows_shortcuts(prefix, web_launcher, cc_launcher, shortcut):
                       "$s.Save()")
                 subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=False,
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Nexarch"
+    key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Trident"
     with winreg.CreateKey(winreg.HKEY_CURRENT_USER, key) as k:
-        winreg.SetValueEx(k, "DisplayName", 0, winreg.REG_SZ, "Nexarch")
+        winreg.SetValueEx(k, "DisplayName", 0, winreg.REG_SZ, "Trident")
         winreg.SetValueEx(k, "DisplayVersion", 0, winreg.REG_SZ, "0.5")
         winreg.SetValueEx(k, "Publisher", 0, winreg.REG_SZ, "Mark Ivanovskyy")
         winreg.SetValueEx(k, "InstallLocation", 0, winreg.REG_SZ, str(prefix))
@@ -311,26 +328,26 @@ def install_windows_shortcuts(prefix, web_launcher, cc_launcher, shortcut):
 
 
 def install_macos_app(prefix, launcher, shortcut):
-    write_text(prefix / "Uninstall Nexarch.command",
+    write_text(prefix / "Uninstall Trident.command",
                "#!/bin/sh\n"
                f'exec "{sys.executable}" "{prefix / "install" / "uninstall.py"}" --prefix "{prefix}"\n',
                mode=0o755)
     if not shortcut:
         return
-    app = Path.home() / "Applications" / "Cute Chess - Nexarch Remake.app"
+    app = Path.home() / "Applications" / "Cute Chess - Trident Remake.app"
     (app / "Contents" / "MacOS").mkdir(parents=True, exist_ok=True)
     (app / "Contents" / "Info.plist").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleName</key><string>Cute Chess - Nexarch Remake</string>
-<key>CFBundleDisplayName</key><string>Cute Chess - Nexarch Remake</string>
-<key>CFBundleExecutable</key><string>CuteChessNexarchRemake</string>
-<key>CFBundleIdentifier</key><string>org.nexarch.chess</string>
+<key>CFBundleName</key><string>Cute Chess - Trident Remake</string>
+<key>CFBundleDisplayName</key><string>Cute Chess - Trident Remake</string>
+<key>CFBundleExecutable</key><string>CuteChessTridentRemake</string>
+<key>CFBundleIdentifier</key><string>org.trident.chess</string>
 <key>CFBundleVersion</key><string>0.5</string>
 <key>CFBundleShortVersionString</key><string>0.5</string>
 </dict></plist>
 """)
-    write_text(app / "Contents" / "MacOS" / "CuteChessNexarchRemake", f"#!/bin/sh\nexec '{launcher}' \"$@\"\n", mode=0o755)
+    write_text(app / "Contents" / "MacOS" / "CuteChessTridentRemake", f"#!/bin/sh\nexec '{launcher}' \"$@\"\n", mode=0o755)
 
 
 def main():
@@ -343,8 +360,8 @@ def main():
     args = ap.parse_args()
 
     print(colour(BANNER, "36"))
-    print(colour("Nexarch installer", "1;36"))
-    print("This installs the engine, a network, and the Nexarch Chess GUI.\n")
+    print(colour("Trident installer", "1;36"))
+    print("This installs the engine, a network, and the Trident Chess GUI.\n")
 
     prefix = Path(args.prefix).expanduser() if args.prefix else default_prefix()
     if not args.no_prompt:
@@ -354,11 +371,11 @@ def main():
                 prefix = Path(value).expanduser()
         except EOFError:
             pass
-    net = Path(args.net).expanduser() if args.net else (ROOT / "nets" / "nexarch-g5.nnue")
+    net = Path(args.net).expanduser() if args.net else (ROOT / "nets" / "trident-g5.nnue")
     if not net.is_absolute():
         net = ROOT / net
     if not net.exists():
-        net = ROOT / "nets" / "nexarch-g4.nnue"
+        net = ROOT / "nets" / "trident-g4.nnue"
     if not net.exists():
         raise SystemExit("No .nnue network found in nets/.")
 
@@ -369,7 +386,7 @@ def main():
     telemetry = args.telemetry == "yes" if args.telemetry else False
     if args.telemetry is None and not args.no_prompt:
         print("\n" + colour("Anonymous game collection (optional)", "1"))
-        print("When enabled, finished games against Nexarch are sent to:")
+        print("When enabled, finished games against Trident are sent to:")
         print("  " + TELEMETRY_URL)
         print("No account name, email address or hardware ID is included. It is off by default.")
         telemetry = ask("Enable anonymous game collection?", False)
@@ -379,7 +396,7 @@ def main():
     launcher = install_files(ROOT, prefix, net)
     cc_launcher = install_cutechess(prefix)
     if not cc_launcher:
-        raise SystemExit("The Cute Chess - Nexarch Remake binary is missing. Build it from gui/cutechess-source.")
+        raise SystemExit("The Cute Chess - Trident Remake binary is missing. Build it from gui/cutechess-source.")
     print("  [2/3] creating the shortcut and uninstall entry ...")
     if os.name == "nt":
         install_windows_shortcuts(prefix, launcher, cc_launcher, shortcut)
@@ -398,9 +415,9 @@ def main():
         print(f"Anonymous games: sent to {TELEMETRY_URL}")
     else:
         print("Anonymous games: off")
-    print("\nStart Cute Chess - Nexarch Remake from the shortcut, or run:")
+    print("\nStart Cute Chess - Trident Remake from the shortcut, or run:")
     print(f"  {cc_launcher}")
-    print("Cute Chess is preconfigured with Nexarch. Use its engine settings to add Stockfish")
+    print("Cute Chess is preconfigured with Trident. Use its engine settings to add Stockfish")
     print("or any other UCI engine.")
 
 

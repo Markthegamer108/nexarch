@@ -1,4 +1,7 @@
+engine/trident
+engine/trident-*
 engine/nexarch
+engine/nexarch-*
 engine/*.exe
 engine/*.obj
 __pycache__/
@@ -12,6 +15,9 @@ data/
 *.pt
 
 engines/
+
+# gambit books built from sources that may not be redistributed (tools/build_gambit_book.py)
+books/local/
 
 kaggle-out/
 kaggle-src/
@@ -31,3 +37,12 @@ engine/nexarch-cpu-avx2
 engine/nexarch-gpu
 gui/arena/cutechess
 gui/arena/lib/
+
+# local NNUE v2 build outputs (nets, checkpoints, samples)
+build-nets/
+
+# qmake/ninja build tree of the bundled cutechess source
+gui/cutechess-source/build/
+
+# experiment game records (large, regenerable)
+experiments/**/*.pgn

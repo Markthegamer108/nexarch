@@ -42,7 +42,9 @@ class Tournament;
 class GameTabBar;
 class EvalHistory;
 class EvalWidget;
-class NexarchOnline;
+class TridentOnline;
+class TridentGamePanel;
+class QDockWidget;
 
 /**
  * MainWindow
@@ -67,7 +69,10 @@ class MainWindow : public QMainWindow
 		void newGame();
 		void playOnline();
 		void showRankings();
-		void showNexarchSettings();
+		void showProfile();
+		void showTridentSettings();
+		void showEngineInstaller();
+		void showAnalysis();
 		void showCredits();
 		void newTournament();
 		void onWindowMenuAboutToShow();
@@ -165,11 +170,16 @@ class MainWindow : public QMainWindow
 		QAction* m_aboutAct;
 		QAction* m_playOnlineAct;
 		QAction* m_rankingsAct;
-		QAction* m_nexarchSettingsAct;
+		QAction* m_profileAct;
+		QAction* m_tridentSettingsAct;
+		QAction* m_engineInstallerAct;
+		QAction* m_analysisAct;
 		QAction* m_creditsAct;
 		QAction* m_showSettingsAct;
 
 		PlainTextLog* m_engineDebugLog;
+
+		QPointer<QDockWidget> m_onlineDock;
 
 		EvalHistory* m_evalHistory;
 		EvalWidget* m_evalWidgets[2];

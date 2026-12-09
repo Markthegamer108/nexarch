@@ -1,0 +1,32 @@
+{
+  "pairs": 12,
+  "games": 24,
+  "pentanomial": [
+    1,
+    0,
+    8,
+    3,
+    0
+  ],
+  "elo": 14.484869061777905,
+  "elo_95": [
+    -60.75748905955005,
+    91.13266580377032
+  ],
+  "nodes": null,
+  "depth": 10,
+  "per_engine": {
+    "cand": {
+      "moves": 1307,
+      "mean_ms_per_move": 11.286916602907421,
+      "mean_depth": 10.0,
+      "mean_nodes": 12197.066564651874
+    },
+    "base": {
+      "moves": 1308,
+      "mean_ms_per_move": 13.825688073394495,
+      "mean_depth": 10.0,
+      "mean_nodes": 15516.532110091743
+    }
+  }
+}

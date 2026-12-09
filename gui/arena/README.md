@@ -1,15 +1,15 @@
-# Cute Chess - Nexarch Remake
+# Cute Chess - Trident Remake
 
-This is the desktop GUI in the Nexarch release. It is built from the literal
+This is the desktop GUI in the Trident release. It is built from the literal
 [Cute Chess 1.5.1](https://github.com/cutechess/cutechess) source, which is included in
-`../cutechess-source`, with a small set of Nexarch additions:
+`../cutechess-source`, with a small set of Trident additions:
 
-- a **Nexarch** menu with Play Online, Live Rankings, Settings and Credits
+- a **Trident** menu with Play Online, Live Rankings, Settings and Credits
 - anonymous game collection, off by default, with a fixed upload address
-- online human-vs-human play through the Nexarch relay
+- online human-vs-human play through the Trident relay
 - live Lichess and Chess.com blitz rankings
 - a light palette when the desktop theme is dark, so the Cute Chess toolbar icons stay visible
-- the window and About box are titled **Cute Chess - Nexarch Remake**
+- the window and About box are titled **Cute Chess - Trident Remake**
 
 Everything else - the board, clocks, PGN, engine management, tournaments, opening books and
 the full settings dialog - is Cute Chess.
@@ -17,11 +17,11 @@ the full settings dialog - is Cute Chess.
 ## License and source
 
 Cute Chess is free software under the GNU General Public License, version 3 or later.
-The Nexarch modifications are released under the same license. The complete corresponding
+The Trident modifications are released under the same license. The complete corresponding
 source is in `gui/cutechess-source/`, and the original source is also available from the
 Cute Chess project. See `COPYING` and `AUTHORS` in this directory.
 
-The Nexarch engine is a separate MIT-licensed program. It is loaded as a UCI engine and is
+The Trident engine is a separate MIT-licensed program. It is loaded as a UCI engine and is
 not linked into Cute Chess.
 
 ## Building

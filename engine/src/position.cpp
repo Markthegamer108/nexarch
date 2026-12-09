@@ -10,13 +10,24 @@ u64 piece[12][64], castle[16], ep[8], side;
 
 namespace {
 
-int castle_mask[64];
 constexpr int SEE_VALUE[6] = {100, 300, 300, 500, 900, 0};
 constexpr const char* PIECE_CHARS = "PNBRQKpnbrqk";
+bool g_chess960 = false;
 
 int see_value(int piece) { return piece == NO_PIECE ? 0 : SEE_VALUE[type_of(piece)]; }
 
+// Squares strictly between a and b on the same rank (castling paths only).
+u64 between_rank(int a, int b) {
+  const int lo = a < b ? a : b, hi = a < b ? b : a;
+  u64 m = 0;
+  for (int s = lo + 1; s < hi; s++) m |= bb(s);
+  return m;
 }
+
+}
+
+void set_chess960(bool on) { g_chess960 = on; }
+bool chess960_enabled() { return g_chess960; }
 
 void init_zobrist() {
   Rng rng(0x4E6578617263ULL);
@@ -25,13 +36,6 @@ void init_zobrist() {
   for (u64& k : zobrist::castle) k = rng.next();
   for (u64& k : zobrist::ep) k = rng.next();
   zobrist::side = rng.next();
-  for (int& m : castle_mask) m = 15;
-  castle_mask[A1] = 15 & ~2;
-  castle_mask[E1] = 15 & ~3;
-  castle_mask[H1] = 15 & ~1;
-  castle_mask[A8] = 15 & ~8;
-  castle_mask[E8] = 15 & ~12;
-  castle_mask[H8] = 15 & ~4;
 }
 
 void Position::put(int p, int sq) {
@@ -40,7 +44,10 @@ void Position::put(int p, int sq) {
   all |= bb(sq);
   board[sq] = u8(p);
   key ^= zobrist::piece[p][sq];
-  if (type_of(p) == PAWN) pawn_key ^= zobrist::piece[p][sq];
+  if (type_of(p) == PAWN)
+    pawn_key ^= zobrist::piece[p][sq];
+  else
+    nonpawn_key[color_of(p)] ^= zobrist::piece[p][sq];
 }
 
 void Position::remove(int p, int sq) {
@@ -49,7 +56,10 @@ void Position::remove(int p, int sq) {
   all ^= bb(sq);
   board[sq] = NO_PIECE;
   key ^= zobrist::piece[p][sq];
-  if (type_of(p) == PAWN) pawn_key ^= zobrist::piece[p][sq];
+  if (type_of(p) == PAWN)
+    pawn_key ^= zobrist::piece[p][sq];
+  else
+    nonpawn_key[color_of(p)] ^= zobrist::piece[p][sq];
 }
 
 void Position::move_piece(int p, int from, int to) {
@@ -60,7 +70,10 @@ void Position::move_piece(int p, int from, int to) {
   board[from] = NO_PIECE;
   board[to] = u8(p);
   key ^= zobrist::piece[p][from] ^ zobrist::piece[p][to];
-  if (type_of(p) == PAWN) pawn_key ^= zobrist::piece[p][from] ^ zobrist::piece[p][to];
+  if (type_of(p) == PAWN)
+    pawn_key ^= zobrist::piece[p][from] ^ zobrist::piece[p][to];
+  else
+    nonpawn_key[color_of(p)] ^= zobrist::piece[p][from] ^ zobrist::piece[p][to];
 }
 
 Position Position::startpos() {
@@ -98,18 +111,47 @@ bool Position::set_fen(const std::string& fen) {
 
   stm = side == "b" ? BLACK : WHITE;
   castling = 0;
+  chess960 = g_chess960;
+  for (int i = 0; i < 4; i++) castle_rook[i] = NO_SQ;
   for (const char c : rights) {
-    if (c == 'K') castling |= 1;
-    if (c == 'Q') castling |= 2;
-    if (c == 'k') castling |= 4;
-    if (c == 'q') castling |= 8;
+    int color, file = -1;
+    bool king_side;
+    if (c == 'K') color = WHITE, king_side = true;
+    else if (c == 'Q') color = WHITE, king_side = false;
+    else if (c == 'k') color = BLACK, king_side = true;
+    else if (c == 'q') color = BLACK, king_side = false;
+    else if (c >= 'A' && c <= 'H') color = WHITE, file = c - 'A', king_side = false;
+    else if (c >= 'a' && c <= 'h') color = BLACK, file = c - 'a', king_side = false;
+    else continue;
+    if (file >= 0) chess960 = true;  // Shredder-FEN rights
+    const int back = color == WHITE ? 0 : 7;
+    const int ksq = king_sq(color);
+    if (rank_of(ksq) != back) continue;  // castling needs king and rook on the back rank
+    int rsq = NO_SQ;
+    if (file >= 0) {
+      const int sq = make_sq(file, back);
+      if (board[sq] == make_piece(color, ROOK)) rsq = sq;
+    } else if (!chess960) {
+      // Standard chess: only the corner rooks can castle, with the king on the e-file.
+      if (file_of(ksq) != 4) continue;
+      const int sq = make_sq(king_side ? 7 : 0, back);
+      if (board[sq] == make_piece(color, ROOK)) rsq = sq;
+    } else {
+      // X-FEN: K/Q name the outermost rook on that side of the king.
+      for (int f = 0; f < 8; f++) {
+        const int sq = make_sq(f, back);
+        if (board[sq] != make_piece(color, ROOK)) continue;
+        if (king_side ? f > file_of(ksq) : f < file_of(ksq)) {
+          if (rsq == NO_SQ || (king_side ? f > file_of(rsq) : f < file_of(rsq))) rsq = sq;
+        }
+      }
+    }
+    if (rsq == NO_SQ) continue;
+    king_side = file_of(rsq) > file_of(ksq);
+    const int idx = (color == WHITE ? 0 : 2) + (king_side ? 0 : 1);
+    castling |= 1 << idx;
+    castle_rook[idx] = rsq;
   }
-  if (board[E1] != make_piece(WHITE, KING)) castling &= ~3;
-  if (board[H1] != make_piece(WHITE, ROOK)) castling &= ~1;
-  if (board[A1] != make_piece(WHITE, ROOK)) castling &= ~2;
-  if (board[E8] != make_piece(BLACK, KING)) castling &= ~12;
-  if (board[H8] != make_piece(BLACK, ROOK)) castling &= ~4;
-  if (board[A8] != make_piece(BLACK, ROOK)) castling &= ~8;
 
   if (ep_text.size() == 2 && ep_text[0] >= 'a' && ep_text[0] <= 'h' && (ep_text[1] == '3' || ep_text[1] == '6')) {
     const int sq = make_sq(ep_text[0] - 'a', ep_text[1] - '1');
@@ -140,10 +182,15 @@ std::string Position::fen() const {
   }
   out += stm == WHITE ? " w " : " b ";
   if (!castling) out += '-';
-  if (castling & 1) out += 'K';
-  if (castling & 2) out += 'Q';
-  if (castling & 4) out += 'k';
-  if (castling & 8) out += 'q';
+  for (int i = 0; i < 4; i++) {
+    if (!(castling & (1 << i))) continue;
+    if (chess960) {
+      const char f = char('a' + file_of(castle_rook[i]));
+      out += i < 2 ? char(std::toupper(static_cast<unsigned char>(f))) : f;
+    } else {
+      out += "KQkq"[i];
+    }
+  }
   out += ' ';
   out += ep == NO_SQ ? "-" : square_name(ep);
   out += ' ' + std::to_string(halfmove) + ' ' + std::to_string(fullmove);
@@ -232,16 +279,34 @@ void Position::gen_moves(MoveList& list, bool noisy_only) const {
   for (u64 t = KING_ATTACKS[king] & targets; t;) list.add(make_move(king, pop_lsb(t)));
 
   if (noisy_only || !castling) return;
-  if (us == WHITE) {
-    if ((castling & 1) && !(all & (bb(F1) | bb(G1))) && !attacked(E1, BLACK) && !attacked(F1, BLACK))
-      list.add(make_move(E1, G1, MF_CASTLE));
-    if ((castling & 2) && !(all & (bb(B1) | bb(C1) | bb(D1))) && !attacked(E1, BLACK) && !attacked(D1, BLACK))
-      list.add(make_move(E1, C1, MF_CASTLE));
-  } else {
-    if ((castling & 4) && !(all & (bb(F8) | bb(G8))) && !attacked(E8, WHITE) && !attacked(F8, WHITE))
-      list.add(make_move(E8, G8, MF_CASTLE));
-    if ((castling & 8) && !(all & (bb(B8) | bb(C8) | bb(D8))) && !attacked(E8, WHITE) && !attacked(D8, WHITE))
-      list.add(make_move(E8, C8, MF_CASTLE));
+  const int ksq = king_sq(us);
+  const int back = us == WHITE ? 0 : 7;
+  if (rank_of(ksq) != back) return;
+  for (int idx = 0; idx < 4; idx++) {
+    if (!(castling & (1 << idx)) || (idx < 2 ? WHITE : BLACK) != us) continue;
+    const int rfrom = castle_rook[idx];
+    if (board[rfrom] != make_piece(us, ROOK)) continue;
+    const bool kingside = file_of(rfrom) > file_of(ksq);
+    const int kto = make_sq(kingside ? 6 : 2, back);
+    const int rto = make_sq(kingside ? 5 : 3, back);
+    // Everything on the king and rook paths (destinations included) must be vacant,
+    // except the castling king and rook themselves.
+    const u64 king_path = between_rank(ksq, kto) | bb(kto);
+    const u64 rook_path = between_rank(rfrom, rto) | bb(rto);
+    if ((all ^ bb(ksq) ^ bb(rfrom)) & (king_path | rook_path)) continue;
+    // The king may not start on, pass through, or land on an attacked square. The
+    // origin and transit squares are checked with the king off the board so it cannot
+    // shield itself; the destination is checked in the post-castling occupancy.
+    bool attacked_path = false;
+    const u64 occ_no_king = all ^ bb(ksq);
+    for (u64 zone = between_rank(ksq, kto) | bb(ksq); zone;) {
+      if (attackers_to(pop_lsb(zone), occ_no_king) & occ[them]) {
+        attacked_path = true;
+        break;
+      }
+    }
+    if (attacked_path || (attackers_to(kto, all ^ bb(ksq) ^ bb(rfrom)) & occ[them])) continue;
+    list.add(make_move(ksq, chess960 ? rfrom : kto, MF_CASTLE));
   }
 }
 
@@ -264,7 +329,7 @@ bool Position::make(Move m, Position& next) const {
     next.remove(captured, cap_sq);
     dirty.add(captured, cap_sq, NO_SQ);
     next.halfmove = 0;
-  } else if (board[to] != NO_PIECE) {
+  } else if (flag != MF_CASTLE && board[to] != NO_PIECE) {
     const int captured = board[to];
     next.remove(captured, to);
     dirty.add(captured, to, NO_SQ);
@@ -278,6 +343,28 @@ bool Position::make(Move m, Position& next) const {
     dirty.add(piece, from, NO_SQ);
     dirty.add(promoted, NO_SQ, to);
     next.halfmove = 0;
+  } else if (flag == MF_CASTLE) {
+    const int rook = make_piece(us, ROOK);
+    const int back = rank_of(from);
+    int king_to, rook_from, rook_to;
+    if (chess960) {
+      rook_from = to;  // 960 encoding: the move ends on the rook's square
+      const bool kingside = file_of(to) > file_of(from);
+      king_to = make_sq(kingside ? 6 : 2, back);
+      rook_to = make_sq(kingside ? 5 : 3, back);
+    } else {
+      rook_from = to > from ? castle_rook[us == WHITE ? 0 : 2] : castle_rook[us == WHITE ? 1 : 3];
+      king_to = to;
+      rook_to = to > from ? to - 1 : to + 1;
+    }
+    // The king can land on the rook's origin square and the rook on the king's, so
+    // clear both first and then place them; a naive sequential move would erase one.
+    next.remove(piece, from);
+    next.remove(rook, rook_from);
+    next.put(piece, king_to);
+    if (king_to != from) dirty.add(piece, from, king_to);
+    next.put(rook, rook_to);
+    if (rook_to != rook_from) dirty.add(rook, rook_from, rook_to);
   } else {
     next.move_piece(piece, from, to);
     dirty.add(piece, from, to);
@@ -290,16 +377,17 @@ bool Position::make(Move m, Position& next) const {
           next.key ^= zobrist::ep[file_of(ep_sq)];
         }
       }
-    } else if (flag == MF_CASTLE) {
-      const int rook = make_piece(us, ROOK);
-      const int rook_from = to > from ? to + 1 : to - 2;
-      const int rook_to = to > from ? to - 1 : to + 1;
-      next.move_piece(rook, rook_from, rook_to);
-      dirty.add(rook, rook_from, rook_to);
     }
   }
 
-  const int rights = castling & castle_mask[from] & castle_mask[to];
+  int rights = castling;
+  const auto clear_rook_right = [&](int sq) {
+    for (int i = 0; i < 4; i++)
+      if (castle_rook[i] == sq) rights &= ~(1 << i);
+  };
+  if (type_of(piece) == KING) rights &= us == WHITE ? ~3 : ~12;
+  else if (type_of(piece) == ROOK) clear_rook_right(from);
+  if (flag != MF_CASTLE && board[to] != NO_PIECE && type_of(board[to]) == ROOK) clear_rook_right(to);
   if (rights != castling) {
     next.key ^= zobrist::castle[castling] ^ zobrist::castle[rights];
     next.castling = rights;

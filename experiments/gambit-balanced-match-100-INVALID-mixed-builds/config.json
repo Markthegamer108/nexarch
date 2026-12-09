@@ -1,0 +1,41 @@
+{
+  "base": "/home/mark/projects/trident/engine/nexarch",
+  "base_sha256": "a0a72a1c1e8016f968bea60c0c2ece2ff9f2ea2711beec122acaa052c8427440",
+  "base_opts": {
+    "Threads": 1,
+    "Hash": 16,
+    "EvalFile": "/home/mark/projects/nexarch/nets/nexarch-g4.nnue",
+    "Gambits": "false"
+  },
+  "cand": "/home/mark/projects/trident/engine/nexarch",
+  "cand_sha256": "a0a72a1c1e8016f968bea60c0c2ece2ff9f2ea2711beec122acaa052c8427440",
+  "cand_opts": {
+    "Threads": 1,
+    "Hash": 16,
+    "EvalFile": "/home/mark/projects/nexarch/nets/nexarch-g4.nnue",
+    "Gambits": "true",
+    "GambitBook": "/home/mark/projects/trident/books/gambits-cc0.book",
+    "GambitAggression": 70,
+    "GambitVariety": 60
+  },
+  "net_sha256": "a3f723e0d830ee066fc77a7b20ff71a5f14fceb2a324ee7e09e2e4263aed5f71",
+  "book": "/home/mark/projects/trident/openings/uho-8mvs.epd",
+  "book_sha256": "e4ccf9297520743bb44705908b510ae45f817a146418c7773aaf44bed2cf8428",
+  "tc": "10+0.1",
+  "elo0": 0.0,
+  "elo1": 10.0,
+  "alpha": 0.05,
+  "beta": 0.05,
+  "llr_bounds": [
+    -2.9444389791664403,
+    2.9444389791664403
+  ],
+  "llr_method": "approx",
+  "fixed_length": true,
+  "seed": 20261205,
+  "concurrency": 4,
+  "max_pairs": 100,
+  "host": "MSI-2025",
+  "cpu": "x86_64",
+  "cpus": 12
+}

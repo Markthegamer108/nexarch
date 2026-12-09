@@ -1,11 +1,11 @@
 # Credits
 
-Nexarch is my engine, but it would be nowhere without other people's work. Thank you to all of them.
+Trident is my engine, but it would be nowhere without other people's work. Thank you to all of them.
 
-## The engines that grade Nexarch's training data
+## The engines that grade Trident's training data
 
-Since Gen 2, every position Nexarch learns from is judged by a panel of engines. They run as separate
-programs, and none of their code is part of Nexarch. What each one judges, and its license, is in
+Since Gen 2, every position Trident learns from is judged by a panel of engines. They run as separate
+programs, and none of their code is part of Trident. What each one judges, and its license, is in
 [ENGINES.md](ENGINES.md).
 
 | Engine | By | License |
@@ -52,7 +52,7 @@ programs, and none of their code is part of Nexarch. What each one judges, and i
 ## Training data
 
 - **Leela Chess Zero training data (the T80 run)**, by the Leela Chess Zero project and everyone who donated
-  computer time to it. Nexarch's networks from Gen 4 on contain information from this data, which is made
+  computer time to it. Trident's networks from Gen 4 on contain information from this data, which is made
   available under the [Open Database License (ODbL) v1.0](https://opendatacommons.org/licenses/odbl/1-0/); its
   individual contents are under the [Database Contents License (DbCL) v1.0](https://opendatacommons.org/licenses/dbcl/1-0/).
   I use the binpack conversion that linrock publishes at
@@ -62,14 +62,18 @@ programs, and none of their code is part of Nexarch. What each one judges, and i
 - **The Lichess fishnet evaluation database**, the raw 34.5-billion-position set behind the evaluation
   database, computed by Lichess's distributed Stockfish analysis (fishnet) and released under CC0 at
   [huggingface.co/datasets/Lichess/fishnet-evals](https://huggingface.co/datasets/Lichess/fishnet-evals).
-  Nexarch streams monthly slices of it instead of holding the whole thing.
+  Trident streams monthly slices of it instead of holding the whole thing.
 - **The Stockfish binpack collection**, by the Stockfish project and its contributors, at
   [huggingface.co/datasets/official-stockfish/master-binpacks](https://huggingface.co/datasets/official-stockfish/master-binpacks).
-  Released under the Open Database License (ODbL) v1.0. Nexarch converts the `fishpack32` and
+  Released under the Open Database License (ODbL) v1.0. Trident converts the `fishpack32` and
   `farseerT76` binpacks to its own format with `tools/binpack/binpack2nexarch` and keeps the converted
   files under the same license. The `farseerT76` conversion is a prefix of the source because of the
-  laptop's disk budget; its manifest records the exact range.
-- **Nexarch's own data conversions, manifests and evaluation sets**, by Mark Ivanovskyy, are MIT licensed
+  laptop's disk budget; its manifest records the exact range. The Gen 5 network (`nets/trident-g5.nnue`)
+  also learned from a 100M-position pilot taken from the `wrongIsRight_nodes5000pv2` and `nodes5000pv2_UHO`
+  binpacks, deduplicated and checked against Stockfish 19; how it was sampled, converted and calibrated is
+  in `experiments/mb-pilot/` and `experiments/mb-calibration/`. Networks trained on this data carry this
+  ODbL notice.
+- **Trident's own data conversions, manifests and evaluation sets**, by Mark Ivanovskyy, are MIT licensed
   unless the source data requires a different license. The Gen 5 unseen evaluation set is MIT; the
   fishpack32 conversion stays ODbL because its source does.
 
@@ -78,6 +82,17 @@ programs, and none of their code is part of Nexarch. What each one judges, and i
 - The [UHO 8-move opening book](https://github.com/official-stockfish/books) (`8mvs_+90_+99.epd`)
   from the Stockfish project's book collection, released under CC0. The panel benchmark starts every
   engine from these balanced positions so the result does not depend on one opening.
+
+## Gambit mode
+
+- **[lichess-org/chess-openings](https://github.com/lichess-org/chess-openings)**, the named-opening
+  list by Lichess and its contributors, released under CC0. `tools/build_gambit_book.py` takes every
+  line whose name contains "gambit" from it, and the names of all openings
+  ([docs/gambits.md](docs/gambits.md)).
+- The Lichess study **[Every Gambit Opening Tree](https://lichess.org/study/uOyhQM7c)** by
+  MaterialIsOverrated, which holds most of the gambit lines, fan-made ones included. I have not asked
+  its author for permission to redistribute it yet, so the book I build from it stays in the
+  git-ignored `books/local/` folder and is not part of Trident.
 
 ## Tools and libraries
 
@@ -92,10 +107,10 @@ programs, and none of their code is part of Nexarch. What each one judges, and i
 
 - **Cute Chess 1.5.1**, by Ilari Pihlajisto, Arto Jonsson and contributors, at
   [github.com/cutechess/cutechess](https://github.com/cutechess/cutechess), GPL-3.0-or-later.
-  It is the desktop GUI in the Nexarch release. The build is titled **Cute Chess - Nexarch
-  Remake** and adds online play, live rankings, the anonymous game setting and a Nexarch menu.
+  It is the desktop GUI in the Trident release. The build is titled **Cute Chess - Trident
+  Remake** and adds online play, live rankings, the anonymous game setting and a Trident menu.
   The complete corresponding source is in `gui/cutechess-source/`; the original source is also
-  at `gui/cutechess/SOURCE.md`. The Nexarch engine remains a separate MIT program.
+  at `gui/cutechess/SOURCE.md`. The Trident engine remains a separate MIT program.
 - The Cute Chess application icon and toolbar icons, from the same repository, GPL-3.0-or-later.
 - **python-chess**, by Niklas Fiekas, at
   [github.com/niklasf/python-chess](https://github.com/niklasf/python-chess), GPL-3.0. It powers
@@ -113,5 +128,5 @@ programs, and none of their code is part of Nexarch. What each one judges, and i
 ## Compute and hosting
 
 - [Kaggle](https://www.kaggle.com/), for the free GPUs and CPUs that do most of the grading and all of the training.
-- GitHub, for hosting Nexarch and for Actions.
+- GitHub, for hosting Trident and for Actions.
 - Hugging Face, for hosting the Leela and Lichess data.

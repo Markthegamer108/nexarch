@@ -1,0 +1,224 @@
+{
+ "set": "ondist-g4games",
+ "nets": [
+  {
+   "name": "g4",
+   "features": "NXNN v1",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.524,
+   "mse_at_best_k": 0.033778,
+   "mse_at_k1": 0.050796,
+   "spearman_vs_sf_cp": 0.8922,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.038314,
+     "best_k": 3.624
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.041106,
+     "best_k": 2.7
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.019577,
+     "best_k": 1.828
+    }
+   }
+  },
+  {
+   "name": "g4-biasfix",
+   "features": "NXNN v1",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.513,
+   "mse_at_best_k": 0.033989,
+   "mse_at_k1": 0.050871,
+   "spearman_vs_sf_cp": 0.8922,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.038623,
+     "best_k": 3.571
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.041375,
+     "best_k": 2.695
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.01964,
+     "best_k": 1.826
+    }
+   },
+   "mse_minus_ref": 0.0002108,
+   "mse_minus_ref_95": [
+    0.0001497,
+    0.000272
+   ]
+  },
+  {
+   "name": "proof-raw",
+   "features": "NXNN v2, 1 input bucket, 8 output buckets",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.397,
+   "mse_at_best_k": 0.032847,
+   "mse_at_k1": 0.047807,
+   "spearman_vs_sf_cp": 0.8958,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.038613,
+     "best_k": 3.653
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.040288,
+     "best_k": 2.466
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.017775,
+     "best_k": 1.802
+    }
+   },
+   "mse_minus_ref": -0.0009312,
+   "mse_minus_ref_95": [
+    -0.0011766,
+    -0.0006858
+   ]
+  },
+  {
+   "name": "proof-s30k-bf",
+   "features": "NXNN v2, 1 input bucket, 8 output buckets",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.363,
+   "mse_at_best_k": 0.033732,
+   "mse_at_k1": 0.048207,
+   "spearman_vs_sf_cp": 0.8919,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.03929,
+     "best_k": 3.518
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.041348,
+     "best_k": 2.475
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.018501,
+     "best_k": 1.753
+    }
+   },
+   "mse_minus_ref": -4.55e-05,
+   "mse_minus_ref_95": [
+    -0.000297,
+    0.000206
+   ]
+  },
+  {
+   "name": "proof-s60k-bf",
+   "features": "NXNN v2, 1 input bucket, 8 output buckets",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.367,
+   "mse_at_best_k": 0.033161,
+   "mse_at_k1": 0.047756,
+   "spearman_vs_sf_cp": 0.8954,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.038801,
+     "best_k": 3.558
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.040447,
+     "best_k": 2.472
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.018407,
+     "best_k": 1.75
+    }
+   },
+   "mse_minus_ref": -0.0006166,
+   "mse_minus_ref_95": [
+    -0.0008651,
+    -0.0003681
+   ]
+  },
+  {
+   "name": "proof-final-bf",
+   "features": "NXNN v2, 1 input bucket, 8 output buckets",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.4,
+   "mse_at_best_k": 0.032717,
+   "mse_at_k1": 0.047744,
+   "spearman_vs_sf_cp": 0.8965,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.03842,
+     "best_k": 3.625
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.040091,
+     "best_k": 2.473
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.017788,
+     "best_k": 1.803
+    }
+   },
+   "mse_minus_ref": -0.0010608,
+   "mse_minus_ref_95": [
+    -0.0013021,
+    -0.0008196
+   ]
+  },
+  {
+   "name": "v2-h1024",
+   "features": "NXNN v2, 16 input buckets mirrored, 8 output buckets",
+   "hidden": 1024,
+   "positions": 25000,
+   "best_k": 2.448,
+   "mse_at_best_k": 0.028356,
+   "mse_at_k1": 0.044686,
+   "spearman_vs_sf_cp": 0.9146,
+   "phases": {
+    "opening": {
+     "n": 4453,
+     "mse_at_best_k": 0.034987,
+     "best_k": 3.265
+    },
+    "middlegame": {
+     "n": 12615,
+     "mse_at_best_k": 0.034298,
+     "best_k": 2.533
+    },
+    "endgame": {
+     "n": 7932,
+     "mse_at_best_k": 0.015183,
+     "best_k": 1.876
+    }
+   },
+   "mse_minus_ref": -0.0054217,
+   "mse_minus_ref_95": [
+    -0.0058811,
+    -0.0049622
+   ]
+  }
+ ]
+}

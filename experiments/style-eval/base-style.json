@@ -1,0 +1,15 @@
+{
+ "engine": "base",
+ "games": 600,
+ "wins": 239,
+ "draws": 262,
+ "losses": 99,
+ "sacrifice_rate": 0.425,
+ "sound_sacrifice_rate": 0.3867,
+ "short_win_rate": 0.0126,
+ "decisive_rate": 0.5633,
+ "avg_plies": 119.51,
+ "early_attack_rate": 0.6183,
+ "sacrifice_moves": 343,
+ "sound_sacrifice_moves": 303
+}

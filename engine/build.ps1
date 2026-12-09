@@ -1,6 +1,6 @@
 param(
   [string]$Arch = 'AVX2',
-  [string]$Out = 'nexarch.exe'
+  [string]$Out = 'trident.exe'
 )
 $ErrorActionPreference = 'Stop'
 

@@ -3,14 +3,16 @@ import argparse
 import base64
 import io
 import json
+import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tarfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OWNER = "markthegamer108"
-INCLUDE = ["engine/Makefile", "engine/src", "trainer", "tools", "kaggle/job.py", "kaggle/setup-engines.sh", "kaggle/lc0-setup.sh", "kaggle/train-g3.sh", "kaggle/train-g4.sh", "kaggle/train-g5.sh", "kaggle/train-g5-master.sh", "kaggle/fetch-fishpack.sh", "kaggle/lib.sh", "kaggle/confirm-g4.sh", "kaggle/confirm-g5.sh", "kaggle/audit-g5.py", "kaggle/colab-train.py", "nets", "openings"]
+INCLUDE = ["engine/Makefile", "engine/src", "trainer", "tools", "kaggle/job.py", "kaggle/setup-engines.sh", "kaggle/lc0-setup.sh", "kaggle/train-g3.sh", "kaggle/train-g4.sh", "kaggle/train-g5.sh", "kaggle/train-g5-master.sh", "kaggle/train-v4-ab.sh", "kaggle/fetch-fishpack.sh", "kaggle/lib.sh", "kaggle/confirm-g4.sh", "kaggle/confirm-g5.sh", "kaggle/audit-g5.py", "kaggle/colab-train.py", "nets", "openings"]
 SKIP_SUFFIX = {".pt", ".pyc", ".bin"}
 
 TEMPLATE = '''#!/usr/bin/env python3
@@ -112,8 +114,8 @@ def main():
     size = (out / f"{args.name}.py").stat().st_size
     print(f"wrote {out} ({size / 1024:.0f} KiB)")
     if args.push:
-        kaggle = ROOT / ".venv" / "bin" / "kaggle"
-        sys.exit(subprocess.call([str(kaggle), "kernels", "push", "-p", str(out)]))
+        kaggle = os.environ.get("KAGGLE") or shutil.which("kaggle") or str(ROOT / ".venv" / "bin" / "kaggle")
+        sys.exit(subprocess.call([kaggle, "kernels", "push", "-p", str(out)]))
 
 
 if __name__ == "__main__":

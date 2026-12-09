@@ -1,0 +1,29 @@
+{
+  "base": "./engine/nexarch-audit1",
+  "base_sha256": "339f24ce147552abaf5f55cff1588f33de05aaecf492e6a32fdbab6d716ad114",
+  "base_opts": {
+    "Threads": 1,
+    "Hash": 16,
+    "EvalFile": "/home/mark/projects/nexarch/nets/nexarch-g4.nnue",
+    "Gambits": "false"
+  },
+  "cand": "./engine/nexarch-audit1",
+  "cand_sha256": "339f24ce147552abaf5f55cff1588f33de05aaecf492e6a32fdbab6d716ad114",
+  "cand_opts": {
+    "Threads": 1,
+    "Hash": 16,
+    "EvalFile": "/home/mark/projects/nexarch/nets/nexarch-g4.nnue",
+    "Gambits": "false",
+    "CheckExtension": "false"
+  },
+  "net_sha256": "a3f723e0d830ee066fc77a7b20ff71a5f14fceb2a324ee7e09e2e4263aed5f71",
+  "book": "openings/uho-8mvs.epd",
+  "book_sha256": "e4ccf9297520743bb44705908b510ae45f817a146418c7773aaf44bed2cf8428",
+  "nodes": 100000,
+  "depth": null,
+  "seed": 20261227,
+  "concurrency": 6,
+  "max_pairs": 300,
+  "host": "MSI-2025",
+  "cpus": 12
+}

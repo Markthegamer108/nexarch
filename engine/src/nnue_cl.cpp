@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-#if defined(NEXARCH_OPENCL)
+#if defined(TRIDENT_OPENCL)
 
 #define CL_TARGET_OPENCL_VERSION 120
 #include <CL/cl.h>
@@ -174,6 +174,10 @@ bool gpu_init(const Network& net, int device_index, std::string& error) {
   Gpu& g = gpu();
   std::lock_guard<std::mutex> guard(g.lock);
   release(g);
+  if (net.output_buckets != 1) {
+    error = "the OpenCL backend supports networks with one output bucket only";
+    return false;
+  }
   if (!g.loaded) {
     g.loaded = load_api(g.api);
     if (!g.loaded) {
@@ -292,7 +296,7 @@ std::string gpu_info() {
 int evaluate_gpu(const Network& net, const Accumulator& acc, int stm) {
   Gpu& g = gpu();
   std::lock_guard<std::mutex> guard(g.lock);
-  if (!g.ready || g.hidden != net.hidden || g.path != net.path) return GPU_FAIL;
+  if (!g.ready || g.hidden != net.hidden || g.path != net.path || net.output_buckets != 1) return GPU_FAIL;
   const int h = net.hidden;
   thread_local std::vector<i16> input;
   input.resize(size_t(2) * h);
@@ -315,7 +319,7 @@ int evaluate_gpu(const Network& net, const Accumulator& acc, int stm) {
   }
   i64 sum = i64(raw);
   sum /= QA;
-  sum += net.out_bias;
+  sum += net.out_bias[0];
   return int(sum * SCALE / (QA * QB));
 }
 

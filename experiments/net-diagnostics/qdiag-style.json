@@ -1,0 +1,124 @@
+{
+ "eval": "/home/mark/projects/nexarch-g5ab/experiments/gen5-ab/eval/eval-g5-ab.bin",
+ "positions": 201441,
+ "wdl": 0.4,
+ "nets": [
+  {
+   "name": "g5-base",
+   "features": "NXNN v1",
+   "hidden": 1024,
+   "loss_float": 0.006569,
+   "loss_quant": 0.006495,
+   "quant_err_mean_abs_cp": 15.21,
+   "quant_err_p99_abs_cp": 34.1,
+   "quant_err_mean_cp": 14.9,
+   "best_k_quant": 0.956,
+   "loss_quant_at_best_k": 0.006451,
+   "best_k_float": 0.957,
+   "loss_float_at_best_k": 0.006526,
+   "slope_vs_ref": 1.0,
+   "slope_vs_ref_n": 183998,
+   "slope_vs_label": 0.9633,
+   "slope_vs_label_n": 177260,
+   "mean_abs_cp_quant": 338.0,
+   "phases": {
+    "opening": {
+     "n": 66740,
+     "loss_float": 0.00304,
+     "loss_quant": 0.003034,
+     "best_k_quant": 0.893
+    },
+    "middlegame": {
+     "n": 117805,
+     "loss_float": 0.007913,
+     "loss_quant": 0.007802,
+     "best_k_quant": 0.948
+    },
+    "endgame": {
+     "n": 16896,
+     "loss_float": 0.011135,
+     "loss_quant": 0.011053,
+     "best_k_quant": 1.127
+    }
+   }
+  },
+  {
+   "name": "aggressive",
+   "features": "NXNN v1",
+   "hidden": 1024,
+   "loss_float": 0.007144,
+   "loss_quant": 0.007439,
+   "quant_err_mean_abs_cp": 18.26,
+   "quant_err_p99_abs_cp": 39.1,
+   "quant_err_mean_cp": -17.55,
+   "best_k_quant": 0.888,
+   "loss_quant_at_best_k": 0.007132,
+   "best_k_float": 0.895,
+   "loss_float_at_best_k": 0.006877,
+   "slope_vs_ref": 1.0267,
+   "slope_vs_ref_n": 177416,
+   "slope_vs_label": 0.9819,
+   "slope_vs_label_n": 172793,
+   "mean_abs_cp_quant": 361.1,
+   "phases": {
+    "opening": {
+     "n": 66740,
+     "loss_float": 0.003992,
+     "loss_quant": 0.00436,
+     "best_k_quant": 0.775
+    },
+    "middlegame": {
+     "n": 117805,
+     "loss_float": 0.008388,
+     "loss_quant": 0.008681,
+     "best_k_quant": 0.886
+    },
+    "endgame": {
+     "n": 16896,
+     "loss_float": 0.01092,
+     "loss_quant": 0.010935,
+     "best_k_quant": 1.115
+    }
+   }
+  },
+  {
+   "name": "control",
+   "features": "NXNN v1",
+   "hidden": 1024,
+   "loss_float": 0.006539,
+   "loss_quant": 0.006489,
+   "quant_err_mean_abs_cp": 10.53,
+   "quant_err_p99_abs_cp": 29.5,
+   "quant_err_mean_cp": 9.81,
+   "best_k_quant": 0.962,
+   "loss_quant_at_best_k": 0.006455,
+   "best_k_float": 0.962,
+   "loss_float_at_best_k": 0.006505,
+   "slope_vs_ref": 0.9946,
+   "slope_vs_ref_n": 183884,
+   "slope_vs_label": 0.9604,
+   "slope_vs_label_n": 177497,
+   "mean_abs_cp_quant": 335.9,
+   "phases": {
+    "opening": {
+     "n": 66740,
+     "loss_float": 0.003027,
+     "loss_quant": 0.003007,
+     "best_k_quant": 0.897
+    },
+    "middlegame": {
+     "n": 117805,
+     "loss_float": 0.007864,
+     "loss_quant": 0.007799,
+     "best_k_quant": 0.953
+    },
+    "endgame": {
+     "n": 16896,
+     "loss_float": 0.01117,
+     "loss_quant": 0.011107,
+     "best_k_quant": 1.139
+    }
+   }
+  }
+ ]
+}

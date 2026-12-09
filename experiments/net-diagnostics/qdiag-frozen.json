@@ -1,0 +1,163 @@
+{
+ "eval": "/home/mark/projects/nexarch-g5ab/experiments/gen5-ab/eval/eval-g5-ab.bin",
+ "positions": 201441,
+ "wdl": 0.4,
+ "nets": [
+  {
+   "name": "g4",
+   "features": "NXNN v1",
+   "hidden": 1024,
+   "loss_float": 0.006508,
+   "loss_quant": 0.00665,
+   "quant_err_mean_abs_cp": 11.57,
+   "quant_err_p99_abs_cp": 32.2,
+   "quant_err_mean_cp": -10.77,
+   "best_k_quant": 1.012,
+   "loss_quant_at_best_k": 0.006647,
+   "best_k_float": 1.014,
+   "loss_float_at_best_k": 0.006504,
+   "slope_vs_ref": 1.0,
+   "slope_vs_ref_n": 184845,
+   "slope_vs_label": 0.9078,
+   "slope_vs_label_n": 177986,
+   "mean_abs_cp_quant": 318.3,
+   "phases": {
+    "opening": {
+     "n": 66740,
+     "loss_float": 0.003064,
+     "loss_quant": 0.003166,
+     "best_k_quant": 0.974
+    },
+    "middlegame": {
+     "n": 117805,
+     "loss_float": 0.007776,
+     "loss_quant": 0.007946,
+     "best_k_quant": 0.997
+    },
+    "endgame": {
+     "n": 16896,
+     "loss_float": 0.011277,
+     "loss_quant": 0.011378,
+     "best_k_quant": 1.167
+    }
+   }
+  },
+  {
+   "name": "g5a-h2048",
+   "features": "NXNN v1",
+   "hidden": 2048,
+   "loss_float": 0.006409,
+   "loss_quant": 0.006352,
+   "quant_err_mean_abs_cp": 10.42,
+   "quant_err_p99_abs_cp": 30.3,
+   "quant_err_mean_cp": 9.39,
+   "best_k_quant": 0.962,
+   "loss_quant_at_best_k": 0.006319,
+   "best_k_float": 0.959,
+   "loss_float_at_best_k": 0.006369,
+   "slope_vs_ref": 1.0373,
+   "slope_vs_ref_n": 181962,
+   "slope_vs_label": 0.9639,
+   "slope_vs_label_n": 177771,
+   "mean_abs_cp_quant": 336.1,
+   "phases": {
+    "opening": {
+     "n": 66740,
+     "loss_float": 0.002966,
+     "loss_quant": 0.002936,
+     "best_k_quant": 0.894
+    },
+    "middlegame": {
+     "n": 117805,
+     "loss_float": 0.007714,
+     "loss_quant": 0.007641,
+     "best_k_quant": 0.955
+    },
+    "endgame": {
+     "n": 16896,
+     "loss_float": 0.010905,
+     "loss_quant": 0.01086,
+     "best_k_quant": 1.131
+    }
+   }
+  },
+  {
+   "name": "v2-h1024-144k",
+   "features": "NXNN v2, 16 input buckets mirrored, 8 output buckets",
+   "hidden": 1024,
+   "loss_float": 0.006402,
+   "loss_quant": 0.00639,
+   "quant_err_mean_abs_cp": 11.78,
+   "quant_err_p99_abs_cp": 33.9,
+   "quant_err_mean_cp": 6.8,
+   "best_k_quant": 0.954,
+   "loss_quant_at_best_k": 0.006339,
+   "best_k_float": 0.957,
+   "loss_float_at_best_k": 0.006358,
+   "slope_vs_ref": 1.0433,
+   "slope_vs_ref_n": 181064,
+   "slope_vs_label": 0.967,
+   "slope_vs_label_n": 177050,
+   "mean_abs_cp_quant": 338.5,
+   "phases": {
+    "opening": {
+     "n": 66740,
+     "loss_float": 0.003044,
+     "loss_quant": 0.003081,
+     "best_k_quant": 0.892
+    },
+    "middlegame": {
+     "n": 117805,
+     "loss_float": 0.007706,
+     "loss_quant": 0.00766,
+     "best_k_quant": 0.945
+    },
+    "endgame": {
+     "n": 16896,
+     "loss_float": 0.010575,
+     "loss_quant": 0.010599,
+     "best_k_quant": 1.119
+    }
+   }
+  },
+  {
+   "name": "v2-h4096-261k",
+   "features": "NXNN v2, 16 input buckets mirrored, 8 output buckets",
+   "hidden": 4096,
+   "loss_float": 0.006386,
+   "loss_quant": 0.006401,
+   "quant_err_mean_abs_cp": 9.0,
+   "quant_err_p99_abs_cp": 30.0,
+   "quant_err_mean_cp": 0.61,
+   "best_k_quant": 0.931,
+   "loss_quant_at_best_k": 0.006283,
+   "best_k_float": 0.93,
+   "loss_float_at_best_k": 0.006265,
+   "slope_vs_ref": 1.0674,
+   "slope_vs_ref_n": 180553,
+   "slope_vs_label": 0.9938,
+   "slope_vs_label_n": 176702,
+   "mean_abs_cp_quant": 346.3,
+   "phases": {
+    "opening": {
+     "n": 66740,
+     "loss_float": 0.003084,
+     "loss_quant": 0.003065,
+     "best_k_quant": 0.871
+    },
+    "middlegame": {
+     "n": 117805,
+     "loss_float": 0.00771,
+     "loss_quant": 0.007747,
+     "best_k_quant": 0.919
+    },
+    "endgame": {
+     "n": 16896,
+     "loss_float": 0.010197,
+     "loss_quant": 0.010185,
+     "best_k_quant": 1.114
+    }
+   }
+  }
+ ]
+}

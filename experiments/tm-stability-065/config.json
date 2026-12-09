@@ -1,0 +1,38 @@
+{
+  "base": "./engine/nexarch-v1",
+  "base_sha256": "cf56851f490896dbf695f84b681e10e604dad1a37236ffb624ba581762f50422",
+  "base_opts": {
+    "Threads": 1,
+    "Hash": 16,
+    "EvalFile": "/home/mark/projects/nexarch/nets/nexarch-g4.nnue",
+    "Gambits": "false"
+  },
+  "cand": "./engine/nexarch",
+  "cand_sha256": "cc6ae8c8541611b7d91fccd0f67f34a9b65ab5101c0e0dfdfa1d53adb1237ffe",
+  "cand_opts": {
+    "Threads": 1,
+    "Hash": 16,
+    "EvalFile": "/home/mark/projects/nexarch/nets/nexarch-g4.nnue",
+    "Gambits": "false"
+  },
+  "net_sha256": "a3f723e0d830ee066fc77a7b20ff71a5f14fceb2a324ee7e09e2e4263aed5f71",
+  "book": "openings/uho-8mvs.epd",
+  "book_sha256": "e4ccf9297520743bb44705908b510ae45f817a146418c7773aaf44bed2cf8428",
+  "tc": "10+0.1",
+  "elo0": 0.0,
+  "elo1": 10.0,
+  "alpha": 0.05,
+  "beta": 0.05,
+  "llr_bounds": [
+    -2.9444389791664403,
+    2.9444389791664403
+  ],
+  "llr_method": "approx",
+  "fixed_length": true,
+  "seed": 20261213,
+  "concurrency": 4,
+  "max_pairs": 100,
+  "host": "MSI-2025",
+  "cpu": "x86_64",
+  "cpus": 12
+}

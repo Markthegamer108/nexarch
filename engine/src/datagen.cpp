@@ -15,6 +15,7 @@
 #include <thread>
 #include <vector>
 
+#include "book.h"
 #include "search.h"
 
 namespace {
@@ -155,6 +156,19 @@ void run_datagen(const std::string& text) {
   const u64 seed = seed_from(args);
   nnue::Network net;
   const bool use_net = load_net(args.str("net", ""), net);
+  // book=FILE: start each game from the next position of a FEN/EPD file (shuffled by the seed and
+  // cycled), plus bookplies=N random plies, instead of from random openings.
+  std::vector<Position> book;
+  const int book_plies = int(args.num("bookplies", 0));
+  if (const std::string book_path = args.str("book", ""); !book_path.empty()) {
+    std::string message;
+    const bool ok = gambit::load_positions(book_path, book, message);
+    std::printf("datagen: book %s, %d random plies after each\n", message.c_str(), book_plies);
+    if (!ok) return;
+    Rng shuffle(seed ^ 0xB00CB00CB00CULL);
+    for (size_t i = book.size() - 1; i > 0; i--) std::swap(book[i], book[shuffle.below(u32(i + 1))]);
+  }
+  std::atomic<u64> book_next{0};
 
   std::FILE* out = std::fopen(out_path.c_str(), "ab");
   if (!out) {
@@ -183,10 +197,15 @@ void run_datagen(const std::string& text) {
     while (!stop_all.load() && claimed.fetch_add(1) < games) {
       Position pos;
       std::vector<u64> keys;
-      while (true) {
-        pos = Position::startpos();
+      for (u64 rejected = 0;; rejected++) {
+        if (!book.empty() && rejected > 2 * book.size() + 64) {  // nothing in the book passes openeval
+          std::printf("datagen: no book position passed openeval=%d, stopping\n", max_open);
+          stop_all = true;
+          return;
+        }
+        pos = book.empty() ? Position::startpos() : book[book_next.fetch_add(1) % book.size()];
         keys.clear();
-        if (!random_opening(pos, keys, rng, plies + int(rng.below(2)))) continue;
+        if (!random_opening(pos, keys, rng, book.empty() ? plies + int(rng.below(2)) : book_plies)) continue;
         tt.clear();
         searcher->clear();
         searcher->game_keys = keys;

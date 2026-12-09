@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Mark Ivanovskyy
-"""Small HTTP relay for anonymous human-vs-human Nexarch games.
+"""Small HTTP relay for anonymous human-vs-human Trident games.
 
 Run on the OCI server:
     python gui/relay_server.py --host 0.0.0.0 --port 8080
@@ -98,7 +98,7 @@ def cleanup():
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "NexarchRelay/0.1"
+    server_version = "TridentRelay/0.1"
 
     def cors(self):
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -232,7 +232,7 @@ def main():
     global GAMES
     GAMES = args.data
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
-    print(f"Nexarch relay on http://{args.host}:{args.port}/")
+    print(f"Trident relay on http://{args.host}:{args.port}/")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,15 @@
+{
+ "engine": "cand",
+ "games": 600,
+ "wins": 99,
+ "draws": 262,
+ "losses": 239,
+ "sacrifice_rate": 0.4317,
+ "sound_sacrifice_rate": 0.4017,
+ "short_win_rate": 0.0303,
+ "decisive_rate": 0.5633,
+ "avg_plies": 119.51,
+ "early_attack_rate": 0.6583,
+ "sacrifice_moves": 354,
+ "sound_sacrifice_moves": 315
+}

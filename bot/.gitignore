@@ -1,0 +1,6 @@
+.env
+queue.json
+.venv/
+__pycache__/
+*.pyc
+games/

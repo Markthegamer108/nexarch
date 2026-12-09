@@ -1,6 +1,6 @@
 # Grading engines
 
-Nexarch's training data is graded by other engines. They run as separate programs and Nexarch talks to
+Trident's training data is graded by other engines. They run as separate programs and Trident talks to
 them over UCI. None of them are included in this repository, because most are GPL or AGPL licensed.
 Download them from their own projects.
 

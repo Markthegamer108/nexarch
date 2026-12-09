@@ -25,6 +25,10 @@
 #include <QSettings>
 #include <QPalette>
 #include <QStyleFactory>
+#include <QFile>
+#include <QFileSystemWatcher>
+#include <QJsonDocument>
+#include <QJsonParseError>
 
 #include <mersenne.h>
 #include <enginemanager.h>
@@ -53,6 +57,7 @@ CuteChessApplication::CuteChessApplication(int& argc, char* argv[])
 	  m_settingsDialog(nullptr),
 	  m_tournamentResultsDialog(nullptr),
 	  m_engineManager(nullptr),
+	  m_engineWatcher(nullptr),
 	  m_gameManager(nullptr),
 	  m_gameDatabaseManager(nullptr),
 	  m_gameDatabaseDialog(nullptr),
@@ -100,7 +105,7 @@ CuteChessApplication::CuteChessApplication(int& argc, char* argv[])
 	QCoreApplication::setOrganizationName("cutechess");
 	QCoreApplication::setOrganizationDomain("cutechess.com");
 	QCoreApplication::setApplicationName("cutechess");
-	QApplication::setApplicationDisplayName("Cute Chess - Nexarch Remake");
+	QApplication::setApplicationDisplayName("Cute Chess - Trident Remake");
 	QCoreApplication::setApplicationVersion(CUTECHESS_VERSION);
 
 	// Use Ini format on all platforms
@@ -108,6 +113,17 @@ CuteChessApplication::CuteChessApplication(int& argc, char* argv[])
 
 	// Load the engines
 	engineManager()->loadEngines(configPath() + QLatin1String("/engines.json"));
+
+	// Live-reload engines whenever engines.json changes on disk (drag-and-drop
+	// installs, catalog downloads, external edits) so no restart is needed.
+	const QString enginesFile = configPath() + QLatin1String("/engines.json");
+	m_engineWatcher = new QFileSystemWatcher(this);
+	m_engineWatcher->addPath(enginesFile);
+	m_engineWatcher->addPath(configPath());
+	connect(m_engineWatcher, &QFileSystemWatcher::fileChanged,
+		this, &CuteChessApplication::reloadEngines);
+	connect(m_engineWatcher, &QFileSystemWatcher::directoryChanged,
+		this, &CuteChessApplication::reloadEngines);
 
 	// Read the game database state
 	gameDatabaseManager()->readState(configPath() + QLatin1String("/gamedb.bin"));
@@ -156,6 +172,41 @@ QString CuteChessApplication::configPath()
 		dir.mkpath(fi.absolutePath());
 
 	return fi.absolutePath();
+}
+
+void CuteChessApplication::reloadEngines()
+{
+	const QString path = configPath() + QLatin1String("/engines.json");
+	if (!QFile::exists(path))
+		return;
+
+	// Only swap the live list after the file is a complete JSON array. This
+	// ignores the partial writes that some editors/savers produce, which would
+	// otherwise leave the engine list empty.
+	QFile file(path);
+	if (!file.open(QIODevice::ReadOnly))
+		return;
+	QJsonParseError error;
+	const QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &error);
+	file.close();
+	if (error.error != QJsonParseError::NoError || !doc.isArray())
+	{
+		if (!m_engineWatcher->files().contains(path))
+			m_engineWatcher->addPath(path);
+		return;
+	}
+
+	EngineManager* manager = engineManager();
+	manager->setEngines(QList<EngineConfiguration>());
+	manager->loadEngines(path);
+
+	// A rename-style save makes the watcher drop the file; re-arm it.
+	if (!m_engineWatcher->files().contains(path))
+		m_engineWatcher->addPath(path);
+
+	emit enginesReloaded();
+	qWarning("Engines reloaded from %s: %d engine(s)",
+	      qUtf8Printable(path), manager->engineCount());
 }
 
 EngineManager* CuteChessApplication::engineManager()

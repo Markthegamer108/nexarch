@@ -1,0 +1,22 @@
+# Trident as a systemd *user* service on this PC.
+#   install:  cp deploy/trident-bot.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   start:    systemctl --user start trident-bot        stop: systemctl --user stop trident-bot
+#   at login: systemctl --user enable trident-bot      logs: journalctl --user -u trident-bot -f
+# Restarting mid-game is safe: it reconnects and plays on. (TRIDENT_RESIGN_ON_STOP=1 resigns instead.)
+[Unit]
+Description=Trident - Lichess bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+WorkingDirectory=/home/mark/projects/trident-bot
+ExecStart=/home/mark/projects/trident-bot/.venv/bin/python -u -m trident_bot run
+Restart=on-failure
+RestartSec=20
+# 2 = bad token / not a BOT / no engine: restarting would not help
+RestartPreventExitStatus=2
+TimeoutStopSec=30
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,30 @@
+{
+  "base": "./engine/trident-th",
+  "base_sha256": "bf9f241b9ad76dadecea8b02d581065882a9cf238ba1381f91725b425033d910",
+  "base_opts": {
+    "Threads": 1,
+    "Hash": 16,
+    "EvalFile": "nets/trident-g5.nnue",
+    "Gambits": "false",
+    "ThreatHistory": "false"
+  },
+  "cand": "./engine/trident-th",
+  "cand_sha256": "bf9f241b9ad76dadecea8b02d581065882a9cf238ba1381f91725b425033d910",
+  "cand_opts": {
+    "Threads": 1,
+    "Hash": 16,
+    "EvalFile": "nets/trident-g5.nnue",
+    "Gambits": "false",
+    "ThreatHistory": "true"
+  },
+  "net_sha256": "47f66c85ee1a3d63006b3a2ce89711e3971c7d36918a1f5921aeffd5c7eeb11f",
+  "book": "openings/uho-8mvs.epd",
+  "book_sha256": "e4ccf9297520743bb44705908b510ae45f817a146418c7773aaf44bed2cf8428",
+  "nodes": 100000,
+  "depth": null,
+  "seed": 20261243,
+  "concurrency": 4,
+  "max_pairs": 300,
+  "host": "MSI-2025",
+  "cpus": 12
+}

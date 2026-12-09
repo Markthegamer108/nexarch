@@ -1,0 +1,52 @@
+{
+  "pairs": 296,
+  "games": 592,
+  "pentanomial": [
+    6,
+    91,
+    128,
+    66,
+    5
+  ],
+  "elo": -15.856880480271776,
+  "elo_95": [
+    -32.14529586028532,
+    0.36212560556990514
+  ],
+  "llr_method": "exact",
+  "llr": -2.955383042147759,
+  "llr_approx": -3.047365703727791,
+  "llr_exact": -2.955383042147759,
+  "llr_bounds": [
+    -2.9444389791664403,
+    2.9444389791664403
+  ],
+  "decision": "H0 accepted (no gain of elo1)",
+  "terminations": {
+    "adjudication: both engines agree black wins": 20,
+    "insufficient_material": 49,
+    "time forfeit cand": 1,
+    "fifty_moves": 20,
+    "adjudication: draw": 31,
+    "adjudication: both engines agree white wins": 252,
+    "threefold_repetition": 219
+  },
+  "per_engine": {
+    "cand": {
+      "moves": 37402,
+      "mean_ms_per_move": 228.29346024276776,
+      "mean_depth": 15.753007860542217,
+      "mean_nodes": 158925.23078979735
+    },
+    "base": {
+      "moves": 37383,
+      "mean_ms_per_move": 226.42752053072252,
+      "mean_depth": 16.075809860096836,
+      "mean_nodes": 182252.1446111869
+    }
+  },
+  "time_forfeits": {
+    "base": 0,
+    "cand": 1
+  }
+}

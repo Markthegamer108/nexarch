@@ -60,7 +60,12 @@
 #include "evalwidget.h"
 #include "boardview/boardscene.h"
 #include "tournamentresultsdlg.h"
-#include "nexarch.h"
+#include "trident.h"
+#include "tridentengineinstaller.h"
+#include "tridentanalysis.h"
+#include <QDialog>
+#include <QJsonObject>
+#include <QStatusBar>
 
 #if 0
 #include <modeltest.h>
@@ -245,17 +250,23 @@ void MainWindow::createActions()
 	#endif
 
 	m_playOnlineAct = new QAction(tr("Play &Online..."), this);
-	m_rankingsAct = new QAction(tr("Live &Rankings..."), this);
-	m_nexarchSettingsAct = new QAction(tr("Nexarch &Settings..."), this);
+	m_rankingsAct = new QAction(tr("Arena &Leaderboards..."), this);
+	m_profileAct = new QAction(tr("My &Profile..."), this);
+	m_tridentSettingsAct = new QAction(tr("Trident &Settings..."), this);
+	m_engineInstallerAct = new QAction(tr("Install &Engines..."), this);
+	m_analysisAct = new QAction(tr("&Analyze Game..."), this);
 	m_creditsAct = new QAction(tr("&Credits..."), this);
 
-	m_aboutAct = new QAction(tr("&About Cute Chess - Nexarch Remake..."), this);
+	m_aboutAct = new QAction(tr("&About Cute Chess - Trident Remake..."), this);
 	m_aboutAct->setMenuRole(QAction::AboutRole);
 
 	connect(m_newGameAct, SIGNAL(triggered()), this, SLOT(newGame()));
 	connect(m_playOnlineAct, SIGNAL(triggered()), this, SLOT(playOnline()));
 	connect(m_rankingsAct, SIGNAL(triggered()), this, SLOT(showRankings()));
-	connect(m_nexarchSettingsAct, SIGNAL(triggered()), this, SLOT(showNexarchSettings()));
+	connect(m_profileAct, SIGNAL(triggered()), this, SLOT(showProfile()));
+	connect(m_tridentSettingsAct, SIGNAL(triggered()), this, SLOT(showTridentSettings()));
+	connect(m_engineInstallerAct, SIGNAL(triggered()), this, SLOT(showEngineInstaller()));
+	connect(m_analysisAct, SIGNAL(triggered()), this, SLOT(showAnalysis()));
 	connect(m_creditsAct, SIGNAL(triggered()), this, SLOT(showCredits()));
 	connect(m_copyFenAct, SIGNAL(triggered()), this, SLOT(copyFen()));
 	connect(m_pasteFenAct, SIGNAL(triggered()), this, SLOT(pasteFen()));
@@ -332,6 +343,8 @@ void MainWindow::createMenus()
 	m_gameMenu->addAction(m_copyPgnAct);
 	m_gameMenu->addAction(m_pasteFenAct);
 	m_gameMenu->addSeparator();
+	m_gameMenu->addAction(m_analysisAct);
+	m_gameMenu->addSeparator();
 	m_gameMenu->addAction(m_adjudicateDrawAct);
 	m_gameMenu->addAction(m_adjudicateWhiteWinAct);
 	m_gameMenu->addAction(m_adjudicateBlackWinAct);
@@ -346,12 +359,14 @@ void MainWindow::createMenus()
 	m_tournamentMenu->addAction(m_showTournamentResultsAct);
 	m_stopTournamentAct->setEnabled(false);
 
-	auto nexarchMenu = menuBar()->addMenu(tr("&Nexarch"));
-	nexarchMenu->addAction(m_playOnlineAct);
-	nexarchMenu->addAction(m_rankingsAct);
-	nexarchMenu->addSeparator();
-	nexarchMenu->addAction(m_nexarchSettingsAct);
-	nexarchMenu->addAction(m_creditsAct);
+	auto tridentMenu = menuBar()->addMenu(tr("&Trident"));
+	tridentMenu->addAction(m_playOnlineAct);
+	tridentMenu->addAction(m_rankingsAct);
+	tridentMenu->addAction(m_profileAct);
+	tridentMenu->addSeparator();
+	tridentMenu->addAction(m_engineInstallerAct);
+	tridentMenu->addAction(m_tridentSettingsAct);
+	tridentMenu->addAction(m_creditsAct);
 
 	m_toolsMenu = menuBar()->addMenu(tr("T&ools"));
 	m_toolsMenu->addAction(m_showSettingsAct);
@@ -511,7 +526,7 @@ void MainWindow::addGame(ChessGame* game)
 				QString pgn;
 				QTextStream stream(&pgn);
 				finishedGame->pgn()->write(stream);
-				Nexarch::sendGame(pgn, result.toShortString());
+				Trident::sendGame(pgn, result.toShortString());
 			});
 	}
 
@@ -768,7 +783,7 @@ void MainWindow::closeCurrentGame()
 
 void MainWindow::newGame()
 {
-	Nexarch::applyStrength();
+	Trident::applyStrength();
 	EngineManager* engineManager = CuteChessApplication::instance()->engineManager();
 	NewGameDialog dlg(engineManager, this);
 	if (dlg.exec() != QDialog::Accepted)
@@ -802,18 +817,65 @@ void MainWindow::newGame()
 
 void MainWindow::playOnline()
 {
-	NexarchOnlineDialog dialog(this);
+	if (!Trident::loggedIn())
+	{
+		TridentLoginDialog login(this);
+		if (login.exec() != QDialog::Accepted || !login.loggedIn())
+			return;
+	}
+
+	TridentOnlineDialog dialog(this);
 	if (dialog.exec() != QDialog::Accepted)
 		return;
-	NexarchOnline* online = dialog.takeOnline();
+	TridentOnline* online = dialog.takeOnline();
 	if (online == nullptr)
 		return;
 	online->setParent(this);
 
-	const bool humanIsWhite = online->color() == "w";
-	auto game = new ChessGame(Chess::BoardFactory::create("standard"), new PgnGame());
-	game->setTimeControl(TimeControl("inf"));
+	// One panel per online game, in a right-hand dock. A previous game's
+	// panel is replaced so the dock never stacks up.
+	if (m_onlineDock != nullptr)
+		delete m_onlineDock.data();
+	auto panel = new TridentGamePanel(online, this);
+	auto dock = new QDockWidget(tr("Online game - room %1").arg(online->room()), this);
+	dock->setObjectName(QStringLiteral("tridentOnlineDock"));
+	dock->setWidget(panel);
+	dock->setFeatures(QDockWidget::DockWidgetMovable
+		| QDockWidget::DockWidgetClosable);
+	addDockWidget(Qt::RightDockWidgetArea, dock);
+	m_onlineDock = dock;
 
+	const bool humanIsWhite = online->color() == "w";
+	const bool team = dialog.isTeam();
+	const Chess::Side humanSide = humanIsWhite ? Chess::Side::White : Chess::Side::Black;
+	const Chess::Side remoteSide = humanIsWhite ? Chess::Side::Black : Chess::Side::White;
+
+	auto game = new ChessGame(Chess::BoardFactory::create("standard"), new PgnGame());
+	// Show the board from the local player's side, like every online chess site.
+	game->setBoardShouldBeFlipped(!humanIsWhite);
+
+	// The arena owns the clock, but the board must show it: seed a real time
+	// control from the server so the clocks under the names tick instead of
+	// reading infinity. Local expiry never decides anything (see
+	// setCanPlayAfterTimeout below) - only the server may flag.
+	const int clockBase = online->clockBase();
+	if (clockBase > 0)
+	{
+		const QString spec = online->clockMoves() > 0
+			? QString("%1/%2+%3").arg(online->clockMoves())
+				.arg(clockBase).arg(online->clockInc())
+			: QString("%1+%2").arg(clockBase).arg(online->clockInc());
+		TimeControl whiteTc(spec);
+		TimeControl blackTc(spec);
+		whiteTc.setTimeLeft(qMax(0, online->clockLeft(true)));
+		blackTc.setTimeLeft(qMax(0, online->clockLeft(false)));
+		game->setTimeControl(whiteTc, Chess::Side::White);
+		game->setTimeControl(blackTc, Chess::Side::Black);
+	}
+	else
+		game->setTimeControl(TimeControl("inf"));
+
+	// Replay moves that already happened before this window opened.
 	const QStringList initial = online->initialMoves();
 	if (!initial.isEmpty())
 	{
@@ -830,13 +892,12 @@ void MainWindow::playOnline()
 		game->setMoves(moves);
 	}
 
-	if (((initial.size() % 2) == 0) == humanIsWhite)
-		game->pause();
-
-	auto human = new HumanBuilder(online->playerName());
+	PlayerBuilder* humanBuilder = team
+		? static_cast<PlayerBuilder*>(new RelayBuilder(online->playerName()))
+		: static_cast<PlayerBuilder*>(new HumanBuilder(online->playerName()));
 	auto remote = new RemoteBuilder(online->opponentName());
-	PlayerBuilder* white = humanIsWhite ? static_cast<PlayerBuilder*>(human) : remote;
-	PlayerBuilder* black = humanIsWhite ? static_cast<PlayerBuilder*>(remote) : human;
+	PlayerBuilder* white = humanIsWhite ? humanBuilder : remote;
+	PlayerBuilder* black = humanIsWhite ? remote : humanBuilder;
 
 	connect(game, SIGNAL(initialized(ChessGame*)),
 		this, SLOT(addGame(ChessGame*)));
@@ -847,14 +908,55 @@ void MainWindow::playOnline()
 	connect(game, &ChessGame::started, this,
 		[=](ChessGame* startedGame)
 		{
-			RemotePlayer* player = qobject_cast<RemotePlayer*>(
-				startedGame->player(humanIsWhite ? Chess::Side::Black : Chess::Side::White));
-			if (player != nullptr)
-				connect(online, &NexarchOnline::movesReceived,
-					player, &RemotePlayer::receiveMoves);
+			// Both clocks are only a mirror of the arena's. A local flag fall
+			// must never end the game, because the server's clock is the one
+			// that counts and it may still show time.
+			for (int i = 0; i < 2; ++i)
+			{
+				ChessPlayer* player = startedGame->player(Chess::Side::Type(i));
+				if (player != nullptr)
+					player->setCanPlayAfterTimeout(true);
+			}
+
+			RemotePlayer* enemy = qobject_cast<RemotePlayer*>(
+				startedGame->player(remoteSide));
+			RelayHuman* relay = qobject_cast<RelayHuman*>(
+				startedGame->player(humanSide));
+
+			if (team)
+			{
+				// Our own moves go out through the relay player; anything the
+				// server reports for our side (including the teammate's moves)
+				// is applied here, so both boards stay identical.
+				if (relay != nullptr)
+					connect(relay, &RelayHuman::moveToServer,
+						online, &TridentOnline::sendMove);
+				connect(online, &TridentOnline::movesReceived, startedGame,
+					[=](const QStringList& moves)
+					{
+						for (const QString& uci : moves)
+						{
+							Chess::Move move = startedGame->board()->moveFromString(uci);
+							if (move.isNull() || !startedGame->board()->isLegalMove(move))
+								continue;
+							if (startedGame->board()->sideToMove() == humanSide)
+								startedGame->onMoveMade(move);
+							else if (enemy != nullptr)
+								enemy->receiveMove(uci);
+						}
+					});
+			}
+			else if (enemy != nullptr)
+			{
+				connect(online, &TridentOnline::movesReceived,
+					enemy, &RemotePlayer::receiveMoves);
+			}
+
 			connect(startedGame, &ChessGame::moveMade, startedGame,
 				[=](const Chess::GenericMove& move, const QString&, const QString&)
 				{
+					if (team)
+						return; // team moves already went through RelayHuman
 					int ply = startedGame->moves().size();
 					if (ply <= skip)
 						return;
@@ -871,27 +973,94 @@ void MainWindow::playOnline()
 					online->stopPolling();
 					online->reportResult(result.toShortString());
 				});
+			// A flag fall or an abandonment is decided on the server, where the
+			// clocks live. Mirror that result onto the local board.
+			connect(online, &TridentOnline::gameOver, startedGame,
+				[startedGame](const QString& text)
+				{
+					Chess::Result result(text);
+					if (result.isNone())
+						return;
+					QMetaObject::invokeMethod(startedGame, "onServerResult",
+						Qt::QueuedConnection, Q_ARG(Chess::Result, result));
+				});
 			online->startPolling();
 		});
+
+	// Server-authoritative clocks. The local board has no clock; this is the
+	// truth, straight from the arena.
+	connect(online, &TridentOnline::stateChanged, this,
+		[=](const QJsonObject& state)
+		{
+			const QJsonObject clocks = state.value("clocks").toObject();
+			auto format = [](double seconds)
+			{
+				int total = int(seconds + 0.5);
+				if (total < 0)
+					total = 0;
+				if (total >= 3600)
+					return QString("%1:%2:%3").arg(total / 3600)
+						.arg((total / 60) % 60, 2, 10, QChar('0'))
+						.arg(total % 60, 2, 10, QChar('0'));
+				return QString("%1:%2").arg(total / 60)
+					.arg(total % 60, 2, 10, QChar('0'));
+			};
+			const QString mine = format(clocks.value(humanIsWhite ? "w" : "b").toDouble());
+			const QString theirs = format(clocks.value(humanIsWhite ? "b" : "w").toDouble());
+			QString text = tr("You %1   |   %2 %3")
+				.arg(mine, online->opponentName(), theirs);
+			if (team)
+				text += tr("   |   teams, shared clock");
+			statusBar()->showMessage(text);
+		});
+
+	connect(online, &TridentOnline::failed, this, [this](const QString& message)
+	{
+		statusBar()->showMessage(tr("Arena: %1").arg(message), 8000);
+	});
 
 	CuteChessApplication::instance()->gameManager()->newGame(game, white, black);
 }
 
 void MainWindow::showRankings()
 {
-	NexarchRankingsDialog dialog(this);
+	TridentRankingsDialog dialog(this);
 	dialog.exec();
 }
 
-void MainWindow::showNexarchSettings()
+void MainWindow::showProfile()
 {
-	NexarchSettingsDialog dialog(this);
+	if (!Trident::loggedIn())
+	{
+		TridentLoginDialog login(this);
+		if (login.exec() != QDialog::Accepted || !login.loggedIn())
+			return;
+	}
+	TridentProfileDialog dialog(this);
+	dialog.exec();
+}
+
+void MainWindow::showTridentSettings()
+{
+	TridentSettingsDialog dialog(this);
+	dialog.exec();
+}
+
+void MainWindow::showEngineInstaller()
+{
+	TridentEngineInstaller dialog(this);
+	dialog.exec();
+}
+
+void MainWindow::showAnalysis()
+{
+	TridentAnalysisDialog dialog(m_game, this);
 	dialog.exec();
 }
 
 void MainWindow::showCredits()
 {
-	NexarchCreditsDialog dialog(this);
+	TridentCreditsDialog dialog(this);
 	dialog.exec();
 }
 
@@ -937,7 +1106,7 @@ void MainWindow::onGameFinished(ChessGame* game)
 
 void MainWindow::newTournament()
 {
-	Nexarch::applyStrength();
+	Trident::applyStrength();
 	NewTournamentDialog dlg(CuteChessApplication::instance()->engineManager(), this);
 	if (dlg.exec() != QDialog::Accepted)
 		return;
@@ -1168,21 +1337,21 @@ void MainWindow::pasteFen()
 void MainWindow::showAboutDialog()
 {
 	QString html;
-	html += "<h3>" + QString("Cute Chess - Nexarch Remake 1.0") + "</h3>";
+	html += "<h3>" + QString("Cute Chess - Trident Remake 1.0") + "</h3>";
 	html += "<p>" + tr("A modified build of Cute Chess %1, GPL-3.0-or-later.")
 		.arg(CuteChessApplication::applicationVersion()) + "</p>";
 	html += "<p>" + tr("Using Qt version %1").arg(qVersion()) + "</p>";
 	html += "<p>" + tr("Running on %1/%2").arg(QSysInfo::prettyProductName(), QSysInfo::currentCpuArchitecture()) + "</p>";
 	html += "<p>" + tr("Cute Chess copyright 2008-2020 the Cute Chess authors. "
-			   "Nexarch additions copyright 2026 Mark Ivanovskyy.") + "</p>";
+			   "Trident additions copyright 2026 Mark Ivanovskyy.") + "</p>";
 	html += "<p>" + tr("This is free software; see the source for copying "
 			   "conditions. There is NO warranty; not even for "
 			   "MERCHANTABILITY or FITNESS FOR A PARTICULAR "
 			   "PURPOSE.") + "</p>";
 	html += "<a href=\"http://cutechess.com\">cutechess.com</a><br>";
-	html += "<a href=\"https://github.com/Markthegamer108/nexarch\">Nexarch on GitHub</a><br>";
+	html += "<a href=\"" TRIDENT_REPO_URL "\">Trident on GitHub</a><br>";
 
-	QMessageBox::about(this, tr("About Cute Chess - Nexarch Remake"), html);
+	QMessageBox::about(this, tr("About Cute Chess - Trident Remake"), html);
 }
 
 void MainWindow::lockCurrentGame()

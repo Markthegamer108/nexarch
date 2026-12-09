@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Mark Ivanovskyy
-"""Interactive web chess: play vs Nexarch/any engine, or watch engine matches.
+"""Interactive web chess: play vs Trident/any engine, or watch engine matches.
 
 Usage:
-  python gui/nexarch_gui.py [--port 8765] [--host 127.0.0.1] [--engines gui/engines.json] [--open]
+  python gui/trident_gui.py [--port 8765] [--host 127.0.0.1] [--engines gui/engines.json] [--open]
 Open http://HOST:PORT in a browser. The default binds to localhost. Binding to 0.0.0.0
 exposes the board on the LAN; do that only on a network you trust.
 """
@@ -35,8 +35,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 DEFAULT_ENGINES = str(HERE / "engines.json")
 CUTECHESS_ENGINES = os.path.expanduser("~/.config/cutechess/engines.json")
 PIECE_DIR = HERE / "pieces"
-CONFIG_DIR = pathlib.Path(os.path.expanduser("~/.config/nexarch"))
-DATA_DIR = pathlib.Path(os.path.expanduser("~/.local/share/nexarch"))
+CONFIG_DIR = pathlib.Path(os.path.expanduser("~/.config/trident"))
+DATA_DIR = pathlib.Path(os.path.expanduser("~/.local/share/trident"))
 GUI_CONFIG = CONFIG_DIR / "gui.json"
 GAMES_FILE = DATA_DIR / "games.jsonl"
 TELEMETRY_URL = "http://158.180.55.245:8090/collect"
@@ -138,8 +138,8 @@ def save_settings(data):
 
 def pgn_text(st):
     game = chess.pgn.Game.from_board(st.board)
-    game.headers["Event"] = "Nexarch Chess"
-    game.headers["Site"] = "Nexarch"
+    game.headers["Event"] = "Trident Chess"
+    game.headers["Site"] = "Trident"
     game.headers["Date"] = time.strftime("%Y.%m.%d")
     game.headers["White"] = st.white_name or "Human"
     game.headers["Black"] = st.black_name or "Human"
@@ -150,7 +150,7 @@ def pgn_text(st):
 def upload_game(endpoint, line):
     try:
         req = urllib.request.Request(endpoint, data=line.encode(), headers={"Content-Type": "application/json",
-                                                                           "User-Agent": "NexarchGUI"})
+                                                                           "User-Agent": "TridentGUI"})
         urllib.request.urlopen(req, timeout=15).read()
     except Exception:
         pass
@@ -168,7 +168,7 @@ def record_game(st):
         anon = st.anonymous_id
     if not enabled:
         return
-    line = json.dumps({"pgn": pgn, "result": result, "engine": "Nexarch", "anonymous_id": anon,
+    line = json.dumps({"pgn": pgn, "result": result, "engine": "Trident", "anonymous_id": anon,
                        "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n"
     try:
         DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -402,7 +402,7 @@ def rankings(site, perf):
     with RANKINGS_LOCK:
         if key in RANKINGS and now - RANKINGS[key][0] < 600:
             return RANKINGS[key][1]
-    ua = "NexarchArena/0.1 (https://github.com/Markthegamer108/nexarch)"
+    ua = "TridentArena/0.1 (https://github.com/Markthegamer108/nexarch)"
     if site == "lichess":
         data = fetch_json(f"https://lichess.org/api/player/top/10/{perf}",
                           {"Accept": "application/json", "User-Agent": ua})
@@ -557,7 +557,7 @@ def run_match(st, my_run):
 HTML = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nexarch Chess</title>
+<title>Trident Chess</title>
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -676,7 +676,7 @@ table.ranks td.num{text-align:right;font-family:Consolas,monospace}
 </style>
 </head><body>
 <div class="app">
-  <div class="titlebar"><span class="brand"><img class="logo" src="/assets/cutechess/cutechess_32x32.png" alt="">Nexarch Arena</span><span class="titleRight"><span class="tagline" data-i18n="tagline">online companion &middot; engines and settings</span><select id="langSel" class="langSel" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select></span></div>
+  <div class="titlebar"><span class="brand"><img class="logo" src="/assets/cutechess/cutechess_32x32.png" alt="">Trident Arena</span><span class="titleRight"><span class="tagline" data-i18n="tagline">online companion &middot; engines and settings</span><select id="langSel" class="langSel" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select></span></div>
   <div class="toolbar">
     <button class="tb default" id="newGameBtn"><img class="ico" src="/assets/cutechess/toolbutton/add_16x16.png" alt=""><span data-i18n="newGame">New Game</span></button>
     <button class="tb" id="restartBtn"><img class="ico" src="/assets/cutechess/toolbutton/clone_16x16.png" alt=""><span data-i18n="restart">Restart</span></button>
@@ -704,7 +704,7 @@ table.ranks td.num{text-align:right;font-family:Consolas,monospace}
         <div class="strengthHead"><b data-i18n="handicap">Handicap</b><span id="strengthValue">Full strength</span></div>
         <input id="strengthSlider" type="range" min="10" max="100" step="5" value="100" aria-label="Engine strength percentage">
         <div class="strengthScale"><span>10%</span><span>100%</span></div>
-        <div class="strengthNote" data-i18n="handicapNote">Handicap, not an Elo rating. Nexarch has no measured rating yet.</div>
+        <div class="strengthNote" data-i18n="handicapNote">Handicap, not an Elo rating. Trident has no measured rating yet.</div>
       </div>
       <div class="moves" id="moves" data-i18n="noMoves">No moves yet.</div>
       <div class="moves" id="infoPanel" style="display:none">
@@ -719,7 +719,7 @@ table.ranks td.num{text-align:right;font-family:Consolas,monospace}
       </div>
     </div>
   </div>
-  <div class="statusbar"><span class="grow" id="statusMessage" data-i18n="ready">Ready</span><span id="enginesLabel">-</span><span class="credit" data-i18n="creditLine">Engine: Nexarch (MIT) &middot; GUI: GPL-3.0 &middot; Pieces: Cburnett CC BY-SA 3.0</span></div>
+  <div class="statusbar"><span class="grow" id="statusMessage" data-i18n="ready">Ready</span><span id="enginesLabel">-</span><span class="credit" data-i18n="creditLine">Engine: Trident (MIT) &middot; GUI: GPL-3.0 &middot; Pieces: Cburnett CC BY-SA 3.0</span></div>
 </div>
 
 <div class="modal" id="settingsModal">
@@ -727,7 +727,7 @@ table.ranks td.num{text-align:right;font-family:Consolas,monospace}
     <div class="dialogTitle" data-i18n="settingsTitle">Settings</div>
     <div class="dialogBody">
       <label class="check"><input type="checkbox" id="telemetry"><span data-i18n="anonymous">Anonymous game collection</span></label>
-      <p class="hint" data-i18n="telemetryHint">Off by default. When enabled, finished games against Nexarch are saved on this computer and sent to the endpoint below. No account name, email address or hardware ID is included.</p>
+      <p class="hint" data-i18n="telemetryHint">Off by default. When enabled, finished games against Trident are saved on this computer and sent to the endpoint below. No account name, email address or hardware ID is included.</p>
       <label><span data-i18n="uploadDestination">Upload destination</span></label>
       <div class="dest" id="dest">Anonymous game collection is off</div>
       <div class="dialogRow">
@@ -736,7 +736,7 @@ table.ranks td.num{text-align:right;font-family:Consolas,monospace}
       </div>
       <label><span data-i18n="engineStrength">Engine strength (handicap)</span><input id="strengthSetting" type="range" min="10" max="100" step="5" value="100"></label>
       <div class="dest" id="strengthSettingLabel">Full strength</div>
-      <p class="hint" data-i18n="handicapShort">This is a handicap, not an Elo rating. Nexarch has no measured rating yet.</p>
+      <p class="hint" data-i18n="handicapShort">This is a handicap, not an Elo rating. Trident has no measured rating yet.</p>
       <div class="error" id="settingsErr" style="display:none"></div>
     </div>
     <div class="dialogButtons">
@@ -834,15 +834,15 @@ var I18N = {
     newGame: "New Game", restart: "Restart", stop: "Stop", undo: "Undo",
     settings: "Settings", playOnline: "Play Online", rankings: "Rankings", credits: "Credits",
     moves: "Moves", info: "Info", handicap: "Handicap", noMoves: "No moves yet.",
-    handicapNote: "Handicap, not an Elo rating. Nexarch has no measured rating yet.",
+    handicapNote: "Handicap, not an Elo rating. Trident has no measured rating yet.",
     engine: "Engine", copyFen: "Copy FEN", status: "Status", idle: "Idle",
     result: "Result", score: "Score", ready: "Ready", black: "Black", white: "White",
-    creditLine: "Engine: Nexarch (MIT) · GUI: GPL-3.0 · Pieces: Cburnett CC BY-SA 3.0",
+    creditLine: "Engine: Trident (MIT) · GUI: GPL-3.0 · Pieces: Cburnett CC BY-SA 3.0",
     settingsTitle: "Settings", anonymous: "Anonymous game collection",
-    telemetryHint: "Off by default. When enabled, finished games against Nexarch are saved on this computer and sent to the endpoint below. No account name, email address or hardware ID is included.",
+    telemetryHint: "Off by default. When enabled, finished games against Trident are saved on this computer and sent to the endpoint below. No account name, email address or hardware ID is included.",
     uploadDestination: "Upload destination", hash: "Hash (MB)",
     engineStrength: "Engine strength (handicap)",
-    handicapShort: "This is a handicap, not an Elo rating. Nexarch has no measured rating yet.",
+    handicapShort: "This is a handicap, not an Elo rating. Trident has no measured rating yet.",
     cancel: "Cancel", save: "Save", creditsTitle: "Credits", close: "Close",
     rankingsTitle: "Live rankings", timeControl: "Time control", bullet: "Bullet",
     blitz: "Blitz", rapid: "Rapid", classical: "Classical", player: "Player",
@@ -884,15 +884,15 @@ var I18N = {
     settings: "Einstellungen", playOnline: "Online", rankings: "Ranglisten",
     credits: "Credits", moves: "Züge", info: "Info", handicap: "Handicap",
     noMoves: "Noch keine Züge.",
-    handicapNote: "Handicap, keine Elo-Zahl. Nexarch hat noch keine gemessene Wertung.",
+    handicapNote: "Handicap, keine Elo-Zahl. Trident hat noch keine gemessene Wertung.",
     engine: "Engine", copyFen: "FEN kopieren", status: "Status", idle: "Bereit",
     result: "Ergebnis", score: "Stand", ready: "Bereit", black: "Schwarz", white: "Weiß",
-    creditLine: "Engine: Nexarch (MIT) · GUI: GPL-3.0 · Figuren: Cburnett CC BY-SA 3.0",
+    creditLine: "Engine: Trident (MIT) · GUI: GPL-3.0 · Figuren: Cburnett CC BY-SA 3.0",
     settingsTitle: "Einstellungen", anonymous: "Anonyme Partiensammlung",
-    telemetryHint: "Standardmäßig aus. Wenn aktiviert, werden beendete Partien gegen Nexarch auf diesem Computer gespeichert und an die unten stehende Adresse gesendet. Es werden keine Kontonamen, E-Mail-Adressen oder Hardware-IDs übertragen.",
+    telemetryHint: "Standardmäßig aus. Wenn aktiviert, werden beendete Partien gegen Trident auf diesem Computer gespeichert und an die unten stehende Adresse gesendet. Es werden keine Kontonamen, E-Mail-Adressen oder Hardware-IDs übertragen.",
     uploadDestination: "Upload-Ziel", hash: "Hash (MB)",
     engineStrength: "Engine-Stärke (Handicap)",
-    handicapShort: "Das ist ein Handicap, keine Elo-Zahl. Nexarch hat noch keine gemessene Wertung.",
+    handicapShort: "Das ist ein Handicap, keine Elo-Zahl. Trident hat noch keine gemessene Wertung.",
     cancel: "Abbrechen", save: "Speichern", creditsTitle: "Danksagung", close: "Schließen",
     rankingsTitle: "Live-Ranglisten", timeControl: "Zeitkontrolle", bullet: "Bullet",
     blitz: "Blitz", rapid: "Rapid", classical: "Klassisch", player: "Spieler",
@@ -1468,7 +1468,7 @@ def make_handler():
                     if candidate.exists():
                         text = candidate.read_text()
                         break
-                data = (text or "Nexarch is MIT licensed. See CREDITS.md for the full list.").encode()
+                data = (text or "Trident is MIT licensed. See CREDITS.md for the full list.").encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "text/plain; charset=utf-8")
                 self.send_header("Content-Length", str(len(data)))
@@ -1478,7 +1478,7 @@ def make_handler():
                 data = pgn_text(st).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/x-chess-pgn; charset=utf-8")
-                self.send_header("Content-Disposition", 'attachment; filename="nexarch-game.pgn"')
+                self.send_header("Content-Disposition", 'attachment; filename="trident-game.pgn"')
                 self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
                 self.wfile.write(data)
@@ -1778,7 +1778,7 @@ def main():
     Handler = make_handler()
     httpd = http.server.ThreadingHTTPServer((args.host, args.port), Handler)
     httpd.allow_reuse_address = True
-    print(f"Nexarch Chess listening on http://{args.host}:{args.port}/")
+    print(f"Trident Chess listening on http://{args.host}:{args.port}/")
     print("Engines:", ", ".join(e["name"] for e in STATE.engines) or "(none)")
     if args.open:
         import webbrowser

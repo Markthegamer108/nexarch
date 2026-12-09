@@ -1,0 +1,52 @@
+{
+  "pairs": 148,
+  "games": 296,
+  "pentanomial": [
+    2,
+    23,
+    55,
+    61,
+    7
+  ],
+  "elo": 56.8427046981255,
+  "elo_95": [
+    32.92894806130045,
+    81.30338015210585
+  ],
+  "llr_method": "exact",
+  "llr": 2.969953329834108,
+  "llr_approx": 3.567424005321518,
+  "llr_exact": 2.969953329834108,
+  "llr_bounds": [
+    -2.9444389791664403,
+    2.9444389791664403
+  ],
+  "decision": "H1 accepted (candidate stronger by ~elo1)",
+  "terminations": {
+    "adjudication: both engines agree black wins": 19,
+    "fifty_moves": 9,
+    "insufficient_material": 9,
+    "adjudication: both engines agree white wins": 133,
+    "threefold_repetition": 93,
+    "max plies": 2,
+    "adjudication: draw": 31
+  },
+  "per_engine": {
+    "cand": {
+      "moves": 18459,
+      "mean_ms_per_move": 227.5492713581451,
+      "mean_depth": 16.785416328078444,
+      "mean_nodes": 283083.6484099897
+    },
+    "base": {
+      "moves": 18504,
+      "mean_ms_per_move": 231.25081063553827,
+      "mean_depth": 16.467682663207956,
+      "mean_nodes": 283761.8470600951
+    }
+  },
+  "time_forfeits": {
+    "base": 0,
+    "cand": 0
+  }
+}

@@ -202,7 +202,10 @@ add_executable(gui
 	projects/gui/src/boardview/piecechooser.cpp
 
 	projects/gui/src/mainwindow.cpp
-	projects/gui/src/nexarch.cpp
+	projects/gui/src/trident.cpp
+	projects/gui/src/tridentengineinstaller.cpp
+	projects/gui/src/tridentanalysis.cpp
+	projects/gui/src/tridentuci.cpp
 	projects/gui/src/gameviewer.cpp
 	projects/gui/src/engineconfigurationdlg.cpp
 	projects/gui/src/gamewall.cpp

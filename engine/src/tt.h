@@ -9,6 +9,7 @@ enum Bound : int { BOUND_NONE = 0, BOUND_UPPER = 1, BOUND_LOWER = 2, BOUND_EXACT
 struct TTData {
   Move move;
   int score, eval, depth, bound;
+  bool ttPv;
 };
 
 class TT {
@@ -17,7 +18,7 @@ class TT {
   void clear();
   void new_search() { generation_ = u8(generation_ + 4); }
   bool probe(u64 key, TTData& out) const;
-  void store(u64 key, Move move, int score, int eval, int depth, int bound);
+  void store(u64 key, Move move, int score, int eval, int depth, int bound, bool ttPv);
   void prefetch(u64 key) const { ::prefetch(&clusters_[index(key)]); }
   int hashfull() const;
 
@@ -27,7 +28,7 @@ class TT {
     Move move;
     i16 score;
     i16 eval;
-    u8 depth;
+    u8 depth_pv;  // depth in bits 0-6, ttPv flag in bit 7
     u8 gen_bound;
   };
   struct Cluster {
@@ -37,7 +38,9 @@ class TT {
   static_assert(sizeof(Entry) == 10 && sizeof(Cluster) == 32);
 
   size_t index(u64 key) const { return size_t(mul_hi64(key, clusters_.size())); }
-  int worth(const Entry& e) const { return int(e.depth) - 4 * (u8(generation_ - (e.gen_bound & 0xFC)) >> 2); }
+  int worth(const Entry& e) const {
+    return int(e.depth_pv & 0x7F) - 4 * (u8(generation_ - (e.gen_bound & 0xFC)) >> 2);
+  }
 
   std::vector<Cluster> clusters_;
   u8 generation_ = 0;

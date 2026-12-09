@@ -1,18 +1,18 @@
 # Cute Chess source
 
-Nexarch keeps the official Cute Chess 1.5.1 binaries and source here:
+Trident keeps the official Cute Chess 1.5.1 binaries and source here:
 
 - Linux: `Cute_Chess-1.5.1-x86_64.AppImage`
 - Windows: `cutechess-1.5.1-win64.zip`
 - Upstream source: https://github.com/cutechess/cutechess/archive/refs/tags/v1.5.1.tar.gz
-- Nexarch Remake source: `gui/cutechess-source/` (the literal v1.5.1 tree plus Nexarch changes)
+- Trident Remake source: `gui/cutechess-source/` (the literal v1.5.1 tree plus Trident changes)
 
 Cute Chess is free software under the GNU General Public License, version 3 or later
 (GPL-3.0-or-later). The complete corresponding source is the v1.5.1 tag above, and the
 source tarball is fetched by `tools/fetch_cutechess.py` into this directory. The binaries
-here are unmodified official releases. The release GUI is the Nexarch Remake build in
+here are unmodified official releases. The release GUI is the Trident Remake build in
 `gui/arena/`, whose complete source is `gui/cutechess-source/`; it adds online play, live
-rankings, the anonymous game setting and a Nexarch menu, and is GPL-3.0-or-later.
+rankings, the anonymous game setting and a Trident menu, and is GPL-3.0-or-later.
 
 To rebuild on Linux:
 

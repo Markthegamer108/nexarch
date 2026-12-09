@@ -87,6 +87,8 @@ class LIB_EXPORT ChessGame : public QObject
 		void onMoveMade(const Chess::Move& move);
 		void onAdjudication(const Chess::Result& result);
 		void onResignation(const Chess::Result& result);
+		/*! Stops the game with a result decided by an online server. */
+		void onServerResult(const Chess::Result& result);
 
 	signals:
 		void humanEnabled(bool);

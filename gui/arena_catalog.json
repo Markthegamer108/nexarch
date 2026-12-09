@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "updated": "2026-12-06",
+  "note": "Served by Trident Arena at /api/catalog. The desktop client downloads, probes over UCI, and writes engines.json, which is hot-reloaded.",
+  "engines": [
+    {
+      "id": "trident-g5",
+      "name": "Trident",
+      "version": "Gen 5",
+      "author": "Mark Ivanovskyy",
+      "license": "MIT (code) / ODbL-1.0 (network)",
+      "url": "",
+      "sha256": "",
+      "available": false,
+      "note": "Held back until Trident beats Stockfish 17.1 at bullet, blitz and classical."
+    },
+    {
+      "id": "stockfish",
+      "name": "Stockfish",
+      "version": "17.1",
+      "author": "The Stockfish developers",
+      "license": "GPL-3.0-or-later",
+      "url": "https://github.com/official-stockfish/Stockfish/releases",
+      "sha256": "",
+      "redistribute": false,
+      "note": "Not mirrored here. The installer opens the upstream release page; source is available there (GPL)."
+    }
+  ]
+}

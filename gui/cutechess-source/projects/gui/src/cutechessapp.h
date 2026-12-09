@@ -32,6 +32,7 @@ class GameDatabaseDialog;
 class PgnImporter;
 class ChessGame;
 class GameWall;
+class QFileSystemWatcher;
 
 class CuteChessApplication : public QApplication
 {
@@ -52,6 +53,9 @@ class CuteChessApplication : public QApplication
 		static CuteChessApplication* instance();
 		static QString userName();
 
+	signals:
+		void enginesReloaded();
+
 	public slots:
 		MainWindow* newGameWindow(ChessGame* game);
 		void newDefaultGame();
@@ -68,6 +72,7 @@ class CuteChessApplication : public QApplication
 		SettingsDialog* m_settingsDialog;
 		TournamentResultsDialog* m_tournamentResultsDialog;
 		EngineManager* m_engineManager;
+		QFileSystemWatcher* m_engineWatcher;
 		GameManager* m_gameManager;
 		GameDatabaseManager* m_gameDatabaseManager;
 		QList<QPointer<MainWindow> > m_gameWindows;
@@ -76,6 +81,7 @@ class CuteChessApplication : public QApplication
 		bool m_initialWindowCreated;
 
 	private slots:
+		void reloadEngines();
 		void onLastWindowClosed();
 		void onAboutToQuit();
 };

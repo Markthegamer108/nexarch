@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Remove a Nexarch installation, its shortcuts and its uninstall entry."""
+"""Remove a Trident installation, its shortcuts and its uninstall entry.
+
+Also removes what an install from before the rename left behind (Nexarch names), including the
+"Cute Chess - Nexarch Remake" shortcuts that the old uninstaller missed.
+"""
 import argparse
 import os
 import shutil
@@ -27,32 +31,43 @@ def main():
     args = ap.parse_args()
     prefix = Path(args.prefix).expanduser()
     if not args.yes:
-        answer = input(f"Remove Nexarch from {prefix}? [y/N] ").strip().lower()
+        answer = input(f"Remove Trident from {prefix}? [y/N] ").strip().lower()
         if answer not in ("y", "yes"):
             print("Cancelled.")
             return
     home = Path.home()
     remove(prefix)
+    names = ("Trident", "Nexarch")  # current name first, then the name before the rename
     if os.name == "nt":
         try:
             import winreg
-            winreg.DeleteKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Nexarch")
+            for name in names:
+                try:
+                    winreg.DeleteKey(winreg.HKEY_CURRENT_USER, rf"Software\Microsoft\Windows\CurrentVersion\Uninstall\{name}")
+                except Exception:
+                    pass
         except Exception:
             pass
         for folder in (Path(os.environ.get("USERPROFILE", str(home))) / "Desktop",
                        Path(os.environ.get("APPDATA", str(home))) / "Microsoft" / "Windows" / "Start Menu" / "Programs"):
-            remove(folder / "Nexarch.lnk")
+            for name in names:
+                remove(folder / f"Cute Chess - {name} Remake.lnk")
+                remove(folder / f"{name}.lnk")
     elif sys.platform == "darwin":
-        remove(home / "Applications" / "Nexarch.app")
-        remove(home / "Desktop" / "Nexarch.command")
+        for name in names:
+            remove(home / "Applications" / f"Cute Chess - {name} Remake.app")
+            remove(home / "Applications" / f"{name}.app")
+            remove(home / "Desktop" / f"{name}.command")
     else:
-        remove(home / ".local" / "share" / "applications" / "nexarch.desktop")
-        remove(home / ".local" / "share" / "applications" / "nexarch-uninstall.desktop")
-        remove(home / "Desktop" / "nexarch.desktop")
+        for name in (n.lower() for n in names):
+            remove(home / ".local" / "share" / "applications" / f"{name}.desktop")
+            remove(home / ".local" / "share" / "applications" / f"{name}-uninstall.desktop")
+            remove(home / "Desktop" / f"{name}.desktop")
     if not args.keep_data:
-        remove(home / ".config" / "nexarch")
-        remove(home / ".local" / "share" / "nexarch" / "games.jsonl")
-    print("Nexarch removed.")
+        for name in (n.lower() for n in names):
+            remove(home / ".config" / name)
+            remove(home / ".local" / "share" / name / "games.jsonl")
+    print("Trident removed.")
 
 
 if __name__ == "__main__":
