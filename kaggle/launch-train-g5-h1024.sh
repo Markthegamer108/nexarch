@@ -15,9 +15,11 @@ NAME=${G5_H1024_NAME:-nexarch-train-g5-h1024}
 export LOG=kaggle-out/launch-$NAME.log
 mkdir -p kaggle-out
 . kaggle/lib.sh
-BUDGET=${G5_H1024_BUDGET:-600}
+BUDGET=${G5_H1024_BUDGET:-720}
 EPOCHS=${G5_H1024_EPOCHS:-8}
 FISHPACK=${G5_FISHPACK:-0}
+ONLY=${G5_ONLY:-g5-a}
+B_LR=${G5_B_LR:-0.0004}
 ST=$(kernel_state "$NAME" || true)
 if [ -n "$ST" ]; then
   say "$NAME already exists ($ST): watching it instead of pushing again"
@@ -34,7 +36,7 @@ RESUME=\$(find /kaggle/input -name ab-B.pt -print -quit)
 [ -n "\$RESUME" ] || { echo "ERROR: ab-B.pt warm start not mounted"; exit 1; }
 export G5_RESUME="\$RESUME"
 if [ "$FISHPACK" = 1 ]; then bash kaggle/fetch-fishpack.sh /kaggle/temp/fishpack32.bin || exit 1; export G5_EXTRA_DATA=/kaggle/temp/fishpack32.bin; fi
-G5_MODE=h1024 G5_BUDGET=$BUDGET G5_EPOCHS=$EPOCHS G5_A_LR=0.0002 bash kaggle/train-g5.sh {out} {cpus}
+G5_MODE=h1024 G5_BUDGET=$BUDGET G5_EPOCHS=$EPOCHS G5_ONLY=$ONLY G5_A_LR=0.0002 G5_B_LR=$B_LR bash kaggle/train-g5.sh {out} {cpus}
 EOF
 )
   push_kernel "$NAME" 40 .venv/bin/python kaggle/job.py --name "$NAME" --gpu \

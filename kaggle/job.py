@@ -86,6 +86,7 @@ def main():
     ap.add_argument("--dataset", action="append", default=[])
     ap.add_argument("--source", action="append", default=[], help="kernel whose output to mount")
     ap.add_argument("--dir", default=None, help="where to write the job (default kaggle/jobs/NAME)")
+    ap.add_argument("--timeout", type=int, default=43200, help="maximum Kaggle kernel run time in seconds")
     ap.add_argument("--push", action="store_true")
     args = ap.parse_args()
 
@@ -115,7 +116,7 @@ def main():
     print(f"wrote {out} ({size / 1024:.0f} KiB)")
     if args.push:
         kaggle = os.environ.get("KAGGLE") or shutil.which("kaggle") or str(ROOT / ".venv" / "bin" / "kaggle")
-        sys.exit(subprocess.call([kaggle, "kernels", "push", "-p", str(out)]))
+        sys.exit(subprocess.call([kaggle, "kernels", "push", "-p", str(out), "-t", str(args.timeout)]))
 
 
 if __name__ == "__main__":

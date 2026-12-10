@@ -59,6 +59,13 @@ on the evaluation they work with.
 - **Tuning build**: the 19 hand-set search constants now live in `TuneParams` (`search.h`), with the tested
   values as defaults; a `-DTRIDENT_TUNE` build exposes them as `T_*` UCI options for SPSA. The release build
   shows none of them, and its defaults reproduce the tested trees exactly.
+- **Gen 5 h1024 continuation gate** (`g5-a` arm, `ab-B.pt`, 720 min, epoch 5/8, 1,061,746 steps):
+  candidate `nets/g5-a-abb-20261209.nnue` (sha `43e55ccf…`) vs deployed `nets/trident-g5.nnue`
+  (sha `47f66c85…`), fixed-node screen, 100 k nodes/move, 300 pairs, UHO-8mvs, seed 20261249,
+  binary `engine/trident` (both sides), `Gambits=false`, `Hash=16`, `Threads=1`.
+  **Result: −5.2 Elo (95 % −22.3..+11.8)**, pentanomial `[15,66,138,75,6]`. Point estimate negative,
+  CI crosses zero. **FAIL** — does not meet the +20 / CI-above-zero gate. Candidate not promoted.
+  Next: arm B (`G5_ONLY=g5-b`, `G5_B_LR=0.0004`, 720 min) launched to try a different LR; re-gate on completion.
 - **Correction history by non-pawn pieces** (audit item C4): each colour's non-pawn pieces (king included)
   get their own Zobrist key (`Position::nonpawn_key`), and two extra correction tables per side to move
   learn the same search-vs-static residual as the pawn table. `CorrectionMode=1` averages them with the
