@@ -83,6 +83,27 @@ on the evaluation they work with.
 - Do not promote on a point estimate inside the noise band; the audit showed the old fixed-length
   tests were badly underpowered.
 
+## Chess960 movegen audit (Dec 10)
+
+Manual cross-check of 960 move generation against **official python-chess 1.11.2** (the venv's
+`chess` package; the extra `python-chess 1.999` dist is a 6-file stub that ships no `chess` package,
+so no bot dependency risk).
+
+- **Verdict: current source is correct.** Fresh build and `engine/trident` (Dec 9) match
+  python-chess exactly: scharnagl 0 d3/d4 = 9006/201143, scharnagl 500 d3/d4 = 9058/204436,
+  scharnagl 518 (standard start) d3/d4 = 8902/197281.
+- The earlier divergence (scharnagl 500: 9018 vs 9058; `f1h1` missing after 1.Nf3 h6) was an
+  artifact of the **stale `trident-wide` binary** (built Dec 7, before the Dec 9 960-castling fix in
+  `position.cpp`): it omitted 960 castling moves where the rook sits on the king's rank. Rebuilt;
+  the binary is gitignored.
+- `trident-compat` on `shroombrew-oci` (built Dec 9 07:12 UTC, after all Dec 9 source edits) is
+  current: scharnagl 500 d3 = 9058 and standard-start 960 d3 = 8902, both matching python-chess.
+- 960 castling legality = FIDE convention (king lands c/g, rook lands d/f, paths and destinations
+  must be vacant and not attacked). In the standard start castling is illegal at depth ≤ 3
+  (b1/d1/f1/g1 occupied), so rights-field contents do not change d3/d4 there; the parser handles
+  KQkq, X-FEN, and compact/Shredder file-letter rights, and skips rights whose rook square is not
+  actually a rook.
+
 ## Notes
 
 - `LowMaterialGuard` (skip LMP/futility/history pruning when the mover has only pawns and king) is
