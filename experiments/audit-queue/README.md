@@ -66,6 +66,18 @@ on the evaluation they work with.
   **Result: −5.2 Elo (95 % −22.3..+11.8)**, pentanomial `[15,66,138,75,6]`. Point estimate negative,
   CI crosses zero. **FAIL** — does not meet the +20 / CI-above-zero gate. Candidate not promoted.
   Next: arm B (`G5_ONLY=g5-b`, `G5_B_LR=0.0004`, 720 min) launched to try a different LR; re-gate on completion.
+  - **Gen 5 h1024 continuation gate, arm B** (`g5-b`, `G5_B_LR=0.0004`, 580 min on T4, kernel
+    `nexarch-train-g5-h1024-b`: 5 epochs, 1,087,199 steps, nnuecheck all-match, perft PASS).
+    Candidate `nets/g5-b-abb-20261210.nnue` (sha `7d8a9e48…`, 1,579,028 bytes; checkpoint
+    `nets/g5-b-abb-20261210.pt`) vs deployed `nets/trident-g5.nnue`. Gate Dec 11 09:24–09:57
+    (Berlin): net verifies as Trident 5 with `UCI_Chess960`; Stage-1 fixed-node screen
+    (100 k nodes/move, 300 pairs, UHO-8mvs, seed 20261250): **+18.5 Elo (95 % +0.6..+36.6)**,
+    pentanomial `[13,59,123,93,12]`. The CI clears zero, but the gate bar is `elo > 20 AND
+    lower bound > 0`, and the point estimate misses the +20 bar by 1.5. **FAIL** — not
+    promoted; Stage-2 SPRT never launched. The screen was still climbing at the 300-pair cutoff
+    (+16.8 at 290 → +18.5 at 300), so a longer screen could plausibly cross +20; per protocol the
+    screen stays 300 pairs. Candidate committed per the g5-a precedent. Next: consider an arm C
+    after the GPU quota refresh (2026-12-12T00:00Z).
 - **Correction history by non-pawn pieces** (audit item C4): each colour's non-pawn pieces (king included)
   get their own Zobrist key (`Position::nonpawn_key`), and two extra correction tables per side to move
   learn the same search-vs-static residual as the pawn table. `CorrectionMode=1` averages them with the
