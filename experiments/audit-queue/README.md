@@ -104,6 +104,33 @@ so no bot dependency risk).
   KQkq, X-FEN, and compact/Shredder file-letter rights, and skips rights whose rook square is not
   actually a rook.
 
+## Chess960 bot-engine-mode audit (Dec 10; corrected Dec 11)
+
+Original reading: the bot's `_ensure_engine()` spawned the engine with no `UCI_Chess960`, so 960
+games would be searched in standard mode (no 960 castling in non-standard starts).
+
+- **Evidence that misled the original call:** perft-1 root counts for
+  `bbq2rkr/1npppp1p/5np1/pp6/4PP2/1P3N2/P1PP1RPP/BBQN2KR w Kkq - 2 6`
+  (scharnagl-0-like): python-chess = 32, engine binary run by hand in std mode = 31 (missing
+  `g1h1`), engine with `UCI_Chess960=true` = 32. That comparison was against a hand-run binary,
+  not the bot's actual flow.
+- **Correction:** python-chess (1.11.2) marks `UCI_Chess960` as an *auto-managed* option. Every
+  `engine.play()/search()` runs `UciProtocol._position(board)`, which sends
+  `setoption UCI_Chess960` to match `board.chess960` (engine.py lines ~1507–1518). The bot's 960
+  boards are created with `chess.Board(fen, chess960=True)`, so the engine was already told 960
+  mode before every search. **There was no bug in the live 960 flow.**
+- **The regression I introduced (Dec 11):** the "fix" added `UCI_Chess960=True` to the
+  `engine.configure()` call in `_ensure_engine()`. `configure()` raises
+  `chess.engine.EngineError: cannot set UCI_Chess960 which is automatically managed` (confirmed
+  with a live probe). In a 960 session that exception is caught by the move path and logged as
+  "engine failed", so the bot would stop making moves in 960 games. Reverted.
+- **Current state:** `_ensure_engine()` does not touch `UCI_Chess960`; the engine binary must
+  merely *support* the option (the wide build does — it answers `info string UCI_Chess960 true`).
+  Regression tests `TestOtherGames.test_chess960_engine_runs_in_960_mode` and
+  `test_standard_engine_stays_in_std_mode` now verify the real behavior: `_ensure_engine()` does
+  not raise in either mode, and after a short search `engine.protocol.config["UCI_Chess960"]`
+  reflects the board (True on a 960 board, not True on a standard board).
+
 ## Notes
 
 - `LowMaterialGuard` (skip LMP/futility/history pruning when the mover has only pawns and king) is

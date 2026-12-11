@@ -787,9 +787,12 @@ class TestOtherGames(unittest.TestCase):
         self.addCleanup(s._close_engine)
         return api, s
 
+    STD_960_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+
     def test_chess960(self):
         api, s = self.session(Config(max_move_time=0.2))
         s.variant, s.chess960, s.my_color = "chess960", True, chess.BLACK
+        s.initial_fen = self.STD_960_FEN
         s.clocks, s.initial_ms = (60000, 60000), 60000
         moves = "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 e1h1"         # white castles the Chess960 way: king takes rook
         s._rebuild(moves)
@@ -801,6 +804,30 @@ class TestOtherGames(unittest.TestCase):
         for uci in moves.split():
             board.push(board.parse_uci(uci))
         self.assertIn(chess.Move.from_uci(api.moves[0]), board.legal_moves)
+
+    def test_chess960_engine_runs_in_960_mode(self):
+        # UCI_Chess960 is auto-managed by python-chess: configure() on it raises
+        # EngineError, and it is synced per position instead. A search on a
+        # chess960 board must leave the protocol in 960 mode.
+        api, s = self.session(Config(max_move_time=0.2))
+        s.variant, s.chess960, s.my_color = "chess960", True, chess.BLACK
+        s.initial_fen = self.STD_960_FEN
+        s.clocks, s.initial_ms = (60000, 60000), 60000
+        s._rebuild("")
+        s._ensure_engine()                     # the old configure-based 960 code raised EngineError here
+        s.engine.play(s.engine_board(), chess.engine.Limit(time=0.2))
+        val = s.engine.protocol.config.get("UCI_Chess960")
+        self.assertIs(val, True, f"a Chess960 game must run the engine in 960 mode, got {val!r}")
+
+    def test_standard_engine_stays_in_std_mode(self):
+        api, s = self.session(Config(max_move_time=0.2))
+        s.variant, s.my_color = "standard", chess.BLACK
+        s.clocks, s.initial_ms = (60000, 60000), 60000
+        s._rebuild("")
+        s._ensure_engine()
+        s.engine.play(s.engine_board(), chess.engine.Limit(time=0.2))
+        val = s.engine.protocol.config.get("UCI_Chess960")
+        self.assertNotEqual(val, True, f"a standard game must not enable 960 mode, got {val!r}")
 
     def test_from_position(self):
         api, s = self.session(Config(max_move_time=0.2))

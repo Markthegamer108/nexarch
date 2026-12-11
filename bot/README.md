@@ -71,9 +71,10 @@ Every game with standard chess rules, rated or casual, against humans and bots:
   stays connected 2.5 minutes after moving, then disconnects and checks back every 5 minutes for games
   where it's its turn. The engine only runs while it thinks. Stopping the bot never resigns these.
 * **From Position**: any legal starting position.
-* **Chess960**: Trident has no Chess960 castling, so it gets the position without castling rights.
-  Every move it plays is legal, and it reads the opponent's castling correctly; it just never castles
-  itself in Chess960.
+* **Chess960**: the engine runs in Chess960 mode for these games, so it castles from the rooks'
+   actual files (the king-to-rook UCI encoding) and every move it makes stays legal. python-chess
+   syncs the engine's `UCI_Chess960` option automatically before every search (based on the board's
+   960 flag); the bot never sets it by hand, since that option is auto-managed.
 
 The other Lichess variants (Crazyhouse, Atomic, Antichess, King of the Hill, Three-check, Horde,
 Racing Kings) change the rules themselves - drops, explosions, forced captures, no king, other ways to

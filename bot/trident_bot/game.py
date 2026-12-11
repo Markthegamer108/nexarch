@@ -208,6 +208,12 @@ class GameSession(threading.Thread):
             book = path.parent / "gambits-cc0.book"
             if self.cfg.gambits and book.is_file():
                 want["GambitBook"] = str(book)
+            # Chess960: do NOT set UCI_Chess960 here. python-chess marks it "automatically
+            # managed" and configure() raises EngineError on it. Instead it is synced per
+            # position: every play()/search() sends `setoption UCI_Chess960` to match the
+            # board's chess960 flag. new_board() creates chess960 boards for 960 games, so
+            # the engine's 960 movegen (king-to-rook castling) is always active when it
+            # matters. The engine binary just has to *support* the option.
             if self.cfg.contempt:
                 want["Contempt"] = contempt_for_rating(self.opponent_rating, self.cfg.contempt)
             for key, value in parse_engine_options(self.cfg.engine_options).items():
