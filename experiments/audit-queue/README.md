@@ -131,6 +131,31 @@ games would be searched in standard mode (no 960 castling in non-standard starts
   not raise in either mode, and after a short search `engine.protocol.config["UCI_Chess960"]`
   reflects the board (True on a 960 board, not True on a standard board).
 
+## GUI first-party audit (Dec 11)
+
+All 8 first-party GUI sources under `gui/cutechess-source/projects/gui/src/` read by hand
+(`trident.{h,cpp}`, `tridentuci.{h,cpp}`, `tridentanalysis.{h,cpp}`,
+`tridentengineinstaller.{h,cpp}`, 4,270 lines total). No blocking bugs found:
+
+- **Engine installer** enforces SHA-256 for catalog entries and probes every binary over UCI before
+  adding it. Engines the catalog does not redistribute (GPL or not-mirrored) are opened at their
+  upstream page instead of downloaded here — consistent with the project's licensing policy.
+- **UCI bridge** (`UciAnalysis`) is a thin, per-position-synchronous client: one `go depth N` per FEN,
+  45 s per-position timeout, mate scores mapped into centipawns. `finished()`/`failed()`/`stop()`
+  paths all `deleteLater` and `kill` the process; no leak.
+- **Analysis dialog** uses the Lichess-style accuracy formula
+  (`103.1668·exp(-0.04354·drop) − 3.1669`, clamped 0–100) and a two-engine compare view. `buildReport`
+  guards every index against `m_points`/`m_positions`; `maybeFinish`/`onFailed` decrement `m_pending`
+  symmetrically so a single failure can't leave a worker orphaned.
+- **Two minor notes** (not defects to block on):
+  1. `applyStrength` in `trident.cpp` re-checks a condition it already tested two lines above
+     (duplicated guard) — harmless, cosmetic.
+  2. Online-telemetry posts PGN over **plaintext HTTP** to the arena. Acceptable for the current
+     single trusted server, but worth tightening to HTTPS if the server gains a public surface.
+
+- **`TRIDENT_REPO_URL`** still points at the old `nexarch` GitHub repo (one-line macro in
+  `trident.h`, deliberately flipped in one place when the repo is renamed).
+
 ## Notes
 
 - `LowMaterialGuard` (skip LMP/futility/history pruning when the mover has only pawns and king) is
