@@ -409,8 +409,9 @@ class GameSession(threading.Thread):
             think = allocate_time(my_ms, self.inc_ms, self.cfg.max_move_time, self.cfg.min_move_time,
                                   len(board.move_stack), endgame=is_endgame(board))
         if self.python_variant:
-            # The python search finds little beyond a few seconds; do not burn the clock on it.
-            think = min(think, 4.0 if self.slow else 2.0)
+            # The book answers the opening instantly; the search is python-chess, which
+            # stays slow, but the transposition table earns real depth for a few seconds.
+            think = min(think, 6.0 if self.slow else 4.0)
         started = time.monotonic()
         if self.python_variant:
             try:

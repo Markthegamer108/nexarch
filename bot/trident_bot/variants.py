@@ -10,12 +10,52 @@ more than depth, and the variant pools are shallow.
 
 from __future__ import annotations
 
+import json
+import random
 import time
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import chess
 import chess.engine
 import chess.variant
+
+# CC0 opening books built from the lichess.org open database (database.lichess.org),
+# one JSON per variant: {"<fen key>": {"<uci>": <weight>}}. Weight is how often the
+# move kept its player at or above a draw, so trap lines that only win when the
+# opponent blunders do not dominate.
+BOOK_DIR = Path(__file__).resolve().parent.parent / "books"
+_books: Dict[str, Dict[str, Dict[str, int]]] = {}
+
+
+def book_move(board: chess.Board, rng=None) -> Optional[chess.Move]:
+    variant = VARIANT_NAME_BY_CLASS.get(type(board))
+    if variant is None:
+        return None
+    book = _books.get(variant)
+    if book is None:
+        path = BOOK_DIR / f"{variant}.json"
+        try:
+            book = json.loads(path.read_text()) if path.is_file() else {}
+        except Exception:
+            book = {}
+        _books[variant] = book
+    if not book:
+        return None
+    fen = board.fen().rsplit(" ", 1)[0]          # piece placement, turn, castling, ep
+    moves = book.get(fen)
+    if not moves:
+        return None
+    rng = rng or random
+    total = sum(moves.values())
+    pick = rng.uniform(0, total)
+    for uci, weight in sorted(moves.items()):
+        pick -= weight
+        if pick <= 0:
+            move = chess.Move.from_uci(uci)
+            return move if move in board.legal_moves else None
+    return None
+
 
 # Lichess variant key -> python-chess board class. Standard and Chess960 stay on
 # chess.Board (the engine plays those), so they are not listed here.
@@ -28,6 +68,8 @@ VARIANT_BOARDS: Dict[str, type] = {
     "racingKings": chess.variant.RacingKingsBoard,
     "crazyhouse": chess.variant.CrazyhouseBoard,
 }
+
+VARIANT_NAME_BY_CLASS = {cls: key for key, cls in VARIANT_BOARDS.items()}
 
 MATE = 30000
 CENTER = (chess.D4, chess.E4, chess.D5, chess.E5)
@@ -77,6 +119,9 @@ def _pocket_value(board: chess.Board, color: chess.Color) -> int:
     return total
 
 
+NUKE_THREAT = 450      # a capturable piece sitting next to our king is a hanging nuke
+NUKE_CONTACT = 120     # an enemy piece merely parked in our king's blast radius
+
 def evaluate_white(board: chess.Board) -> int:
     """A static score in centipawns from White's point of view."""
     if _is_variant(board, "AntichessBoard"):
@@ -89,7 +134,6 @@ def evaluate_white(board: chess.Board) -> int:
     if _is_variant(board, "AtomicBoard"):
         material = _material(board, chess.WHITE, ATOMIC_VALUES) - \
             _material(board, chess.BLACK, ATOMIC_VALUES)
-        # A piece touching the enemy king can blow it up next move.
         score = material
         for color, sign in ((chess.WHITE, 1), (chess.BLACK, -1)):
             king = board.king(not color)
@@ -101,6 +145,15 @@ def evaluate_white(board: chess.Board) -> int:
                     continue
                 if board.pieces(piece_type, color) & ring:
                     score += sign * value // 10
+            # The one-move king explosion is what atomic games turn on. Our piece
+            # parked in the enemy king's blast radius is a threat, and a defender of
+            # theirs that we can capture there is nearly a mate: the shallow search
+            # misses these tactics, so the eval charges real material for them.
+            score += sign * NUKE_CONTACT * len(chess.SquareSet(board.occupied_co[color]) & ring)
+            for s in chess.SquareSet(board.occupied_co[not color]) & ring:
+                victim = board.piece_type_at(s)
+                if victim is not None and board.attackers(color, s):
+                    score += sign * (NUKE_THREAT + ATOMIC_VALUES.get(victim, 0) // 4)
         return score
 
     if _is_variant(board, "HordeBoard"):
@@ -159,6 +212,9 @@ class VariantSearch:
         self.nodes = 0
         self.board = self.root.copy(stack=False)
         self.variant = self._variant_name(self.root)
+        # Transposition table: key -> (depth, flag, score, move). flag 0 exact, 1 lower, 2 upper.
+        # Mate scores depend on the path, so they are never stored.
+        self.tt: Dict[int, Tuple[int, int, int, Optional[chess.Move]]] = {}
 
     @staticmethod
     def _variant_name(board: chess.Board) -> str:
@@ -279,21 +335,43 @@ class VariantSearch:
             return terminal
         if depth <= 0:
             return self._quiesce(alpha, beta, 2)
+        key = self.board._transposition_key()
+        entry = self.tt.get(key)
+        tt_move = None
+        if entry is not None:
+            e_depth, e_flag, e_score, e_move = entry
+            tt_move = e_move
+            if e_depth >= depth and abs(e_score) < MATE - 1000:
+                if e_flag == 0:
+                    return e_score
+                if e_flag == 1 and e_score >= beta:
+                    return e_score
+                if e_flag == 2 and e_score <= alpha:
+                    return e_score
         moves = list(self.board.legal_moves)
         if not moves:
             return self._no_moves_score()
+        if tt_move in moves:
+            moves.remove(tt_move)
+            moves.insert(0, tt_move)
         best = -MATE
+        best_move: Optional[chess.Move] = None
         moves.sort(key=self._move_order, reverse=True)
+        flag = 2                                     # upper bound unless a move raises alpha
         for move in moves:
             self.board.push(move)
             score = -self._negamax(depth - 1, -beta, -alpha)
             self.board.pop()
             if score > best:
-                best = score
+                best, best_move = score, move
             if score > alpha:
                 alpha = score
+                flag = 0
             if alpha >= beta:
+                flag = 1
                 break
+        if abs(best) < MATE - 1000:
+            self.tt[key] = (depth, flag, best, best_move)
         return best
 
     def _root(self, depth: int) -> Tuple[Optional[chess.Move], int, List[chess.Move]]:
@@ -346,8 +424,11 @@ class VariantSearch:
         return {"move": best_move, "score": best_score, "depth": completed, "nodes": self.nodes}
 
 
-def choose_move(board: chess.Board, seconds: float, rng=None, max_depth: int = 5) -> Dict[str, object]:
+def choose_move(board: chess.Board, seconds: float, rng=None, max_depth: int = 8) -> Dict[str, object]:
     """Pick a legal move for a variant position; the score is from White's point of view."""
+    book = book_move(board, rng)
+    if book is not None:
+        return {"move": book, "score": 0, "depth": 0, "nodes": 0, "book": True}
     return VariantSearch(board, seconds).search(max_depth=max_depth, rng=rng)
 
 

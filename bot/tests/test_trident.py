@@ -20,6 +20,7 @@ from trident_bot.bot import TridentBot  # noqa: E402
 from trident_bot.config import Config, contempt_for_rating, parse_engine_options  # noqa: E402
 from trident_bot.game import GameSession, allocate_time, choose_category  # noqa: E402
 from trident_bot.talk import RateLimiter, TalkState, Talker, clean_reply, tidy  # noqa: E402
+from trident_bot import variants  # noqa: E402
 from trident_bot.wordfilter import flagged, is_clean  # noqa: E402
 
 ENGINE = Path(__file__).resolve().parents[2] / "engine" / "trident"
@@ -96,6 +97,43 @@ class TestLines(unittest.TestCase):
                 self.assertTrue(is_clean(text), f"{line!r} -> {flagged(text)}")
                 self.assertNotIn(line, seen, "duplicate line")
                 seen.add(line)
+
+
+class TestVariantSearch(unittest.TestCase):
+    """The python-chess variant mover: CC0 book, depth-8 search and the atomic eval."""
+
+    def _atomic_trap(self):
+        import chess.variant
+        b = chess.variant.AtomicBoard()
+        for u in ("g1f3", "e7e5", "f3g5"):            # 1.Nf3 e5 2.Ng5, Black to move
+            b.push(chess.Move.from_uci(u))
+        return b
+
+    @staticmethod
+    def _atomic_mat(board, color):
+        sq = chess.SquareSet(board.occupied_co[color])
+        return sum(variants.ATOMIC_VALUES.get(board.piece_type_at(s), 0) for s in sq)
+
+    def test_every_variant_returns_a_legal_move(self):
+        for name, cls in variants.VARIANT_BOARDS.items():
+            board = cls()
+            r = variants.choose_move(board, 0.6, rng=random.Random(1))
+            self.assertIsNotNone(r["move"], name)
+            self.assertIn(r["move"], board.legal_moves, name)
+
+    def test_atomic_nuclear_trap_is_defended(self):
+        """1.Nf3 e5 2.Ng5: the g5 knight can nuke the undefended f7 pawn. After Black's
+        reply the nuke must not net White more than a minor piece."""
+        board = self._atomic_trap()
+        book = variants.book_move(board, random.Random(1))
+        if book is None:
+            self.skipTest("no CC0 atomic book entry for the nuclear trap")
+        board.push(book)
+        nuke = chess.Move(chess.G5, chess.F7)
+        if nuke in board.legal_moves:
+            board.push(nuke)
+            white, black = self._atomic_mat(board, chess.WHITE), self._atomic_mat(board, chess.BLACK)
+            self.assertLessEqual(white - black, 320, "nuclear trap still nets White material")
 
 
 class TestBank(unittest.TestCase):
