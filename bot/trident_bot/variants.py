@@ -380,20 +380,23 @@ class VariantSearch:
             return None, -MATE, []
         moves.sort(key=self._move_order, reverse=True)
         alpha, best_score = -MATE, -MATE
-        best: List[chess.Move] = []
+        best_move: Optional[chess.Move] = None
         for move in moves:
             if time.monotonic() >= self.deadline:
                 raise _Timeout
             self.board.push(move)
+            # The window is [alpha, MATE], so a move that fails low returns a score
+            # clamped to alpha, not its true score. Treating that as a "tie" once
+            # made the bot randomly pick losing moves (e.g. 4...Nc5 hanging a knight
+            # in a live King of the Hill game): only a strict improvement is exact.
             score = -self._negamax(depth - 1, -MATE, -alpha)
             self.board.pop()
             if score > best_score:
-                best, best_score = [move], score
-            elif score == best_score:
-                best.append(move)
+                best_move, best_score = move, score
             if score > alpha:
                 alpha = score
-        return (best[0] if best else moves[0]), best_score, best
+        return (best_move if best_move is not None else moves[0]), best_score, \
+            ([best_move] if best_move is not None else [])
 
     def search(self, max_depth: int = 6, rng=None) -> Dict[str, object]:
         import random as _random
@@ -419,8 +422,9 @@ class VariantSearch:
             if time.monotonic() >= self.deadline:
                 break
         if len(best_moves) > 1 and completed >= 2 and abs(best_score) < MATE // 2:
-            # A little variety between equal moves; never near a forced mate.
-            best_move = rng.choice(best_moves)
+            # Defensive: _root only ever reports a single exact best move, so this
+            # stays inert; keeping the rng draw would reintroduce the fail-low bug.
+            best_move = best_moves[0]
         return {"move": best_move, "score": best_score, "depth": completed, "nodes": self.nodes}
 
 

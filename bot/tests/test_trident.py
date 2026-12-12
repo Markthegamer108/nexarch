@@ -121,6 +121,17 @@ class TestVariantSearch(unittest.TestCase):
             self.assertIsNotNone(r["move"], name)
             self.assertIn(r["move"], board.legal_moves, name)
 
+    def test_root_never_plays_a_fail_low_move(self):
+        """Regression: moves that fail low return a score clamped to alpha, which was
+        once treated as a tie and randomly chosen — a live King of the Hill game got
+        4...Nc5, hanging the d7 knight. The root must only accept exact improvements."""
+        import chess.variant
+        b = chess.variant.KingOfTheHillBoard()
+        for san in ("Nf3", "d5", "d4", "Nf6", "c4", "Nbd7", "cxd5"):   # 4...Nc5?? is the bug
+            b.push_san(san)
+        r = variants.choose_move(b, 0.8, rng=random.Random(7))
+        self.assertNotEqual(r["move"].uci(), "d7c5")
+
     def test_atomic_nuclear_trap_is_defended(self):
         """1.Nf3 e5 2.Ng5: the g5 knight can nuke the undefended f7 pawn. After Black's
         reply the nuke must not net White more than a minor piece."""
