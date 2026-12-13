@@ -1,7 +1,7 @@
 # Nexarch
 
 Nexarch is a chess engine I'm writing from scratch. The goal is to beat Stockfish 19 at full strength,
-and the other top engines too.
+and the other top engines too. Yeah, I know how that sounds.
 
 It's nowhere near that yet. Right now it's a small engine with a small network, but everything needed
 to make it stronger is in this repo: the engine, the self-play code, the grading setup and the trainer.
@@ -10,7 +10,7 @@ Every generation learns from the games of the one before it, and I keep going un
 ## The engine
 
 It's an alpha-beta engine with an NNUE evaluation, which is basically what all the strong CPU engines
-do now.
+do now. Nothing exotic.
 
 - bitboards and magic bitboards for move generation (it passes the standard perft tests)
 - iterative deepening, PVS, transposition table, quiescence search
@@ -18,7 +18,7 @@ do now.
 - NNUE network `(768 -> H) x 2 -> 1` with SCReLU, quantized to integers
 
 The network gets trained on a GPU but the engine only needs a CPU. I wanted it to run on any laptop or PC,
-not just on a PC with a graphics card.
+not just on a PC with a graphics card. That's the whole point.
 
 ## How a new generation gets made
 
@@ -42,21 +42,20 @@ has the list, what each one does, their licenses and where to download them.
 | Gen 1 | Gen 0's self-play games | +124 Elo vs Gen 0 |
 | Gen 2 | Gen 0's games, scored by Stockfish | +129 Elo vs Gen 1 |
 | Gen 3 | Gen 2's games (33.5M positions), scored by the whole panel and Lc0 | +300 Elo vs Gen 2: 84.9% in 400 timed games (84.2% at 5,000 nodes), 512 neurons |
-| Gen 4 | 560M positions: Gen 2's graded games, Leela's public training data and the Lichess evaluations | **+271 Elo vs Gen 3: 82.6% in 400 timed games, 1024 neurons** |
-| Gen 5 | 2.04B positions available: graded games, Leela T80, Lichess and fishnet evaluations, and self-play | h2048 primary run running on Kaggle (600-minute budget); frozen-holdout audit passed (2,042,685,943 training positions, 0 malformed, 201,517 eval positions unseen); new Gen 4 self-play is being collected concurrently; h4096 deferred until the quota covers a full run. Not promoted; no match result yet. |
+| Gen 4 | 560M positions: Gen 2's graded games, Leela's public training data and the Lichess evaluations | +271 Elo vs Gen 3: 82.6% in 400 timed games, 1024 neurons |
+| Gen 5 | 2.04B positions available: graded games, Leela T80, Lichess and fishnet evaluations, and self-play | h2048 run in progress on Kaggle (600-minute budget). The frozen-holdout audit passed: 2,042,685,943 training positions, 0 malformed, 201,517 eval positions unseen. New Gen 4 self-play is being collected alongside it. h4096 waits until the quota covers a full run. Not promoted, no match result yet. |
 
 Gen 1 and Gen 2 were tested with 400 games at 5,000 nodes per move. From Gen 3 on, every candidate plays
 the previous generation with a fixed time per move instead, so a bigger, slower network has to earn its
-size. Either way, take the exact numbers with a grain of salt.
+size. Either way, take the exact numbers with a big grain of salt.
 For reference, Stockfish 19 is about 3650 on CCRL. If Nexarch ever gets close, I'll submit it to CCRL
-so it gets tested properly, instead of me just saying it's strong.
+so it gets tested properly, instead of me just saying it's strong. That's the plan, anyway.
 
 ## Plan
 
-Gen 5 is the current experiment: one h2048 candidate trained on 2.04B positions. More Stockfish binpacks
-are converted into the same format and extend the same generation after the first run. h4096 only starts
-after the GPU quota can cover a complete run with its checkpoints, and never while the h2048 candidate is
-still running.
+Gen 5 is one h2048 candidate trained on 2.04B positions. After the first run, more Stockfish binpacks get
+converted into the same format and added to the same generation. h4096 starts only when the GPU quota can
+cover a complete run, and never while h2048 is still training.
 
 Training finishing is not the same as Gen 5 being done. A candidate is called Gen 5 only after it clears
 all of these:
@@ -64,11 +63,12 @@ all of these:
 - the frozen-holdout audit finds no training positions in the evaluation set;
 - it beats Gen 4 in 400 timed games by a gain in line with the earlier generations (roughly +200 Elo or
   more), with the 95% interval clearly above zero;
-- the 33-engine panel and Lc0 show the same gain, not just one lucky opponent.
+- the grading panel and Lc0 show the same gain, not just one lucky opponent.
 
 If it misses that bar, the next step is more or better training for the same generation, not Gen 6
-self-play. Gen 6 only starts after Gen 5 has been verified and published. The release checklist, including
-the CPU and GPU builds, GUI, installer and Kaggle tutorial, is in [ROADMAP.md](ROADMAP.md).
+self-play. No point starting a new generation if the old one still isn't good enough. Gen 6 only starts
+after Gen 5 has been verified and published. The release checklist, including the CPU and GPU builds,
+GUI, installer and Kaggle tutorial, is in [ROADMAP.md](ROADMAP.md).
 
 ## Building
 
@@ -119,7 +119,7 @@ don't start too many. I do most of the heavy stuff on Kaggle, and the scripts fo
 
 ## Credits
 
-A lot of other people's work goes into Nexarch: the 33 engines and networks that grade its training data,
+A lot of other people's work goes into Nexarch: the engines and networks that grade its training data,
 Leela Chess Zero's public training data, the Lichess evaluation database, Stockfish's data tools, and the
 libraries and free computers it all runs on. [CREDITS.md](CREDITS.md) lists every one of them.
 
